@@ -1,0 +1,19 @@
+{
+ "format": "edu-ar-index/1",
+ "projects": [
+  {
+   "slug": "prueba-inspeccion-360-cubo-2-geschosse",
+   "name": "Prueba Inspección 360 – Cubo 2 Geschosse",
+   "file": "Cubo_Prueba_360_2G.ifc",
+   "created": "2026-11-28T15:22:58.715Z",
+   "updated": "2026-11-28T15:23:06.483Z",
+   "elements": 17,
+   "triangles": 280,
+   "bytes": 4351,
+   "scale": 50,
+   "thumb": "thumb.jpg",
+   "style": "architektur"
+  }
+ ],
+ "updated": "2026-11-28T15:23:06.483Z"
+}

@@ -1,14 +1,13 @@
 # IFC MODELL EDU · AR-Blatt (Prototyp)
 
-Ein QR-Code → **drei Wege**, das IFC-Modell zu erleben, direkt im Handy-Browser (iPhone und Android), ohne App:
+**EDU-AR Viewer 6.0** – Plattform für AR-Projekte aus **BIM-LG / IFC MODELL EDU** (Parche 06, Reiter «AR · QR»).
 
-1. **Auf dem QR-Blatt** – Kamera auf das gedruckte Blatt richten, das Modell steht genau auf der Sohle (1:50). 12 ArUco-Marken, synchrone Anzeige von Bild und Modell.
-2. **Im Raum abstellen** – Boden/Tisch erkennen, Gebäude abstellen, mit zwei Fingern skalieren bis 1:1 und hineingehen. Android: WebXR (ARCore); iPhone: Apple AR Quick Look (`usdz/*.usdz`); sonst Google Scene Viewer (`usdz/Cubo_1zu1.glb`).
-3. **Rundgang** – virtuell in Originalgröße um und durch das Gebäude gehen (Joystick/WASD), umsehen per Wischen oder durch Drehen des Handys, Drohnenblick, Geschosswechsel.
+Je Projekt ein QR-Code → drei Wege ohne App: **Auf dem QR-Blatt** (maßstäblicher Grundriss, 12 ArUco-Marken) · **Im Raum** (Android WebXR, iPhone Apple AR – bis 1:1 begehbar) · **Rundgang** (jedes Gerät, Gyro-Blick, Treppen begehbar). Darstellungen: Architektur, Rohbau, Weißmodell, IFC-Farben; Ebenen nach Geschoss und Bauteil; Element antippen → GlobalId, Geschoss, OZ und LV-Positionen.
 
-Alle Modi: Ebenen-Panel (Geschosse Dach/OG/EG/Sohle, Bauteile, Grundriss-Schnitt, Gelände), Element antippen → IFC-Daten (GlobalId, Geschoss, OZ).
+- Adresse eines Projekts: `https://gomeze-1.github.io/Edu-QR/#p=<kurzname>` · alle Projekte: `#projekte` · Demo-Würfel (alte QR-Blätter): `#ar`
+- Veröffentlichen, Aktualisieren, Entfernen und Drucken (AR-Blatt A4, QR-Karte A6, Aushang A4) geschieht in IFC-EDU › Reiter **AR · QR**.
 
-- **Am PC öffnen:** zeigt das druckfertige Blatt; der QR zeigt automatisch auf `#ar` (Auswahl der drei Wege).
+Aufbau: `index.html` (Viewer) · `viewer.json` · `projects/index.json` · `projects/<kurzname>/project.json · geo.json · thumb.jpg` (Format edu-ar/1).
 
 Druckfertiges Blatt: [AR-Blatt_Cubo2G_A4.pdf](AR-Blatt_Cubo2G_A4.pdf) – QR öffnet https://gomeze-1.github.io/Edu-QR/#ar
 
