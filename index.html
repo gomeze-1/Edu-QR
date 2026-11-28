@@ -34,6 +34,7 @@ aside{display:flex;flex-direction:column;gap:14px}
 #ar{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:manipulation}
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 #stage video,#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage video{opacity:0}
 .top{position:absolute;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .bar{display:flex;align-items:center;gap:10px;background:rgba(16,20,26,.74);color:#fff;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px}
 .bar .logo{width:24px;height:24px;font-size:10px}
@@ -71,7 +72,7 @@ aside{display:flex;flex-direction:column;gap:14px}
   </aside>
 </div>
 <div id="ar" class="hide">
-  <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="gl"></canvas></div>
+  <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="bg"></canvas><canvas id="gl"></canvas></div>
   <div class="top"><div class="bar"><div class="logo">LG</div><span>IFC MODELL EDU · AR</span></div><div class="chip"><span class="dot" id="dot"></span><span id="status">Blatt suchen …</span></div></div>
   <div class="bottom">
     <div id="info" class="hide"></div>
@@ -3601,16 +3602,16 @@ var qrcode = function() {
 // Alles im CV-Kamerasystem (x rechts, y unten, z nach vorn). Benötigt THREE (Vector3/Quaternion).
 function createTracker(THREE, o = {}) {
   const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion();
-  const cfg = Object.assign({ warmup: 3, missGyro: 2500, missCam: 1500, fade: 350, maxDt: 0.25 }, o);
+  const cfg = Object.assign({ warmup: 3, missGyro: 2500, missCam: 1500, fade: 350, maxDt: 0.25, camMin: 0.15, camBeta: 6, gyrMin: 0.12, gyrBeta: 2, kfR: 0.002, qCam: 40, F: 1000, sigma: 1.5, lo: 0.08, rObj: 0.12 }, o);
   // ---------- Gyro: Rohdaten (Gerätesystem, rad/s), Kandidaten-Abbildungen auf das Kamerasystem ----------
   const raw = [];                       // {t, x, y, z}
   const CANDS = [];                     // 4 Bildschirmwinkel × 4 Vorzeichen × 2 Einheiten
-  for (const a of [0, 90, 180, 270]) for (const s of [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) for (const u of [Math.PI / 180, 1]) {
-    const c = Math.cos(a * Math.PI / 180), n = Math.sin(a * Math.PI / 180);
-    // Kamera = (Schirm-x, -Schirm-oben, -Geräte-z); Schirm-x = c·dx − n·dy, Schirm-oben = n·dx + c·dy
-    const M = [[c, -n, 0], [-n, -c, 0], [0, 0, -1]].map((r, i) => r.map(v => v * s[i] * u));
-    CANDS.push({ a, s, u, M, err: 0, mot: 0, n: 0, el: [0, 0, 0, 0, 0] });
-  }
+  // alle 24 Achsen-Zuordnungen (vorzeichenbehaftete Permutationen mit det = +1) × 2 Einheiten (°/s oder rad/s)
+  const PERM = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  for (const pm of PERM) for (let sg = 0; sg < 8; sg++) { const sv = [sg & 1 ? -1 : 1, sg & 2 ? -1 : 1, sg & 4 ? -1 : 1];
+    const R = [0, 1, 2].map(i => [0, 1, 2].map(j => (pm[i] === j ? sv[i] : 0)));
+    const det = R[0][0] * (R[1][1] * R[2][2] - R[1][2] * R[2][1]) - R[0][1] * (R[1][0] * R[2][2] - R[1][2] * R[2][0]) + R[0][2] * (R[1][0] * R[2][1] - R[1][1] * R[2][0]);
+    if (det < 0) continue; for (const u of [Math.PI / 180, 1]) CANDS.push({ a: pm.join(''), s: sv, u, M: R.map(r => r.map(v => v * u)), err: 0, mot: 0, n: 0, el: [0, 0, 0, 0, 0] }); }
   let active = null, screenAngle = 0, lag = 0; const LAGS = [-60, -40, -20, 0, 20, 40, 60].map(d => ({ d, e: 0 }));
   const hist = [];                      // {t, q} Kamera→Welt für die aktive Abbildung
   let qwc = Qt(), lastGyroT = null;
@@ -3624,9 +3625,9 @@ function createTracker(THREE, o = {}) {
   const Qws = Qt(), Pw = V(); let have = false, warm = 0, lastSeen = -1e9, lastMeasT = null, vRot = V(), vPos = V(), outl = [], visSince = -1e9;
   // Kalman (konstante Geschwindigkeit) für die Position: glättet ohne nachzuhinken
   const kf = { v: V(), t: 0, a: 1, b: 0, c: 1 };
-  function kfPred(t) { const dt = Math.max(0, (t - kf.t) / 1000); if (!dt) return; const q = active ? 0.15 : 0.2 + 40 * vRot.lengthSq(); Pw.addScaledVector(kf.v, dt);
+  function kfPred(t) { const dt = Math.max(0, (t - kf.t) / 1000); if (!dt) return; const q = active ? 0.15 : 0.2 + cfg.qCam * vRot.lengthSq(); Pw.addScaledVector(kf.v, dt);
     kf.a += dt * (2 * kf.b + dt * kf.c) + q * dt ** 4 / 4; kf.b += dt * kf.c + q * dt ** 3 / 2; kf.c += q * dt * dt; kf.t = t; }
-  function kfUpd(z) { const R = 0.006 ** 2, S = kf.a + R, k1 = kf.a / S, k2 = kf.b / S, y = z.clone().sub(Pw); Pw.addScaledVector(y, k1); kf.v.addScaledVector(y, k2);
+  function kfUpd(z) { const R = cfg.kfR ** 2, S = kf.a + R, k1 = kf.a / S, k2 = kf.b / S, y = z.clone().sub(Pw); Pw.addScaledVector(y, k1); kf.v.addScaledVector(y, k2);
     kf.c -= k2 * kf.b; kf.b *= 1 - k1; kf.a *= 1 - k1; }
   function kfInit(t, z) { Pw.copy(z); kf.v.set(0, 0, 0); kf.t = t; kf.a = 1e-4; kf.b = 0; kf.c = 0.04; }
   // Korrekturen nicht springen lassen, sondern in ~90 ms einblenden
@@ -3637,11 +3638,12 @@ function createTracker(THREE, o = {}) {
   const T = {
     stats: { accepted: 0, rejected: 0, reinit: 0 },
     get fused() { return !!active; }, get lag() { return lag; }, get cand() { return active && { a: active.a, s: active.s, u: active.u }; },
+    setF(f) { cfg.F = f; },
     setScreenAngle(a) { screenAngle = ((a % 360) + 360) % 360; },
     gyro(t, x, y, z) { raw.push({ t, x, y, z }); while (raw.length && raw[0].t < t - 4000) raw.shift();
       if (active && lastGyroT != null) { const dt = Math.min(0.05, (t - lastGyroT) / 1000); qwc.multiply(expQ(map(active.M, { x, y, z }), dt)).normalize(); hist.push({ t, q: qwc.clone() }); while (hist.length && hist[0].t < t - 3000) hist.shift(); }
       lastGyroT = t; },
-    vision(t, Qcs, Pcs, rms) { // t = Aufnahmezeit des Kamerabildes (ms)
+    vision(t, Qcs, Pcs, rms, tOnly) { if (tOnly && !have) return false; // t = Aufnahmezeit des Kamerabildes (ms)
       // 2) Messung in Weltsystem überführen
       const q = active ? qAt(t + lag) : Qt(); const Qm = q.clone().multiply(Qcs), Pm = Pcs.clone().applyQuaternion(q);
       if (!have) { Qws.copy(Qm); kfInit(t, Pm); have = true; lastMeasT = t; warm = 1; lastSeen = t; T.stats.accepted++; pushVis(t, Qcs); return true; }
@@ -3654,11 +3656,16 @@ function createTracker(THREE, o = {}) {
       // 3) One-Euro-Filter (wie MindAR) – mit Gyro ist die Lage im Raum fast konstant → starke Glättung ohne Verzug
       // Geschwindigkeit als Vektor tiefpassfiltern: Rauschen mittelt sich weg, echte Bewegung bleibt
       vRot.lerp(qv(Qws.clone().invert().multiply(Qm)).divideScalar(dt), alpha(1.2, dt)); 
-      const kR = active ? Math.min(0.6, alpha(0.12 + 2 * vRot.length(), dt) + (dA > 0.06 ? 0.2 : 0)) : alpha(0.15 + 6 * vRot.length(), dt);
+      const kR = active ? Math.min(0.6, alpha(cfg.gyrMin + cfg.gyrBeta * vRot.length(), dt) + (dA > 0.06 ? 0.2 : 0)) : alpha(cfg.camMin + cfg.camBeta * vRot.length(), dt);
       const Qb = Qws.clone(), Pb = Pw.clone(), f0 = offF(t);
-      Qws.slerp(Qm, kR); kfUpd(Pm);
-      off.P.multiplyScalar(f0).add(Pb.sub(Pw)); off.Q = Qt().slerp(off.Q, f0).multiply(Qb.multiply(Qws.clone().invert())); off.t = t;
-      warm++; lastSeen = t; T.stats.accepted++; calib(t, Qcs, Pcs); pushVis(t, Qcs); return true; },
+      // Abweichung in Bildpixeln: innerhalb des Messrauschens stark glätten, darüber sofort folgen (Totband wie AR.js smoothThreshold)
+      const z = Math.max(0.05, Pw.length()), eR = dA * cfg.F * cfg.rObj / z, yc = Pm.clone().sub(Pw).applyQuaternion(q.clone().invert()), eP = cfg.F / z * Math.hypot(yc.x, yc.y, yc.z * cfg.rObj / z), sg = Math.max(cfg.sigma, 0.6 * (rms || 0));
+      const g = e => { const a = Math.min(1, Math.max(0, (e - sg) / (2.5 * sg))); return cfg.lo + (1 - cfg.lo) * a * a; };
+      if (active) { Qws.slerp(Qm, Math.max(kR, g(eR) * 0.5)); kfUpd(Pm); }
+      else { Qws.slerp(Qm, g(eR)); const k = g(eP); Pw.lerp(Pm, k); kf.v.set(0, 0, 0); kf.t = t; }
+      if (active && eR < 3 * sg && eP < 3 * sg) { off.P.multiplyScalar(f0).add(Pb.sub(Pw)); off.Q = Qt().slerp(off.Q, f0).multiply(Qb.multiply(Qws.clone().invert())); off.t = t; } // nur kleine Korrekturen einblenden
+      else { off.P.set(0, 0, 0); off.Q.identity(); }
+      warm++; lastSeen = t; T.stats.accepted++; if (!tOnly) { calib(t, Qcs, Pcs); pushVis(t, Qcs); } return true; },
     pose(t) { // Lage des Blatts im Kamerasystem zur Anzeigezeit t
       if (!have) return null; const q = active ? qAt(t + lag) : Qt(), qi = q.clone().invert();
       const age = t - lastSeen, miss = active ? cfg.missGyro : cfg.missCam;
@@ -3693,6 +3700,61 @@ function createTracker(THREE, o = {}) {
   return T;
 }
 if (typeof module !== 'undefined') module.exports = { createTracker };
+</script>
+<script>// Lage des Blatts aus Eckpunkten: Homographie → Startwert → Gauss-Newton auf den Reprojektionsfehler, robuste Marken-Auswahl.
+// Koordinaten: src = Blatt (m, z = 0), dst = Bild (px, Ursprung Bildmitte), CV-Kamera (x rechts, y unten, z vorn).
+const Pose = (() => {
+  function solve(A, b) { const n = b.length; A = A.map(r => r.slice()); b = b.slice(); for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]]; const d = A[c][c]; if (Math.abs(d) < 1e-14) return null;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / d; for (let k = c; k < n; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } } return b.map((v, i) => v / A[i][i]); }
+  function homography(src, dst) {
+    const ns = pts => { let mx = 0, my = 0; pts.forEach(p => { mx += p[0]; my += p[1]; }); mx /= pts.length; my /= pts.length; let s = 0; pts.forEach(p => s += Math.hypot(p[0] - mx, p[1] - my)); s = Math.SQRT2 * pts.length / s; return { mx, my, s, p: pts.map(p => [(p[0] - mx) * s, (p[1] - my) * s]) }; };
+    const a = ns(src), b = ns(dst), N = Array.from({ length: 8 }, () => Array(8).fill(0)), r = Array(8).fill(0);
+    for (let i = 0; i < src.length; i++) { const [x, y] = a.p[i], [u, v] = b.p[i]; for (const [row, rhs] of [[[x, y, 1, 0, 0, 0, -u * x, -u * y], u], [[0, 0, 0, x, y, 1, -v * x, -v * y], v]]) for (let j = 0; j < 8; j++) { r[j] += row[j] * rhs; for (let k = 0; k < 8; k++) N[j][k] += row[j] * row[k]; } }
+    const h = solve(N, r); if (!h) return null; const Hn = [[h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1]];
+    const Ta = [[a.s, 0, -a.s * a.mx], [0, a.s, -a.s * a.my], [0, 0, 1]], Tbi = [[1 / b.s, 0, b.mx], [0, 1 / b.s, b.my], [0, 0, 1]];
+    const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])); return mul(mul(Tbi, Hn), Ta); }
+  function estimateF(H) { const [h11, h12] = [H[0][0], H[0][1]], [h21, h22] = [H[1][0], H[1][1]], [h31, h32] = [H[2][0], H[2][1]]; const out = [];
+    const d1 = h31 * h32, d2 = h31 * h31 - h32 * h32; if (Math.abs(d1) > 1e-9) out.push([-(h11 * h12 + h21 * h22) / d1, Math.abs(d1)]); if (Math.abs(d2) > 1e-9) out.push([-(h11 * h11 + h21 * h21 - h12 * h12 - h22 * h22) / d2, Math.abs(d2)]);
+    let s = 0, w = 0; for (const [f2, wt] of out) if (f2 > 0) { s += Math.sqrt(f2) * wt; w += wt; } return w ? s / w : null; }
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nrm = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, add = (a, b) => a.map((v, i) => v + b[i]), sub = (a, b) => a.map((v, i) => v - b[i]), sc = (a, k) => a.map(v => v * k);
+  function fromH(H, F) { const c = H.map((r, i) => r.map(v => (i < 2 ? v / F : v))); let h1 = [c[0][0], c[1][0], c[2][0]], h2 = [c[0][1], c[1][1], c[2][1]], h3 = [c[0][2], c[1][2], c[2][2]];
+    const l = 2 / (Math.hypot(...h1) + Math.hypot(...h2)); h1 = sc(h1, l); h2 = sc(h2, l); h3 = sc(h3, l); if (h3[2] < 0) { h1 = sc(h1, -1); h2 = sc(h2, -1); h3 = sc(h3, -1); }
+    const a = nrm(h1), b = nrm(h2), cc = nrm(add(a, b)), dd = nrm(cross(cc, cross(a, b))); const r1 = sc(add(cc, dd), Math.SQRT1_2), r2 = sc(sub(cc, dd), Math.SQRT1_2), r3 = cross(r1, r2);
+    return { R: [[r1[0], r2[0], r3[0]], [r1[1], r2[1], r3[1]], [r1[2], r2[2], r3[2]]], t: h3 }; }
+  function rod(w) { const th = Math.hypot(...w); if (th < 1e-12) return [[1, -w[2], w[1]], [w[2], 1, -w[0]], [-w[1], w[0], 1]]; const k = sc(w, 1 / th), c = Math.cos(th), s = Math.sin(th), v = 1 - c;
+    return [[c + k[0] * k[0] * v, k[0] * k[1] * v - k[2] * s, k[0] * k[2] * v + k[1] * s], [k[1] * k[0] * v + k[2] * s, c + k[1] * k[1] * v, k[1] * k[2] * v - k[0] * s], [k[2] * k[0] * v - k[1] * s, k[2] * k[1] * v + k[0] * s, c + k[2] * k[2] * v]]; }
+  const mm = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+  function proj(R, t, X, F) { const x = R[0][0] * X[0] + R[0][1] * X[1] + t[0], y = R[1][0] * X[0] + R[1][1] * X[1] + t[1], z = R[2][0] * X[0] + R[2][1] * X[1] + t[2]; return [F * x / z, F * y / z, z]; }
+  function rmsOf(R, t, src, dst, F) { let s = 0; for (let i = 0; i < src.length; i++) { const p = proj(R, t, src[i], F); s += (p[0] - dst[i][0]) ** 2 + (p[1] - dst[i][1]) ** 2; } return Math.sqrt(s / src.length); }
+  // Gauss-Newton über 6 Parameter (Drehvektor-Inkrement + Verschiebung), analytische Jacobi-Matrix
+  function refine(src, dst, F, R, t, it = 6) {
+    for (let k = 0; k < it; k++) { const JtJ = Array.from({ length: 6 }, () => Array(6).fill(0)), Jtr = Array(6).fill(0);
+      for (let i = 0; i < src.length; i++) { const X = [src[i][0], src[i][1], 0], Pc = add([R[0][0] * X[0] + R[0][1] * X[1], R[1][0] * X[0] + R[1][1] * X[1], R[2][0] * X[0] + R[2][1] * X[1]], t);
+        const [x, y, z] = Pc, iz = 1 / z, u = F * x * iz, v = F * y * iz, ru = u - dst[i][0], rv = v - dst[i][1];
+        const du = [F * iz, 0, -F * x * iz * iz], dv = [0, F * iz, -F * y * iz * iz], RX = sub(Pc, t); // d(Pc)/dω = -[RX]×
+        const dPdw = [[0, RX[2], -RX[1]], [-RX[2], 0, RX[0]], [RX[1], -RX[0], 0]];
+        const Ju = [0, 1, 2].map(j => du[0] * dPdw[0][j] + du[1] * dPdw[1][j] + du[2] * dPdw[2][j]).concat(du), Jv = [0, 1, 2].map(j => dv[0] * dPdw[0][j] + dv[1] * dPdw[1][j] + dv[2] * dPdw[2][j]).concat(dv);
+        for (let a = 0; a < 6; a++) { Jtr[a] += Ju[a] * ru + Jv[a] * rv; for (let b = 0; b < 6; b++) JtJ[a][b] += Ju[a] * Ju[b] + Jv[a] * Jv[b]; } }
+      for (let a = 0; a < 6; a++) JtJ[a][a] *= 1.0001; const d = solve(JtJ, Jtr.map(v => -v)); if (!d) break;
+      R = mm(rod(d.slice(0, 3)), R); t = add(t, d.slice(3)); if (Math.hypot(...d) < 1e-7) break; }
+    return { R, t, rms: rmsOf(R, t, src, dst, F) }; }
+  // Robust: Marke mit auffällig großem Fehler (verdeckt, unscharf, falsch) verwerfen und neu rechnen
+  function solve6(src, dst, grp, F) {
+    let idx = src.map((_, i) => i), best = null;
+    for (let round = 0; round < 3; round++) { const S = idx.map(i => src[i]), D = idx.map(i => dst[i]), H = homography(S, D); if (!H) return best; let p = fromH(H, F); p = refine(S, D, F, p.R, p.t); if (!isFinite(p.rms)) return best;
+      const per = {}; idx.forEach(i => { const q = proj(p.R, p.t, src[i], F), e = (q[0] - dst[i][0]) ** 2 + (q[1] - dst[i][1]) ** 2; (per[grp[i]] = per[grp[i]] || []).push(e); });
+      const me = Object.entries(per).map(([g, a]) => [g, Math.sqrt(a.reduce((s, v) => s + v, 0) / a.length)]); best = { ...p, n: me.length, H };
+      if (me.length < 3) return best; const med = me.map(m => m[1]).sort((a, b) => a - b)[me.length >> 1], worst = me.reduce((a, b) => (b[1] > a[1] ? b : a));
+      if (worst[1] < Math.max(2.5, 3 * med)) return best; idx = idx.filter(i => grp[i] != worst[0]); best.dropped = (best.dropped || 0) + 1; }
+    return best; }
+  // nur Verschiebung bei bekannter Drehung (eine einzelne Marke: Drehung kommt aus Gyro/Vorhersage)
+  function solveT(src, dst, F, R) { const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], b = [0, 0, 0];
+    for (let i = 0; i < src.length; i++) { const X = src[i], rx = R[0][0] * X[0] + R[0][1] * X[1], ry = R[1][0] * X[0] + R[1][1] * X[1], rz = R[2][0] * X[0] + R[2][1] * X[1], [u, v] = dst[i];
+      for (const [row, rhs] of [[[F, 0, -u], u * rz - F * rx], [[0, F, -v], v * rz - F * ry]]) for (let a = 0; a < 3; a++) { b[a] += row[a] * rhs; for (let c = 0; c < 3; c++) A[a][c] += row[a] * row[c]; } }
+    const t = solve(A, b); return t && { R, t, rms: rmsOf(R, t, src, dst, F) }; }
+  return { homography, estimateF, fromH, refine, solve6, solveT, proj, rmsOf };
+})();
+if (typeof module !== 'undefined') module.exports = Pose;
 </script>
 <script id="wsrc" type="text/plain">/*! js-aruco2 cv.js – MIT License – see LICENSE */
 /*
@@ -4904,21 +4966,30 @@ AR.Detector.prototype.rotate2 = function (src, rotation) {
 };
 
 // Erkennung im Hintergrund-Thread: die Darstellung wird nie blockiert (Idee aus AR.js: Web Worker)
-const det = new AR.Detector({ dictionaryName: 'ARUCO_MIP_36h12' });
+const det = new AR.Detector({ dictionaryName: 'ARUCO_MIP_36h12' }), det2 = new AR.Detector({ dictionaryName: 'ARUCO_MIP_36h12' }); let VALID = null;
+// Erkennung mit wählbarem Fenster der adaptiven Schwelle (Standard 2 ist für große/unscharfe Marken zu klein)
+function detectK(d, img, k) { d.grey = d.grey || new CV.Image(); d.thres = d.thres || new CV.Image(); CV.grayscale(img, d.grey); CV.adaptiveThreshold(d.grey, d.thres, k, 7);
+  d.contours = CV.findContours(d.thres, d.binary = []); d.candidates = d.notTooNear(d.clockwiseCorners(d.findCandidates(d.contours, img.width * 0.01, 0.05, 10)), 10); return d.findMarkers(d.grey, d.candidates, 49); }
+function half(src) { const W = src.width, w = W >> 1, h = src.height >> 1, s = src.data, o = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (2 * y * W + 2 * x) * 4, j = i + W * 4, k = (y * w + x) * 4; for (let c = 0; c < 3; c++) o[k + c] = (s[i + c] + s[i + 4 + c] + s[j + c] + s[j + 4 + c]) >> 2; o[k + 3] = 255; }
+  return { width: w, height: h, data: o }; }
 function gray(d, w, x, y) { const i = (y * w + x) * 4; return 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; }
-function subpix(img, x0, y0) { // Ecke auf Subpixel verfeinern (wie cv::cornerSubPix)
-  const { data: d, width: w, height: h } = img, R = 4; let qx = x0, qy = y0;
+function subpix(img, x0, y0, R) { // Ecke auf Subpixel verfeinern (wie cv::cornerSubPix)
+  const { data: d, width: w, height: h } = img; let qx = x0, qy = y0;
   for (let it = 0; it < 8; it++) { let a = 0, b = 0, c = 0, bx = 0, by = 0; const cx = Math.round(qx), cy = Math.round(qy);
     if (cx - R - 1 < 0 || cy - R - 1 < 0 || cx + R + 1 >= w || cy + R + 1 >= h) return [x0, y0];
     for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) { const gx = (gray(d, w, x + 1, y) - gray(d, w, x - 1, y)) / 2, gy = (gray(d, w, x, y + 1) - gray(d, w, x, y - 1)) / 2;
       const gxx = gx * gx, gxy = gx * gy, gyy = gy * gy; a += gxx; b += gxy; c += gyy; bx += gxx * x + gxy * y; by += gxy * x + gyy * y; }
     const dt = a * c - b * b; if (Math.abs(dt) < 1e-6) return [x0, y0]; const nx = (c * bx - b * by) / dt, ny = (a * by - b * bx) / dt;
     const mv = Math.hypot(nx - qx, ny - qy); qx = nx; qy = ny; if (mv < 0.02) break; }
-  return Math.hypot(qx - x0, qy - y0) > 2.5 ? [x0, y0] : [qx, qy]; }
+  return Math.hypot(qx - x0, qy - y0) > R * 0.7 ? [x0, y0] : [qx, qy]; }
 onmessage = e => {
-  const { buf, w, h, t } = e.data, img = { data: new Uint8ClampedArray(buf), width: w, height: h }, t0 = performance.now();
-  let ms = []; try { ms = det.detect(img); } catch (_) { }
-  const out = ms.map(m => ({ id: m.id, c: m.corners.map(p => subpix(img, p.x, p.y)) }));
+  if (e.data.ids) { VALID = new Set(e.data.ids); return; }
+  const { buf, w, h, t } = e.data, img = { data: new Uint8ClampedArray(buf), width: w, height: h }, t0 = performance.now(), got = new Map();
+  const ok = id => !VALID || VALID.has(id);
+  try { for (const m of detectK(det, half(img), 3)) if (ok(m.id)) got.set(m.id, m.corners.map(p => [p.x * 2 + 0.5, p.y * 2 + 0.5])); // halbe Auflösung: schnell, robust gegen Unschärfe
+    if (got.size < 4) for (const m of detectK(det2, img, 6)) if (ok(m.id) && !got.has(m.id)) got.set(m.id, m.corners.map(p => [p.x, p.y])); } catch (_) { } // volle Auflösung nur bei Bedarf (weit weg)
+  const out = [...got].map(([id, c]) => { const side = Math.hypot(c[0][0] - c[1][0], c[0][1] - c[1][1]), R = Math.max(2, Math.min(8, Math.round(side / 10))); return { id, side, c: c.map(p => subpix(img, p[0], p[1], R)) }; });
   let r = 0, g = 0, b = 0, n = 0; const d = img.data; for (let i = 0; i < d.length; i += 4 * 23) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; } // Licht-Schätzung
   postMessage({ t, w, h, ms: out, rgb: [r / n, g / n, b / n], ms_cost: performance.now() - t0, buf }, [buf]);
 };
@@ -4926,7 +4997,9 @@ onmessage = e => {
 <script>
 {
 // ===================== Blatt-Geometrie (mm, Ursprung Blattmitte, y nach oben) =====================
-const SCALE = 50, MK = 20, MARKERS = [{ id: 0, c: [-125, 82] }, { id: 1, c: [125, 82] }, { id: 2, c: [-125, -82] }, { id: 3, c: [125, -82] }];
+const SCALE = 50, MK = 28; // Blatt v2: 12 Marken à 28 mm rund um den Rand (viele Punkte, weit verteilt → ruhige Lage, Hand verdeckt nie alle)
+const MARKERS = [[-124, 80], [-62, 80], [0, 80], [62, 80], [124, 80], [-124, 0], [124, 0], [-124, -80], [-62, -80], [0, -80], [62, -80], [124, -80]].map((c, i) => ({ id: 10 + i, c, s: MK }));
+const MARKERS_V1 = [{ id: 0, c: [-125, 82], s: 20 }, { id: 1, c: [125, 82], s: 20 }, { id: 2, c: [-125, -82], s: 20 }, { id: 3, c: [125, -82], s: 20 }]; // alte Blätter bleiben nutzbar
 const S = MODEL.sohle, FP = { x: -40, y: 0 };
 const SCX = (S.x0 + S.x1) / 2, SCY = (S.y0 + S.y1) / 2;
 const m2s = (x, y) => [FP.x + (x - SCX) * 1000 / SCALE, FP.y + (y - SCY) * 1000 / SCALE];
@@ -4948,12 +5021,12 @@ function sheetSVG() {
     const [a, b] = bbox(e); if (/IfcDoor|IfcWindow/.test(e.c)) { const k = (b[0] - a[0]) < (b[1] - a[1]) ? 0 : 1; a[k] -= 0.1; b[k] += 0.1; } const q0 = m2s(a[0], a[1]), q1 = m2s(b[0], b[1]), col = e.c === 'IfcWall' ? '#5b6573' : e.c === 'IfcWindow' ? '#9cc3f0' : e.c === 'IfcDoor' ? '#ffffff' : '#8a94a2';
     o.push(`<rect x="${X(q0[0])}" y="${Y(q1[1])}" width="${Math.max(.4, q1[0] - q0[0])}" height="${Math.max(.4, q1[1] - q0[1])}" fill="${col}"${e.c === 'IfcDoor' ? ' stroke="#8a94a2" stroke-width=".3"' : ''}/>`); }
   const w = (S.x1 - S.x0), d = (S.y1 - S.y0);
-  o.push(`<text x="${X((p0[0] + p1[0]) / 2)}" y="${Y(p0[1]) + 8}" font-size="4" font-family="Arial" font-weight="700" text-anchor="middle" fill="#1d2530">${esc(S.t || 'Sohle')} · ${nf(w)} × ${nf(d)} m · M 1:${SCALE}</text>`);
+  o.push(`<text x="${X((p0[0] + p1[0]) / 2)}" y="${Y(p0[1]) - 9}" font-size="4" font-family="Arial" font-weight="700" text-anchor="middle" fill="#1d2530">${esc(S.t || 'Sohle')} · ${nf(w)} × ${nf(d)} m · M 1:${SCALE}</text>`);
   o.push(`<text x="${X(p0[0]) - 3}" y="${Y(p1[1]) + 4}" font-size="5" font-family="Arial" font-weight="700" text-anchor="end">N</text><path d="M${X(p0[0]) - 6} ${Y(p1[1]) + 12}l2-6 2 6z" fill="#1d2530"/>`);
   // Maßleiste 100 mm
-  const mx = X(-90), my = Y(-74); o.push(`<g stroke="#1d2530" stroke-width=".4"><line x1="${mx}" y1="${my}" x2="${mx + 100}" y2="${my}"/>${[0, 20, 40, 60, 80, 100].map(t => `<line x1="${mx + t}" y1="${my - 2}" x2="${mx + t}" y2="${my + 2}"/>`).join('')}</g><text x="${mx}" y="${my + 7}" font-size="3.2" font-family="Arial" fill="#1d2530">Kontrollmaß 100 mm = ${nf(100 * SCALE / 1000)} m (bei 100 % Druck)</text>`);
+  const mx = X(24), my = Y(-52); o.push(`<g stroke="#1d2530" stroke-width=".4"><line x1="${mx}" y1="${my}" x2="${mx + 100}" y2="${my}"/>${[0, 20, 40, 60, 80, 100].map(t => `<line x1="${mx + t}" y1="${my - 2}" x2="${mx + t}" y2="${my + 2}"/>`).join('')}</g><text x="${mx}" y="${my - 4}" font-size="3.2" font-family="Arial" fill="#1d2530">Kontrollmaß 100 mm = ${nf(100 * SCALE / 1000)} m (bei 100 % Druck)</text>`);
   // ArUco-Marken
-  for (const m of MARKERS) { const cell = MK / 8, tot = cell * 10, x0 = X(m.c[0]) - tot / 2, y0 = Y(m.c[1]) - tot / 2;
+  for (const m of MARKERS) { const cell = m.s / 8, tot = cell * 10, x0 = X(m.c[0]) - tot / 2, y0 = Y(m.c[1]) - tot / 2;
     o.push(DICT.generateSVG(m.id).replace('<svg xmlns="http://www.w3.org/2000/svg"', `<svg x="${x0}" y="${y0}" width="${tot}" height="${tot}" shape-rendering="crispEdges"`)); }
   // QR
   const qx = 56, qy = 54, qs = 38;
@@ -4963,8 +5036,8 @@ function sheetSVG() {
   else o.push(`<rect x="${X(qx)}" y="${Y(qy)}" width="${qs}" height="${qs}" fill="none" stroke="#e8590c" stroke-dasharray="2 1.5"/><text x="${X(qx + qs / 2)}" y="${Y(qy - qs / 2)}" font-size="3.4" font-family="Arial" text-anchor="middle" fill="#e8590c">QR erst nach HTTPS-Hosting</text>`);
   o.push(`<text x="${X(qx + qs / 2)}" y="${Y(qy - qs) + 6}" font-size="3.6" font-family="Arial" font-weight="700" text-anchor="middle">Scannen → Modell in AR</text>`);
   // Schriftfeld
-  const tb = [24, -58, 106, -98]; o.push(`<rect x="${X(tb[0])}" y="${Y(tb[1])}" width="${tb[2] - tb[0]}" height="${tb[1] - tb[3]}" fill="#fff" stroke="#1d2530" stroke-width=".35"/>`);
-  [[`IFC MODELL EDU · AR-Blatt`, 4, 700], [esc(MODEL.file), 3, 400], [`Sohle · M 1:${SCALE} · A4 quer · ${Object.keys(MODEL.storeys).join(' + ')}`, 3, 400], [`Marken ArUco MIP 36h12 · ${MK} mm`, 2.6, 400], [`Blatt flach · gut beleuchtet · 100 % drucken`, 2.6, 400]].forEach((l, i) =>
+  const tb = [24, 4, 106, -40]; o.push(`<rect x="${X(tb[0])}" y="${Y(tb[1])}" width="${tb[2] - tb[0]}" height="${tb[1] - tb[3]}" fill="#fff" stroke="#1d2530" stroke-width=".35"/>`);
+  [[`IFC MODELL EDU · AR-Blatt`, 4, 700], [esc(MODEL.file), 3, 400], [`Sohle · M 1:${SCALE} · A4 quer · ${Object.keys(MODEL.storeys).join(' + ')}`, 3, 400], [`12 Marken ArUco MIP 36h12 · ${MK} mm`, 2.6, 400], [`Blatt flach · gut beleuchtet · 100 % drucken`, 2.6, 400]].forEach((l, i) =>
     o.push(`<text x="${X(tb[0]) + 3}" y="${Y(tb[1]) + 6.5 + i * 7}" font-size="${l[1]}" font-family="Arial" font-weight="${l[2]}" fill="#1d2530">${l[0]}</text>`));
   o.push('</svg>'); return o.join('');
 }
@@ -5047,11 +5120,13 @@ $('seg').onclick = ev => { const b = ev.target.closest('button'); if (!b) return
   for (const x of $('seg').children) x.setAttribute('aria-pressed', x.dataset.m === mode); $('hint').textContent = clipZ == null ? 'Element antippen für Details' : mode === 'Sohle' ? 'Nur die Sohle – deckt sich mit dem Druck' : `Schnitt ${mode} +1,20 m · rot = geschnitten`; sel(null); draw(); };
 
 // ===================== Kamera, Erkennung (Worker), Sensor-Fusion =====================
-const vid = $('vid'), stage = $('stage'), work = document.createElement('canvas'), wctx = work.getContext('2d', { willReadFrequently: true });
-let VW = 0, VH = 0, F = 0, fVotes = [], fLocked = false, frozen = false, frozenPose = null, busy = false, dispT = 0, nSeen = 0, seenWall = -1e9, light = { L: 140, rgb: [1, 1, 1] };
+const vid = $('vid'), stage = $('stage'), bg = $('bg'), bgx = bg.getContext('2d');
+let VW = 0, VH = 0, F = 0, fVotes = [], fLocked = false, frozen = false, frozenPose = null, dispT = 0, shownT = -1, nSeen = 0, seenWall = -1e9, light = { L: 140, rgb: [1, 1, 1] };
 const CV2GL = new THREE.Matrix4().makeScale(1, -1, -1), LAT = 45;
-const WORLD = {}; for (const m of MARKERS) { const h = MK / 2000, [cx, cy] = [m.c[0] / 1000, m.c[1] / 1000]; WORLD[m.id] = [[cx - h, cy + h], [cx + h, cy + h], [cx + h, cy - h], [cx - h, cy - h]]; }
-const trk = createTracker(THREE), worker = new Worker(URL.createObjectURL(new Blob([$('wsrc').textContent], { type: 'text/javascript' })));
+const WORLD = {}; for (const m of [...MARKERS, ...MARKERS_V1]) { const h = m.s / 2000, [cx, cy] = [m.c[0] / 1000, m.c[1] / 1000]; WORLD[m.id] = [[cx - h, cy + h], [cx + h, cy + h], [cx + h, cy - h], [cx - h, cy - h]]; }
+const trk = createTracker(THREE), WURL = URL.createObjectURL(new Blob([$('wsrc').textContent], { type: 'text/javascript' }));
+// Zwei Worker im Wechsel: jedes Kamerabild wird analysiert und genau dieses Bild mit seiner Lage angezeigt (Modell klebt am Papier)
+const POOL = [0, 1].map(() => { const c = document.createElement('canvas'), w = { wk: new Worker(WURL), c, x: c.getContext('2d', { willReadFrequently: true }), busy: false }; w.wk.postMessage({ ids: Object.keys(WORLD).map(Number) }); w.wk.onmessage = ev => onResult(w, ev.data); return w; });
 window.__dbg = {};
 function layout() { if (!VW) return; const s = Math.max(innerWidth / VW, innerHeight / VH), w = VW * s, h = VH * s; stage.style.width = w + 'px'; stage.style.height = h + 'px'; renderer.setSize(w, h, false); draw(); }
 addEventListener('resize', layout);
@@ -5070,27 +5145,32 @@ $('bStart').onclick = async () => {
 function onFrame(now, md) {
   if (vid.videoWidth !== VW) { VW = vid.videoWidth; VH = vid.videoHeight; layout(); }
   const tc = md && md.captureTime ? md.captureTime : (md ? md.expectedDisplayTime : now) - LAT;
-  if (!frozen) { dispT = tc; if (!busy) grab(tc); draw(); }
+  if (!frozen) { const w = POOL.find(w => !w.busy); if (w) grab(w, tc); }
   if (md !== null) vid.requestVideoFrameCallback(onFrame);
 }
-function grab(t) { const sc = Math.min(1, 1280 / Math.max(VW, VH)), w = Math.round(VW * sc), h = Math.round(VH * sc); if (work.width !== w) { work.width = w; work.height = h; }
-  wctx.drawImage(vid, 0, 0, w, h); const img = wctx.getImageData(0, 0, w, h); busy = true; worker.postMessage({ buf: img.data.buffer, w, h, t, sc }, [img.data.buffer]); }
-worker.onmessage = ev => { busy = false; const r = ev.data, sc = r.w / VW, src = [], dst = [];
-  const ms = r.ms.filter(m => WORLD[m.id]); for (const m of ms) m.c.forEach((p, i) => { src.push(WORLD[m.id][i]); dst.push([p[0] / sc - VW / 2, p[1] / sc - VH / 2]); });
-  nSeen = ms.length; Object.assign(window.__dbg, { ids: ms.map(m => m.id), n: src.length, cost: Math.round(r.ms_cost), fused: trk.fused, stats: trk.stats });
+function grab(W, t) { const sc = Math.min(1, 1280 / Math.max(VW, VH)), w = Math.round(VW * sc), h = Math.round(VH * sc); if (W.c.width !== w) { W.c.width = w; W.c.height = h; }
+  W.x.drawImage(vid, 0, 0, w, h); const img = W.x.getImageData(0, 0, w, h); W.busy = true; W.wk.postMessage({ buf: img.data.buffer, w, h, t, sc }, [img.data.buffer]); }
+function onResult(W, r) { W.busy = false; measure(r);
+  if (r.t > shownT && !frozen) { shownT = dispT = r.t; if (bg.width !== W.c.width) { bg.width = W.c.width; bg.height = W.c.height; } bgx.drawImage(W.c, 0, 0); draw(); if (window.__test) window.__test(W.c, r.t); } }
+function measure(r) { const sc = r.w / VW, src = [], dst = [], grp = [];
+  const ms = r.ms.filter(m => WORLD[m.id]); for (const m of ms) m.c.forEach((p, i) => { src.push(WORLD[m.id][i]); dst.push([p[0] / sc - VW / 2, p[1] / sc - VH / 2]); grp.push(m.id); });
+  nSeen = ms.length; Object.assign(window.__dbg, { ids: ms.map(m => m.id), n: src.length, cost: Math.round(r.ms_cost), fused: trk.fused, lag: trk.lag, stats: trk.stats, frames: (window.__dbg.frames || 0) + 1 });
   // Licht aus dem Kamerabild: Belichtung und Farbstimmung des Modells folgen dem Raum
   const L = .299 * r.rgb[0] + .587 * r.rgb[1] + .114 * r.rgb[2], mx = Math.max(...r.rgb, 1); light.L += (L - light.L) * .15; light.rgb = light.rgb.map((v, i) => v + (r.rgb[i] / mx - v) * .15);
-  if (src.length < 4) return; const H = homography(src, dst); if (!H) return;
-  if (!fLocked && ms.length >= 3) { const f = estimateF(H), Lg = Math.max(VW, VH); if (f && f > 0.55 * Lg && f < 1.3 * Lg) { fVotes.push(f); const s = fVotes.slice().sort((a, b) => a - b); F = s[s.length >> 1]; if (fVotes.length >= 25) fLocked = true; } }
-  poseFromH(H); const rms = reproj(src, dst); Object.assign(window.__dbg, { rms: +rms.toFixed(2), F: Math.round(F), fLocked });
-  if (rms > 6 + 0.004 * Math.max(VW, VH)) return;
-  const P = new THREE.Vector3(), Q = new THREE.Quaternion(); lastCV.decompose(P, Q, new THREE.Vector3()); if (trk.vision(r.t, Q, P, rms)) seenWall = performance.now(); };
+  if (ms.length >= 2) { // volle Lage: robust + Gauss-Newton über alle Ecken
+    if (!fLocked && ms.length >= 3) { const H = Pose.homography(src, dst), f = H && Pose.estimateF(H), Lg = Math.max(VW, VH); if (f && f > 0.55 * Lg && f < 1.3 * Lg) { fVotes.push(f); const s = fVotes.slice().sort((a, b) => a - b); F = s[s.length >> 1]; if (fVotes.length >= 25) fLocked = true; } }
+    trk.setF(F); const p = Pose.solve6(src, dst, grp, F); if (!p || !(p.t[2] > 0.03)) return; Object.assign(window.__dbg, { rms: +p.rms.toFixed(2), F: Math.round(F), fLocked, used: p.n });
+    if (p.rms > 4 + 0.003 * Math.max(VW, VH)) return; const { Q, P } = toQP(p.R, p.t); if (trk.vision(r.t, Q, P, p.rms)) seenWall = performance.now();
+  } else if (ms.length === 1 && ms[0].side > 40) { // eine Marke: nur Verschiebung, Drehung aus Vorhersage/Gyro
+    const pr = trk.pose(r.t); if (!pr || pr.opacity === 0) return; const Rm = new THREE.Matrix4().makeRotationFromQuaternion(pr.Q).elements, R = [[Rm[0], Rm[4], Rm[8]], [Rm[1], Rm[5], Rm[9]], [Rm[2], Rm[6], Rm[10]]];
+    const p = Pose.solveT(src, dst, F, R); if (!p || p.rms > 3 || !(p.t[2] > 0.03)) return; if (trk.vision(r.t, pr.Q, new THREE.Vector3(...p.t), p.rms, true)) seenWall = performance.now(); } }
+function toQP(R, t) { const M = new THREE.Matrix4().set(R[0][0], R[0][1], R[0][2], t[0], R[1][0], R[1][1], R[1][2], t[1], R[2][0], R[2][1], R[2][2], t[2], 0, 0, 0, 1), P = new THREE.Vector3(), Q = new THREE.Quaternion(); M.decompose(P, Q, new THREE.Vector3()); return { Q, P }; }
 const M4 = new THREE.Matrix4(), ONE = new THREE.Vector3(1, 1, 1);
 function draw() {
   if (!VW) return; const p = frozen ? frozenPose : trk.pose(dispT), op = p ? p.opacity : 0;
   canvas.style.opacity = op; anchor.visible = op > 0; $('bHold').disabled = !p || op === 0;
   $('dot').classList.toggle('ok', op > 0);
-  $('status').textContent = frozen ? 'Standbild · Modell fixiert' : p && performance.now() - seenWall < 700 ? `Blatt erkannt · ${nSeen}/4 Marken${trk.fused ? ' · Sensor-Fusion' : ''}` : op > 0 ? (trk.fused ? 'Blatt verdeckt · Gyro hält das Modell' : 'Blatt kurz verdeckt …') : 'Blatt suchen …';
+  $('status').textContent = frozen ? 'Standbild · Modell fixiert' : p && performance.now() - seenWall < 700 ? `Blatt erkannt · ${nSeen} Marken${trk.fused ? ' · Sensor-Fusion' : ''}` : op > 0 ? (trk.fused ? 'Blatt verdeckt · Gyro hält das Modell' : 'Blatt kurz verdeckt …') : 'Blatt suchen …';
   if (p) { anchor.matrix.multiplyMatrices(CV2GL, M4.compose(p.P, p.Q, ONE)); anchor.updateMatrixWorld(true); }
   cam.fov = 2 * Math.atan(VH / 2 / F) * 180 / Math.PI; cam.aspect = VW / VH; cam.updateProjectionMatrix();
   const k = THREE.MathUtils.clamp(light.L / 135, .55, 1.35); renderer.toneMappingExposure = .75 + .35 * k; sun.intensity = 2.2 + 1.4 * k; hemi.color.setRGB(...light.rgb.map(v => .55 + .45 * v));
@@ -5099,37 +5179,6 @@ function draw() {
 }
 $('bHold').onclick = () => { if (!frozen) { const p = trk.pose(dispT); if (!p) return; frozen = true; frozenPose = p; vid.pause(); } else { frozen = false; vid.play(); }
   $('bHold').setAttribute('aria-pressed', frozen); $('bHold').textContent = frozen ? 'Weiter' : 'Fixieren'; draw(); };
-function solve(A, b) { const n = b.length; for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]]; const d = A[c][c]; if (Math.abs(d) < 1e-12) return null;
-    for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / d; for (let k = c; k < n; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } } return b.map((v, i) => v / A[i][i]); }
-function homography(src, dst) { // src: Welt (m), dst: Bild (zentriert, px) – normalisiert, kleinste Quadrate (h33 = 1)
-  const ns = pts => { let mx = 0, my = 0; pts.forEach(p => { mx += p[0]; my += p[1]; }); mx /= pts.length; my /= pts.length; let s = 0; pts.forEach(p => s += Math.hypot(p[0] - mx, p[1] - my)); s = Math.SQRT2 * pts.length / s; return { mx, my, s, p: pts.map(p => [(p[0] - mx) * s, (p[1] - my) * s]) }; };
-  const a = ns(src), b = ns(dst), N = Array.from({ length: 8 }, () => Array(8).fill(0)), r = Array(8).fill(0);
-  for (let i = 0; i < src.length; i++) { const [x, y] = a.p[i], [u, v] = b.p[i]; for (const [row, rhs] of [[[x, y, 1, 0, 0, 0, -u * x, -u * y], u], [[0, 0, 0, x, y, 1, -v * x, -v * y], v]]) for (let j = 0; j < 8; j++) { r[j] += row[j] * rhs; for (let k = 0; k < 8; k++) N[j][k] += row[j] * row[k]; } }
-  const h = solve(N, r); if (!h) return null; const Hn = [[h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1]];
-  const Ta = [[a.s, 0, -a.s * a.mx], [0, a.s, -a.s * a.my], [0, 0, 1]], Tbi = [[1 / b.s, 0, b.mx], [0, 1 / b.s, b.my], [0, 0, 1]];
-  const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])); return mul(mul(Tbi, Hn), Ta); }
-function estimateF(H) { const [h11, h12] = [H[0][0], H[0][1]], [h21, h22] = [H[1][0], H[1][1]], [h31, h32] = [H[2][0], H[2][1]]; const out = [];
-  const d1 = h31 * h32, d2 = h31 * h31 - h32 * h32; if (Math.abs(d1) > 1e-9) out.push([-(h11 * h12 + h21 * h22) / d1, Math.abs(d1)]); if (Math.abs(d2) > 1e-9) out.push([-(h11 * h11 + h21 * h21 - h12 * h12 - h22 * h22) / d2, Math.abs(d2)]);
-  let s = 0, w = 0; for (const [f2, wt] of out) if (f2 > 0) { s += Math.sqrt(f2) * wt; w += wt; } return w ? s / w : null; }
-function poseFromH(H) { const c = H.map(r => r.slice()); for (let j = 0; j < 3; j++) { c[0][j] /= F; c[1][j] /= F; }
-  const col = j => new THREE.Vector3(c[0][j], c[1][j], c[2][j]); let h1 = col(0), h2 = col(1), h3 = col(2); const l = 2 / (h1.length() + h2.length()); h1.multiplyScalar(l); h2.multiplyScalar(l); h3.multiplyScalar(l);
-  if (h3.z < 0) { h1.negate(); h2.negate(); h3.negate(); }
-  const a = h1.clone().normalize(), b = h2.clone().normalize(), cc = a.clone().add(b).normalize(), dd = new THREE.Vector3().crossVectors(cc, new THREE.Vector3().crossVectors(a, b)).normalize();
-  const r1 = cc.clone().add(dd).multiplyScalar(Math.SQRT1_2), r2 = cc.clone().sub(dd).multiplyScalar(Math.SQRT1_2), r3 = new THREE.Vector3().crossVectors(r1, r2);
-  const m = new THREE.Matrix4().set(r1.x, r2.x, r3.x, h3.x, r1.y, r2.y, r3.y, h3.y, r1.z, r2.z, r3.z, h3.z, 0, 0, 0, 1); lastCV = m; return new THREE.Matrix4().multiplyMatrices(CV2GL, m); }
-let lastCV = null;
-function reproj(src, dst) { const e = lastCV.elements; let s = 0; src.forEach((X, i) => { const x = e[0] * X[0] + e[4] * X[1] + e[12], y = e[1] * X[0] + e[5] * X[1] + e[13], z = e[2] * X[0] + e[6] * X[1] + e[14]; s += (F * x / z - dst[i][0]) ** 2 + (F * y / z - dst[i][1]) ** 2; }); return Math.sqrt(s / src.length); }
-function gray(d, w, x, y) { const i = (y * w + x) * 4; return 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; }
-function subpix(img, x0, y0) { // Ecke auf Subpixel verfeinern (wie cornerSubPix)
-  const { data: d, width: w, height: h } = img, R = 4; let qx = x0, qy = y0;
-  for (let it = 0; it < 8; it++) { let a = 0, b = 0, c = 0, bx = 0, by = 0; const cx = Math.round(qx), cy = Math.round(qy);
-    if (cx - R - 1 < 0 || cy - R - 1 < 0 || cx + R + 1 >= w || cy + R + 1 >= h) return [x0, y0];
-    for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) { const gx = (gray(d, w, x + 1, y) - gray(d, w, x - 1, y)) / 2, gy = (gray(d, w, x, y + 1) - gray(d, w, x, y - 1)) / 2;
-      const gxx = gx * gx, gxy = gx * gy, gyy = gy * gy; a += gxx; b += gxy; c += gyy; bx += gxx * x + gxy * y; by += gxy * x + gyy * y; }
-    const det = a * c - b * b; if (Math.abs(det) < 1e-6) return [x0, y0]; const nx = (c * bx - b * by) / det, ny = (a * by - b * bx) / det;
-    const mv = Math.hypot(nx - qx, ny - qy); qx = nx; qy = ny; if (mv < 0.02) break; }
-  return Math.hypot(qx - x0, qy - y0) > 2.5 ? [x0, y0] : [qx, qy]; }
-const alpha = (cut, dt) => 1 / (1 + 1 / (2 * Math.PI * cut * dt));
 // ===================== Antippen → Element =====================
 const OZ = e => ({ IfcWall: e.s === ST[0][0] ? '012.01.01' : '012.01.02', IfcDoor: '026.02.01', IfcWindow: '026.01.01', IfcCovering: e.s === ST[0][0] ? '025.01.01' : '025.01.02' }[e.c] || (e.pt === 'BASESLAB' ? '013.02.01' : e.c === 'IfcSlab' ? (e.s === ST[0][0] ? '013.03.01' : '013.03.02') : '–'));
 let picked = null;
@@ -5138,7 +5187,7 @@ function sel(m) { if (picked) picked.material.emissive.setHex(0); picked = m; co
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 canvas.addEventListener('pointerup', ev => { if (!anchor.visible) return; const r = canvas.getBoundingClientRect(); ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
   const hits = ray.intersectObjects(meshes, false).filter(h => clipZ == null || model.worldToLocal(h.point.clone()).z <= clipZ); sel(hits.length ? hits[0].object : null); });
-window.__app = { sheetSVG, MODES, screenOf: tag => { const m = meshes.find(x => x.userData.t === tag); if (!m) return null; m.geometry.computeBoundingBox(); const c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); m.localToWorld(c); c.project(cam); const r = canvas.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height]; } };
+window.__app = { sheetSVG, MODES, poseCV: t => { const p = trk.pose(t); if (!p) return null; return { e: Array.from(new THREE.Matrix4().compose(p.P, p.Q, new THREE.Vector3(1, 1, 1)).elements), F, VW, VH, op: p.opacity }; }, screenOf: tag => { const m = meshes.find(x => x.userData.t === tag); if (!m) return null; m.geometry.computeBoundingBox(); const c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); m.localToWorld(c); c.project(cam); const r = canvas.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height]; } };
 }
 </script>
 </body>
