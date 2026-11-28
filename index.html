@@ -5775,9 +5775,9 @@ function startWalk(P, G) {
   const hemi = setupEnv(renderer, scene); hemi.intensity = 0.75; renderer.toneMappingExposure = 0.82;
   { const c = document.createElement('canvas'); c.width = 16; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#6f9fd8'); gr.addColorStop(.48, '#cfe0f0'); gr.addColorStop(.52, '#e7ece9'); gr.addColorStop(1, '#a9b39a'); g.fillStyle = gr; g.fillRect(0, 0, 16, 256);
     const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; scene.background = t; }
-  scene.fog = new THREE.Fog(0xd9e4ec, 45, 180);
+  scene.fog = new THREE.Fog(0xd9e4ec, Math.max(45, SZ * 1.5), Math.max(180, SZ * 6 + 120)); cam.far = Math.max(400, SZ * 9 + 200); cam.updateProjectionMatrix(); // große Projekte: Nebel und Sichtweite mitwachsen lassen
   const kit = buildKit(P, G); kit.root.rotation.x = -Math.PI / 2; scene.add(kit.root); // y oben; Süden (Modell −y) bei +z
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(170, 48), new THREE.MeshStandardMaterial({ map: (() => { const t = TX.gras[0].clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(90, 90); return t; })(), color: 0xd8dccb, roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(170, SZ * 3), 48), new THREE.MeshStandardMaterial({ map: (() => { const t = TX.gras[0].clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(90, 90); return t; })(), color: 0xd8dccb, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = P.terrain - P.zBase - 0.028; ground.receiveShadow = true; scene.add(ground);
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.6), sb = SZ * .8 + 9; sun.position.set(-.5 * sb, sb + HT, .6 * sb); sun.target.position.set(0, HT / 3, 0); sun.castShadow = true; sun.shadow.mapSize.set(SZ > 40 ? 4096 : 2048, SZ > 40 ? 4096 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
   Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: sb * 4 + HT }); scene.add(sun, sun.target);
