@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141a22">
-<title>IFC MODELL EDU · AR-Blatt</title>
+<title>IFC MODELL EDU · AR</title>
 <style>
 /* VOICE: technisches Werkzeug, ruhig · IDEA: das gedruckte AR-Blatt ist das Bild · PICTURE: A4-Vorschau / Kamerabild · COLOUR: Weiß, Tinte #1d2530, Blau #1f6feb, Schnitt #cc3f68 · TYPE: system-ui · LAYOUT: Blatt links, Bedienung rechts; AR vollflächig */
 :root{--ink:#1d2530;--mut:#6b7684;--line:#e1e6ec;--bg:#eef1f5;--blue:#1f6feb;--cut:#cc3f68;--ok:#2f9e44}
@@ -47,8 +47,8 @@ aside{display:flex;flex-direction:column;gap:14px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .row{display:flex;gap:6px}.row .seg{flex:1}.hold{border:0;border-radius:10px;min-width:84px;font-weight:700;background:var(--bg);color:var(--ink)}.hold[aria-pressed=true]{background:var(--blue);color:#fff}.hold:disabled{opacity:.45}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
-#info{background:rgba(255,255,255,.97);border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;font-size:13px}
-#info b{font-size:14px}#info .gid{font:11px ui-monospace,Menlo,monospace;color:var(--ink)}#info .m{color:var(--mut)}
+#info,#rinfo,#winfo{background:rgba(255,255,255,.97);border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;font-size:13px}
+#info b,#rinfo b,#winfo b{font-size:14px}#rinfo .m,#winfo .m{color:var(--mut)}#rinfo .gid,#winfo .gid{font:11px ui-monospace,Menlo,monospace}.info .gid,#info .gid{font:11px ui-monospace,Menlo,monospace;color:var(--ink)}#info .m{color:var(--mut)}
 #start{position:absolute;inset:0;display:grid;place-items:center;background:#141a22;color:#fff;padding:24px;text-align:center}
 #start .box{max-width:340px;display:flex;flex-direction:column;gap:14px;align-items:center}
 #start p{color:#c3ccd6;margin:0}
@@ -56,7 +56,58 @@ aside{display:flex;flex-direction:column;gap:14px}
 #err{color:#ffc9c9;font-size:14px}
 /* ---------- Druck ---------- */
 @page{size:A4 landscape;margin:0}
-@media print{body{background:#fff}#desk>*:not(#paper),#ar{display:none!important}#desk{display:block;padding:0}#paper{box-shadow:none;width:297mm;height:210mm}}
+@media print{body{background:#fff}#desk>*:not(#paper),#ar,#home,#room,#walk{display:none!important}#desk{display:block;padding:0}#paper{box-shadow:none;width:297mm;height:210mm}}
+
+/* ---------- Start: drei Wege ---------- */
+#home{min-height:100%;background:#fff;display:flex;flex-direction:column;gap:14px;padding:max(18px,env(safe-area-inset-top)) 18px 24px;max-width:560px;margin:0 auto}
+.hhead{display:flex;align-items:center;gap:10px;background:#1d2530;color:#fff;margin:-18px -18px 6px;padding:22px 18px 18px}
+.hhead .t{font-weight:700;font-size:18px}.hhead .s{color:#aab4c0;font-size:13px}
+#home h1{font-size:21px;line-height:1.25}
+.opt{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:0 1px 3px rgba(20,30,45,.06)}
+.opt:active{background:var(--bg)}
+.opt svg{flex:0 0 44px;height:44px}
+.opt b{display:block;font-size:17px}.opt small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
+.opt em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:650;color:#0b5c8f;background:#e7f1fb;border-radius:99px;padding:2px 10px}
+.opt em.no{color:#8a4b08;background:#fff4e6}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:auto}
+/* ---------- gemeinsame Overlays ---------- */
+.back{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:0 6px 2px 0}
+.menu{position:absolute;left:0;top:50%;transform:translateY(-50%);width:52px;height:56px;border:0;border-radius:0 12px 12px 0;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5}
+.menu svg{width:26px;height:26px}
+.layers{position:absolute;left:60px;top:50%;transform:translateY(-50%);max-height:72vh;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;background:rgba(16,22,30,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:14px;padding:12px 14px;z-index:5;width:min(330px,calc(100vw - 72px))}
+.layers h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9fb0c2;margin:8px 0 2px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:0 0 42px;height:24px;border-radius:99px;background:#5b6573;position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:#4c9aa6}.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+.info{background:rgba(255,255,255,.97);border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;font-size:13px}
+.info b{font-size:14px}.info .gid{font:11px ui-monospace,Menlo,monospace;color:var(--ink)}.info .m{color:var(--mut)}
+.small{font-size:13px;color:#c3ccd6;margin:0}
+/* ---------- Raum-AR ---------- */
+#room{position:fixed;inset:0;background:#141a22;color:#fff}
+#room canvas{position:absolute;inset:0;width:100%;height:100%}
+#room.xr{background:transparent}#room.xr canvas{display:none}#room:not(.xr) .xr-only{display:none!important}#room.xr #rstart{display:none}
+#rstart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 36px));display:flex;flex-direction:column;gap:12px}
+#rstart .btn{text-align:center;text-decoration:none;font-size:17px}
+.qlink{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:12px;padding:8px;text-decoration:none}
+.qlink img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#e9eef3}.qlink small{color:var(--mut)}
+.err{color:#ffc9c9;font-size:14px}
+.xbtn{margin-left:auto;border:0;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;font-weight:650;padding:6px 10px}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.row2 button{border:0;border-radius:10px;min-height:40px;background:var(--bg);color:var(--ink);font-weight:650;font-size:13px}
+/* ---------- Rundgang ---------- */
+#walk{position:fixed;inset:0;background:#cfe0f0;overflow:hidden;touch-action:none}
+#walk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wside{position:absolute;right:10px;top:calc(max(12px,env(safe-area-inset-top)) + 54px);display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.seg.v{grid-template-columns:repeat(2,minmax(0,1fr));width:180px}
+.tog{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:rgba(255,255,255,.95);font-weight:650;color:var(--ink)}.tog[aria-pressed=true]{background:var(--blue);color:#fff}
+.wbar{display:flex;align-items:flex-end;gap:10px}
+.wbar .seg{flex:1;background:rgba(255,255,255,.95)}
+.joy{flex:0 0 112px;height:112px;border-radius:50%;background:rgba(16,22,30,.35);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;touch-action:none}
+.joy i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.25)}.joy.dim{opacity:.35}
+.hint2{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 58px);transform:translateX(-50%);background:rgba(16,20,26,.7);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -66,19 +117,43 @@ aside{display:flex;flex-direction:column;gap:14px}
   <aside>
     <div class="card"><h2>So funktioniert es</h2><ol><li>Blatt in A4 quer drucken – <b>Skalierung 100 %</b>.</li><li>Blatt flach auf den Tisch legen, gut beleuchten.</li><li>QR mit der Handykamera scannen → Seite öffnet sich.</li><li>„Kamera starten“ und auf das Blatt richten.</li></ol></div>
     <button class="btn pri" id="bPrint">Blatt drucken</button>
-    <button class="btn" id="bTest">AR hier testen (Webcam)</button>
+    <a class="btn pri" href="#rundgang" style="text-align:center;text-decoration:none">Rundgang im Browser öffnen</a>
+    <a class="btn" href="#blatt" style="text-align:center;text-decoration:none">AR-Blatt hier testen (Webcam)</a>
     <div class="card"><h2>QR-Ziel</h2><div class="url" id="qrurl"></div><div id="qrwarn" class="warn hide" style="margin-top:8px"></div></div>
     <div class="card sub" id="kontrolle">Kontrolle nach dem Druck: die Maßleiste muss genau 100 mm messen.</div>
   </aside>
 </div>
+<div id="home" class="hide">
+  <div class="hhead"><div class="logo">LG</div><div><div class="t">IFC MODELL EDU</div><div class="s" id="hname"></div></div></div>
+  <h1>Wie möchten Sie das Gebäude ansehen?</h1>
+  <a class="opt" href="#blatt"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="8" width="36" height="28" rx="2"/><rect x="8" y="12" width="6" height="6" fill="#1f6feb"/><rect x="30" y="12" width="6" height="6" fill="#1f6feb"/><rect x="8" y="26" width="6" height="6" fill="#1f6feb"/><rect x="30" y="26" width="6" height="6" fill="#1f6feb"/><path d="M17 27v-9l5-3 5 3v9z"/></svg><span><b>Auf dem QR-Blatt</b><small>Kamera auf das gedruckte Blatt richten – das Modell steht genau auf der Sohle (1:50).</small></span></a>
+  <a class="opt" href="#raum"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><path d="M4 34l14-8 22 4-14 9z"/><path d="M16 27V14l7-4 7 4v13"/><path d="M23 10v13M16 14l7 4 7-4"/></svg><span><b>Im Raum abstellen</b><small>Boden oder Tisch erkennen, Gebäude abstellen, mit zwei Fingern vergrößern bis 1:1 und hineingehen.</small><em id="hraum">…</em></span></a>
+  <a class="opt" href="#rundgang"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V18L22 7l16 11v20"/><circle cx="22" cy="22" r="3"/><path d="M22 25v8M18 29h8M17 38l5-5 5 5"/></svg><span><b>Rundgang</b><small>Virtuell um und durch das Gebäude gehen, mit dem Handy umsehen, Geschosse wechseln – auf jedem Gerät.</small></span></a>
+  <p class="foot">Alle drei Wege öffnen dasselbe IFC-Modell · <span id="hfile"></span></p>
+</div>
 <div id="ar" class="hide">
   <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="bg"></canvas><canvas id="gl"></canvas></div>
-  <div class="top"><div class="bar"><div class="logo">LG</div><span>IFC MODELL EDU · AR</span></div><div class="chip"><span class="dot" id="dot"></span><span id="status">Blatt suchen …</span></div></div>
+  <div class="top"><div class="bar"><a class="back" href="#ar" style="pointer-events:auto">‹</a><div class="logo">LG</div><span>Auf dem QR-Blatt · AR</span></div><div class="chip"><span class="dot" id="dot"></span><span id="status">Blatt suchen …</span></div></div>
+  <button id="lbtn" class="menu" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2530" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10" width="18" height="4.5" rx="1.2"/><rect x="3" y="16" width="18" height="4.5" rx="1.2"/></svg></button><div id="layers" class="layers hide"></div>
   <div class="bottom">
     <div id="info" class="hide"></div>
-    <div class="panel"><div class="row"><div class="seg" id="seg"></div><button id="bHold" class="hold" aria-pressed="false" disabled>Fixieren</button></div><div class="hint" id="hint">Element antippen für Details</div></div>
+    <div class="panel"><div class="row"><div class="hint" id="hint" style="flex:1;text-align:left;margin:0;align-self:center">Element antippen für Details</div><button id="bHold" class="hold" aria-pressed="false" disabled>Fixieren</button></div></div>
   </div>
-  <div id="start"><div class="box"><div class="logo" style="width:48px;height:48px;font-size:18px">LG</div><h1 style="font-size:24px" id="sname">IFC MODELL EDU</h1><p>Richte die Kamera auf das gedruckte AR-Blatt. Das Modell erscheint auf der Sohle, Maßstab 1:50.</p><button class="btn" id="bStart">Kamera starten</button><div id="err"></div></div></div>
+  <div id="start"><div class="box"><div class="logo" style="width:48px;height:48px;font-size:18px">LG</div><h1 style="font-size:24px" id="sname">IFC MODELL EDU</h1><p>Richte die Kamera auf das gedruckte AR-Blatt. Das Modell erscheint auf der Sohle, Maßstab 1:50.</p><button class="btn" id="bStart">Kamera starten</button><div id="err"></div><a href="#ar" style="color:#c3ccd6">‹ andere Ansicht wählen</a></div></div>
+</div>
+<div id="room" class="hide">
+  <canvas id="rgl"></canvas>
+  <div class="top"><div class="bar" style="pointer-events:auto"><a class="back" href="#ar">‹</a><div class="logo">LG</div><span>Im Raum · AR</span><button id="rexit" class="xbtn xr-only">Beenden</button></div><div class="chip xr-only"><span id="rhint"></span></div></div>
+  <button id="rlbtn" class="menu xr-only" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2530" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10" width="18" height="4.5" rx="1.2"/><rect x="3" y="16" width="18" height="4.5" rx="1.2"/></svg></button><div id="rlayers" class="layers hide"></div>
+  <div class="bottom xr-only"><div id="rinfo" class="hide"></div><div class="panel"><div class="seg" id="rscale"><button data-s="100">1:100</button><button data-s="50">1:50</button><button data-s="20" aria-pressed="true">1:20</button><button data-s="1">1:1</button></div><div class="row2"><button id="rin">Im EG stehen</button><button id="rdoor">Vor der Tür</button><button id="rre">Neu abstellen</button></div></div></div>
+  <div id="rstart"><div class="logo" style="width:48px;height:48px;font-size:18px;align-self:center">LG</div><h1 style="font-size:22px;text-align:center">Im Raum abstellen</h1></div>
+</div>
+<div id="walk" class="hide">
+  <canvas id="wgl"></canvas>
+  <div class="top"><div class="bar" style="pointer-events:auto"><a class="back" href="#ar">‹</a><div class="logo">LG</div><span>Rundgang · 1:1</span></div></div>
+  <button id="wlbtn" class="menu" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2530" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10" width="18" height="4.5" rx="1.2"/><rect x="3" y="16" width="18" height="4.5" rx="1.2"/></svg></button><div id="wlayers" class="layers hide"></div>
+  <div class="wside"><div class="seg v" id="wmode"><button data-m="walk" aria-pressed="true">Gehen</button><button data-m="orbit">Drohne</button></div><button id="wgyro" class="tog" aria-pressed="false">Handy-Blick</button></div>
+  <div class="bottom"><div id="winfo" class="hide"></div><div class="wbar"><div id="wjoy" class="joy" aria-label="Gehen"><i></i></div><div class="seg" id="wfloor"></div></div></div>
 </div>
 <script>/*! three.js r149 (mrdoob/three.js) – MIT License – see LICENSE */
 /**
@@ -4996,6 +5071,8 @@ onmessage = e => {
 </script>
 <script>
 {
+// ===================== core.js – gemeinsam für alle Modi (Blatt-AR, Raum-AR, Rundgang) =====================
+const $ = id => document.getElementById(id);
 // ===================== Blatt-Geometrie (mm, Ursprung Blattmitte, y nach oben) =====================
 const SCALE = 50, MK = 28; // Blatt v2: 12 Marken à 28 mm rund um den Rand (viele Punkte, weit verteilt → ruhige Lage, Hand verdeckt nie alle)
 const MARKERS = [[-124, 80], [-62, 80], [0, 80], [62, 80], [124, 80], [-124, 0], [124, 0], [-124, -80], [-62, -80], [0, -80], [62, -80], [124, -80]].map((c, i) => ({ id: 10 + i, c, s: MK }));
@@ -5042,38 +5119,16 @@ function sheetSVG() {
   o.push('</svg>'); return o.join('');
 }
 
-// ===================== Modus =====================
-const mobile = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
-const $ = id => document.getElementById(id);
-function showDesk() { $('desk').classList.remove('hide'); $('ar').classList.add('hide'); $('pname').textContent = MODEL.file; $('paper').innerHTML = sheetSVG();
-  $('qrurl').textContent = isHttp ? arURL : location.href; if (!isHttp) { $('qrwarn').classList.remove('hide'); $('qrwarn').textContent = 'Diese Seite läuft lokal. Damit andere per QR öffnen können, muss die Datei unter einer HTTPS-Adresse liegen (z. B. GitHub Pages, eigener Webspace). Der QR passt sich dann automatisch an.'; } }
-function showAR() { $('desk').classList.add('hide'); $('ar').classList.remove('hide'); $('sname').textContent = MODEL.file.replace(/\.ifc$/i, ''); }
-$('bPrint').onclick = () => window.print();
-$('bTest').onclick = () => { location.hash = 'ar'; showAR(); };
-if (location.hash === '#ar' || mobile) showAR(); else showDesk();
-window.addEventListener('hashchange', () => location.hash === '#ar' ? showAR() : showDesk());
 
-// ===================== Three.js-Szene: PBR-Materialien, Schatten, Umgebungslicht =====================
-const canvas = $('gl'), renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.localClippingEnabled = true; renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.physicallyCorrectLights = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, 0.01, 20);
+// ===================== Licht & Umgebung =====================
 function envTex() { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, '#f6f8fb'); gr.addColorStop(.46, '#dde4ec'); gr.addColorStop(.54, '#bdb6aa'); gr.addColorStop(1, '#6d675f'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
   g.fillStyle = '#fff'; g.fillRect(110, 34, 110, 30); g.fillRect(300, 40, 80, 22); const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
-const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromEquirectangular(envTex()).texture;
-const hemi = new THREE.HemisphereLight(0xf4f6fa, 0x8a8378, 0.9); scene.add(hemi);
-const anchor = new THREE.Group(); anchor.matrixAutoUpdate = false; anchor.visible = false; scene.add(anchor);
-const model = new THREE.Group(); model.scale.setScalar(1 / SCALE); model.position.set(FP.x / 1000 - SCX / SCALE, FP.y / 1000 - SCY / SCALE, -S.z0 / SCALE + 0.0004); anchor.add(model);
-const FW = (S.x1 - S.x0) / SCALE, FD = (S.y1 - S.y0) / SCALE, FC = new THREE.Vector3(FP.x / 1000, FP.y / 1000, 0);
-const sun = new THREE.DirectionalLight(0xfff4e6, 3.2); sun.position.copy(FC).add(new THREE.Vector3(-0.09, 0.07, 0.42)); sun.target.position.copy(FC); anchor.add(sun, sun.target);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.0006; sun.shadow.radius = 3;
-Object.assign(sun.shadow.camera, { left: -0.16, right: 0.16, top: 0.16, bottom: -0.16, near: 0.05, far: 0.8 });
-// Schatten auf dem Papier + weicher Kontaktschatten (wirkt „aufgestellt“ statt „aufgeklebt“)
-const catcher = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.23), new THREE.ShadowMaterial({ opacity: 0.3 })); catcher.receiveShadow = true; catcher.position.z = 0.0002; anchor.add(catcher);
-{ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.filter = 'blur(18px)'; g.fillStyle = '#000'; g.fillRect(48, 48, 160, 160);
-  const ao = new THREE.Mesh(new THREE.PlaneGeometry(FW * 1.6, FD * 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.42, depthWrite: false, color: 0x000000 }));
-  ao.material.alphaMap = ao.material.map; ao.position.copy(FC).setZ(0.0003); anchor.add(ao); }
+function makeRenderer(canvas, alpha) { const r = new THREE.WebGLRenderer({ canvas, alpha, antialias: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(2, devicePixelRatio)); r.localClippingEnabled = true; r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.physicallyCorrectLights = true; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; return r; }
+function setupEnv(renderer, scene) { scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(envTex()).texture; const hemi = new THREE.HemisphereLight(0xf4f6fa, 0x8a8378, 0.9); scene.add(hemi); return hemi; }
+
 // ---------- Prozedurale Texturen (keine Downloads) ----------
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function canvasTex(w, h, draw, srgb = true, rep = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c);
@@ -5093,12 +5148,20 @@ const TX = {
   tuer: [canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#c9a676'; g.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { g.strokeStyle = `rgba(120,80,40,${.05 + rnd() * .12})`; g.lineWidth = 1 + rnd() * 2; const x = rnd() * w; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 6, h / 3, x - 6, h * 2 / 3, x + 3, h); g.stroke(); }
       g.strokeStyle = '#7d8288'; g.lineWidth = 18; g.strokeRect(9, 9, w - 18, h + 20); g.fillStyle = '#2f3338'; g.fillRect(w * .78, h * .48, 26, 9); g.fillRect(w * .80, h * .47, 7, 24); }, true, false), null],
 };
-function mat(kind, e) {
-  const o = { side: THREE.DoubleSide, clippingPlanes: [clipWorld], roughness: .9, metalness: 0 }, [m, b] = TX[kind];
+function mat(kind, clip) {
+  const o = { side: THREE.DoubleSide, clippingPlanes: [clip], roughness: .9, metalness: 0 }, [m, b] = TX[kind];
   const M = kind === 'fenster' ? new THREE.MeshStandardMaterial(Object.assign(o, { map: m, transparent: true, roughness: .12, metalness: .25, envMapIntensity: 1.6, side: THREE.FrontSide, depthWrite: false }))
     : new THREE.MeshStandardMaterial(Object.assign(o, { map: m, bumpMap: b || null, bumpScale: kind === 'ks' ? .0025 : .0012, roughness: kind === 'tuer' ? .55 : kind === 'dach' ? .75 : .92, envMapIntensity: .55 }));
   M.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(!gl_FrontFacing) gl_FragColor=vec4(0.66,0.24,0.27,1.0);'); }; return M; }
+// Gelände-Texturen (Gras, Pflaster, Asphalt)
+Object.assign(TX, {
+  gras: [canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6f8a3c'; g.fillRect(0, 0, w, h); noise(g, w, h, 700, .10, 26); for (let i = 0; i < 9000; i++) { const l = 70 + rnd() * 70; g.fillStyle = `rgba(${l - 20},${l + 40},${l - 40},.55)`; g.fillRect(rnd() * w, rnd() * h, 1.5, 4 + rnd() * 5); } }), null],
+  pflaster: [canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#8f8b84'; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { const l = 175 + (rnd() - .5) * 22; g.fillStyle = `rgb(${l},${l - 3},${l - 8})`; g.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); } noise(g, w, h, 3000, .1, 2); }), null],
+  asphalt: [canvasTex(1024, 256, (g, w, h) => { g.fillStyle = '#55585c'; g.fillRect(0, 0, w, h); noise(g, w, h, 16000, .18, 2); g.fillStyle = '#e9e9e4'; for (let x = 10; x < w; x += 80) g.fillRect(x, h / 2 - 3, 44, 6); g.fillRect(0, 8, w, 4); g.fillRect(0, h - 12, w, 4); }, true, false), null],
+});
 const KIND = e => e.c === 'IfcWall' ? 'ks' : e.c === 'IfcWindow' ? 'fenster' : e.c === 'IfcDoor' ? 'tuer' : e.c === 'IfcCovering' ? 'estrich' : e.pt === 'ROOF' ? 'dach' : 'beton';
+const GRP = e => e.pt === 'ROOF' ? 'Dach' : e.pt === 'BASESLAB' ? 'Sohle' : e.s;
+const CAT = e => ({ IfcWall: 'Wand', IfcWindow: 'Fenster', IfcDoor: 'Tür', IfcCovering: 'Estrich' })[e.c] || (e.pt === 'FLOOR' ? 'Decke' : null);
 function geoOf(e, kind) { // nicht indiziert + UV: Wände/Decken 1 Textur = 1 m; Fenster/Türen über ihre Ansichtsfläche
   const [a, b] = bbox(e), ext = [0, 1, 2].map(k => b[k] - a[k]), hk = ext[0] >= ext[1] ? 0 : 1, pos = [], uv = [], P = i => [e.v[3 * i], e.v[3 * i + 1], e.v[3 * i + 2]];
   for (let i = 0; i < e.f.length; i += 3) { const t = [P(e.f[i]), P(e.f[i + 1]), P(e.f[i + 2])], u = [0, 1, 2].map(k => t[1][k] - t[0][k]), v = [0, 1, 2].map(k => t[2][k] - t[0][k]);
@@ -5106,19 +5169,72 @@ function geoOf(e, kind) { // nicht indiziert + UV: Wände/Decken 1 Textur = 1 m;
     for (const p of t) { pos.push(...p); if (kind === 'fenster' || kind === 'tuer') uv.push((p[hk] - a[hk]) / (ext[hk] || 1), (p[2] - a[2]) / (ext[2] || 1));
       else { const s = kind === 'ks' ? 1 : .5, q = ax === 2 ? [p[0], p[1]] : ax === 0 ? [p[1], p[2]] : [p[0], p[2]]; uv.push(q[0] * s, q[1] * s); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g; }
-const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6), clipWorld = new THREE.Plane();
-const meshes = [];
-for (const e of MODEL.els) { const k = KIND(e), geo = geoOf(e, k), m = new THREE.Mesh(geo, mat(k, e)); m.castShadow = k !== 'fenster'; m.receiveShadow = true; m.userData = e; model.add(m); meshes.push(m);
-  model.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x23272d, transparent: true, opacity: .3, clippingPlanes: [clipWorld] }))); }
-// Geschoss-Schnitte: generisch aus IfcBuildingStorey
-const ST = Object.entries(MODEL.storeys).sort((a, b) => a[1] - b[1]);
-const MODES = [['Alles', null], ...ST.slice().reverse().map(([n, z]) => [n, z + 1.2]), ['Sohle', ST[0][1] + 0.005]];
-let mode = 'Alles', clipZ = null;
-$('seg').innerHTML = MODES.map(([n]) => `<button data-m="${esc(n)}" aria-pressed="${n === mode}">${esc(n)}</button>`).join('');
-$('seg').style.gridTemplateColumns = `repeat(${MODES.length},minmax(0,1fr))`;
-$('seg').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; mode = b.dataset.m; clipZ = MODES.find(m => m[0] === mode)[1];
-  for (const x of $('seg').children) x.setAttribute('aria-pressed', x.dataset.m === mode); $('hint').textContent = clipZ == null ? 'Element antippen für Details' : mode === 'Sohle' ? 'Nur die Sohle – deckt sich mit dem Druck' : `Schnitt ${mode} +1,20 m · rot = geschnitten`; sel(null); draw(); };
 
+// ===================== Gelände (wie ARmundi: Grundstück mit Rasen, Weg, Straße, Bäumen) =====================
+function buildSite() { // Modellkoordinaten (m, z oben), Gebäude 0..5 m, Tür Süd bei x 2,0–3,0
+  const g = new THREE.Group(), box = (x0, x1, y0, y1, z0, z1, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); b.receiveShadow = true; g.add(b); return b; };
+  const rep = (t, x, y) => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; return c; };
+  const soil = new THREE.MeshStandardMaterial({ color: 0x5a4636, roughness: 1 }), grass = new THREE.MeshStandardMaterial({ map: rep(TX.gras[0], 13 / 3, 14 / 3), roughness: 1 });
+  box(-4, 9, -7.5, 6.5, -0.3, -0.025, soil); box(-4, 9, -7.5, 6.5, -0.025, -0.02, grass); // ein Material je Teil (für USDZ/GLB-Export)
+  const asph = new THREE.MeshStandardMaterial({ map: TX.asphalt[0], roughness: .85 }), road = box(-4, 9, -7.5, -4.5, -0.02, -0.012, asph);
+  const pf = (x, y) => new THREE.MeshStandardMaterial({ map: rep(TX.pflaster[0], x, y), roughness: .9 });
+  box(-4, 9, -4.5, -3.6, -0.02, 0.0, pf(13, 1)); box(2.0, 3.0, -3.6, -0.24, -0.02, -0.005, pf(1, 3.4));
+  const trunk = new THREE.MeshStandardMaterial({ color: 0x6b4f37, roughness: 1 });
+  [[-3, -3.0, 1.1], [-0.6, -3.0, .95], [5.4, -3.0, 1.05], [8, -3.0, .9], [-3, 5.3, 1.2], [7.9, 5.3, 1.0], [-3, 1.6, .85], [7.9, 1.2, 1.15], [7.6, -1.2, .8]].forEach(([x, y, s], i) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(.09 * s, .13 * s, 1.5 * s, 7), trunk); t.rotation.x = Math.PI / 2; t.position.set(x, y, .75 * s - .02); t.castShadow = true; g.add(t);
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 * s, 1), new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.27 + .03 * (i % 3), .42, .17 + .03 * (i % 2)), roughness: .9, flatShading: true }));
+    c.position.set(x, y, 2.1 * s); c.scale.set(1, 1, 1.15); c.castShadow = true; c.receiveShadow = true; g.add(c); });
+  { const car = new THREE.Group(), body = new THREE.MeshStandardMaterial({ color: 0x2f3540, roughness: .35, metalness: .6 }), glass = new THREE.MeshStandardMaterial({ color: 0x1c2430, roughness: .1, metalness: .3 }), tyre = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .9 });
+    const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; car.add(o); return o; };
+    add(new THREE.BoxGeometry(4.2, 1.75, .62), body, 0, 0, .52); add(new THREE.BoxGeometry(2.3, 1.6, .52), glass, -.2, 0, 1.08);
+    for (const [x, y] of [[-1.35, -.82], [1.35, -.82], [-1.35, .82], [1.35, .82]]) add(new THREE.CylinderGeometry(.33, .33, .22, 14), tyre, x, y, .33);
+    car.position.set(5.6, -6.7, -0.012); g.add(car); }
+  g.userData.cat = 'Gelände'; return g; }
+
+// ===================== Gebäude-Bausatz: Elemente, Gruppen, Schnitt, Auswahl =====================
+// root: Ursprung = Mitte Unterkante Sohle (m, z oben). Ein Bausatz pro Szene.
+function buildKit(o = {}) {
+  const root = new THREE.Group(), inner = new THREE.Group(); inner.position.set(-SCX, -SCY, -S.z0); root.add(inner);
+  const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6), meshes = [], pairs = [];
+  for (const e of MODEL.els) { const k = KIND(e), geo = geoOf(e, k), m = new THREE.Mesh(geo, mat(k, clip)); m.castShadow = k !== 'fenster'; m.receiveShadow = true; m.userData = e; inner.add(m); meshes.push(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x23272d, transparent: true, opacity: .3, clippingPlanes: [clip] })); inner.add(l); pairs.push([m, l]); }
+  const site = o.site === false ? null : buildSite(); if (site) inner.add(site);
+  const ST = Object.entries(MODEL.storeys).sort((a, b) => a[1] - b[1]);
+  const groups = ['Dach', ...ST.map(s => s[0]).reverse(), 'Sohle'], cats = ['Wand', 'Fenster', 'Tür', 'Decke', 'Estrich'];
+  const on = Object.fromEntries([...groups, ...cats].map(k => [k, true])); on.Gelände = o.siteOn !== false && !!site; on.Grundriss = false;
+  const kit = { root, inner, meshes, clip, site, ST, groups, cats, on, cutZ: null,
+    apply() { for (const [m, l] of pairs) { const e = m.userData, c = CAT(e); m.visible = l.visible = on[GRP(e)] && (!c || on[c]); }
+      if (site) site.visible = on.Gelände;
+      if (on.Grundriss) { const vis = ST.filter(s => on[s[0]]); kit.cutZ = (vis.length ? vis[vis.length - 1][1] : ST[0][1]) + 1.2; } else kit.cutZ = null; },
+    updateClip() { if (kit.cutZ == null) clip.set(new THREE.Vector3(0, 0, -1), 1e6); else { root.updateMatrixWorld(); clip.set(new THREE.Vector3(0, 0, -1), kit.cutZ).applyMatrix4(inner.matrixWorld); } },
+    pick(ray) { const h = ray.intersectObjects(meshes.filter(m => m.visible), false).filter(x => kit.cutZ == null || inner.worldToLocal(x.point.clone()).z <= kit.cutZ + 1e-4); return h.length ? h[0].object : null; },
+    // Element-Auswahl mit Hervorhebung
+    picked: null, select(m) { if (kit.picked) kit.picked.material.emissive.setHex(0); kit.picked = m; if (m) m.material.emissive.setHex(0x1f4fbf); return m; } };
+  kit.apply(); return kit; }
+const OZ = e => { const lo = Object.entries(MODEL.storeys).sort((a, b) => a[1] - b[1])[0][0];
+  return ({ IfcWall: e.s === lo ? '012.01.01' : '012.01.02', IfcDoor: '026.02.01', IfcWindow: '026.01.01', IfcCovering: e.s === lo ? '025.01.01' : '025.01.02' }[e.c] || (e.pt === 'BASESLAB' ? '013.02.01' : e.c === 'IfcSlab' ? (e.s === lo ? '013.03.01' : '013.03.02') : '–')); };
+const infoHTML = e => `<b>${esc(e.c)} · ${esc(e.n)}</b> <span class="m">${esc(e.t || '')}</span><div class="m">Geschoss ${esc(e.s)} · OZ ${esc(OZ(e))} (IFC-EDU) · ${esc(e.m || '')}</div><div class="gid">GlobalId ${esc(e.g)}</div>`;
+// Ebenen-Panel (zwei Spalten wie ARmundi: Geschosse | Bauteile)
+function mountLayers(btn, box, kit, onChange) {
+  const sw = k => `<label class="sw"><span>${esc(k)}</span><input type="checkbox" data-k="${esc(k)}"${kit.on[k] ? ' checked' : ''}><i></i></label>`;
+  box.innerHTML = `<div class="col"><h3>Geschosse</h3>${kit.groups.map(sw).join('')}<h3>Ansicht</h3>${sw('Grundriss')}${kit.site ? sw('Gelände') : ''}</div><div class="col"><h3>Bauteile</h3>${kit.cats.map(sw).join('')}</div>`;
+  box.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; kit.on[k] = ev.target.checked; kit.apply(); onChange && onChange(k); };
+  btn.onclick = () => { const open = box.classList.toggle('hide') === false; btn.setAttribute('aria-expanded', open); }; }
+
+// ===================== sheet.js – Modus 1: Modell auf dem gedruckten QR-Blatt (Marken-Tracking) =====================
+function startSheet() {
+const canvas = $('gl'), renderer = makeRenderer(canvas, true), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, 0.01, 20), hemi = setupEnv(renderer, scene);
+const anchor = new THREE.Group(); anchor.matrixAutoUpdate = false; anchor.visible = false; scene.add(anchor);
+const kit = buildKit({ siteOn: false }); kit.root.scale.setScalar(1 / SCALE); kit.root.position.set(FP.x / 1000, FP.y / 1000, 0.0004); anchor.add(kit.root); const meshes = kit.meshes;
+const FW = (S.x1 - S.x0) / SCALE, FD = (S.y1 - S.y0) / SCALE, FC = new THREE.Vector3(FP.x / 1000, FP.y / 1000, 0);
+const sun = new THREE.DirectionalLight(0xfff4e6, 3.2); sun.position.copy(FC).add(new THREE.Vector3(-0.09, 0.07, 0.42)); sun.target.position.copy(FC); anchor.add(sun, sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.0006; sun.shadow.radius = 3;
+Object.assign(sun.shadow.camera, { left: -0.2, right: 0.2, top: 0.2, bottom: -0.2, near: 0.05, far: 0.8 });
+const catcher = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.23), new THREE.ShadowMaterial({ opacity: 0.3 })); catcher.receiveShadow = true; catcher.position.z = 0.0002; anchor.add(catcher);
+{ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.filter = 'blur(18px)'; g.fillStyle = '#000'; g.fillRect(48, 48, 160, 160);
+  const ao = new THREE.Mesh(new THREE.PlaneGeometry(FW * 1.6, FD * 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.42, depthWrite: false, color: 0x000000 }));
+  ao.material.alphaMap = ao.material.map; ao.position.copy(FC).setZ(0.0003); anchor.add(ao); }
+mountLayers($('lbtn'), $('layers'), kit, () => { sel(null); $('hint').textContent = kit.cutZ == null ? 'Element antippen für Details' : `Grundriss: Schnitt +1,20 m · rot = geschnitten`; draw(); });
 // ===================== Kamera, Erkennung (Worker), Sensor-Fusion =====================
 const vid = $('vid'), stage = $('stage'), bg = $('bg'), bgx = bg.getContext('2d');
 let VW = 0, VH = 0, F = 0, fVotes = [], fLocked = false, frozen = false, frozenPose = null, dispT = 0, shownT = -1, nSeen = 0, seenWall = -1e9, light = { L: 140, rgb: [1, 1, 1] };
@@ -5174,20 +5290,193 @@ function draw() {
   if (p) { anchor.matrix.multiplyMatrices(CV2GL, M4.compose(p.P, p.Q, ONE)); anchor.updateMatrixWorld(true); }
   cam.fov = 2 * Math.atan(VH / 2 / F) * 180 / Math.PI; cam.aspect = VW / VH; cam.updateProjectionMatrix();
   const k = THREE.MathUtils.clamp(light.L / 135, .55, 1.35); renderer.toneMappingExposure = .75 + .35 * k; sun.intensity = 2.2 + 1.4 * k; hemi.color.setRGB(...light.rgb.map(v => .55 + .45 * v));
-  if (clipZ == null) clipWorld.set(new THREE.Vector3(0, 0, -1), 1e6); else { clipPlane.set(new THREE.Vector3(0, 0, -1), clipZ); clipWorld.copy(clipPlane).applyMatrix4(model.matrixWorld); }
+  kit.updateClip();
   renderer.render(scene, cam);
 }
 $('bHold').onclick = () => { if (!frozen) { const p = trk.pose(dispT); if (!p) return; frozen = true; frozenPose = p; vid.pause(); } else { frozen = false; vid.play(); }
   $('bHold').setAttribute('aria-pressed', frozen); $('bHold').textContent = frozen ? 'Weiter' : 'Fixieren'; draw(); };
 // ===================== Antippen → Element =====================
-const OZ = e => ({ IfcWall: e.s === ST[0][0] ? '012.01.01' : '012.01.02', IfcDoor: '026.02.01', IfcWindow: '026.01.01', IfcCovering: e.s === ST[0][0] ? '025.01.01' : '025.01.02' }[e.c] || (e.pt === 'BASESLAB' ? '013.02.01' : e.c === 'IfcSlab' ? (e.s === ST[0][0] ? '013.03.01' : '013.03.02') : '–'));
-let picked = null;
-function sel(m) { if (picked) picked.material.emissive.setHex(0); picked = m; const box = $('info'); if (!m) { box.classList.add('hide'); draw(); return; } m.material.emissive.setHex(0x1f4fbf); draw(); const e = m.userData;
-  box.innerHTML = `<b>${esc(e.c)} · ${esc(e.n)}</b> <span class="m">${esc(e.t || '')}</span><div class="m">Geschoss ${esc(e.s)} · OZ ${esc(OZ(e))} (IFC-EDU) · ${esc(e.m || '')}</div><div class="gid">GlobalId ${esc(e.g)}</div>`; box.classList.remove('hide'); }
+function sel(m) { kit.select(m); const box = $('info'); if (!m) { box.classList.add('hide'); draw(); return; } draw(); box.innerHTML = infoHTML(m.userData); box.classList.remove('hide'); }
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-canvas.addEventListener('pointerup', ev => { if (!anchor.visible) return; const r = canvas.getBoundingClientRect(); ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
-  const hits = ray.intersectObjects(meshes, false).filter(h => clipZ == null || model.worldToLocal(h.point.clone()).z <= clipZ); sel(hits.length ? hits[0].object : null); });
-window.__app = { sheetSVG, MODES, poseCV: t => { const p = trk.pose(t); if (!p) return null; return { e: Array.from(new THREE.Matrix4().compose(p.P, p.Q, new THREE.Vector3(1, 1, 1)).elements), F, VW, VH, op: p.opacity }; }, screenOf: tag => { const m = meshes.find(x => x.userData.t === tag); if (!m) return null; m.geometry.computeBoundingBox(); const c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); m.localToWorld(c); c.project(cam); const r = canvas.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height]; } };
+canvas.addEventListener('pointerup', ev => { if (!anchor.visible) return; const r = canvas.getBoundingClientRect(); ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam); sel(kit.pick(ray)); });
+window.__app = Object.assign(window.__app || {}, { kit, poseCV: t => { const p = trk.pose(t); if (!p) return null; return { e: Array.from(new THREE.Matrix4().compose(p.P, p.Q, new THREE.Vector3(1, 1, 1)).elements), F, VW, VH, op: p.opacity }; },
+  screenOf: tag => { const m = meshes.find(x => x.userData.t === tag); if (!m) return null; m.geometry.computeBoundingBox(); const c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); m.localToWorld(c); c.project(cam); const r = canvas.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height]; } });
+}
+
+// ===================== room.js – Modus 2: Gebäude im Raum abstellen (ohne Marken), vergrößern bis 1:1 und hineingehen =====================
+// Android: WebXR (ARCore) mit Bodenerkennung · iPhone: Apple AR Quick Look (USDZ) · sonst: Google Scene Viewer (GLB)
+function startRoom() {
+  const ui = $('room'), info = $('rinfo'), hint = $('rhint');
+  const ql = document.createElement('a').relList?.supports?.('ar'); // iPhone/iPad Safari
+  const android = /Android/i.test(navigator.userAgent), base = location.href.replace(/#.*$/, '').replace(/[^/]*$/, '');
+  const say = t => hint.textContent = t;
+  // ---------- Startkarte je nach Gerät ----------
+  const QL = [['Cubo_Tisch_1zu20.usdz', 'Auf Boden oder Tisch (1:20)', 'Abstellen, mit zwei Fingern vergrößern und drehen'], ['Cubo_EG_offen_1zu20.usdz', 'Hineinschauen (EG offen, 1:20)', 'Ohne OG und Dach – Blick in den Raum'], ['Cubo_Begehbar_1zu1.usdz', 'Begehbar in Originalgröße (1:1)', 'Freie Fläche wählen und durch die Tür hineingehen']];
+  function startCard(xr) {
+    let h = '';
+    if (xr) h += `<button class="btn pri" id="bXR">AR starten</button><p class="small">Kamera auf den Boden richten und das Handy langsam bewegen, bis der Ring erscheint.</p>`;
+    else if (ql) h += `<p class="small">Apple AR öffnet sich. Fläche suchen, Modell abstellen, mit zwei Fingern vergrößern – bis in Originalgröße.</p>` + QL.map(([f, t, d]) => `<a class="qlink" rel="ar" href="usdz/${f}"><img src="usdz/${f.replace('.usdz', '.png')}" alt=""><span><b>${t}</b><br><small>${d}</small></span></a>`).join('');
+    else if (android) h += `<a class="btn pri" href="intent://arvr.google.com/scene-viewer/1.2?file=${encodeURIComponent(base + 'usdz/Cubo_1zu1.glb')}&mode=ar_preferred&title=${encodeURIComponent(MODEL.file)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;">Mit Google AR öffnen</a><p class="small">Dieser Browser unterstützt WebXR nicht – Google Scene Viewer übernimmt (1:1, mit zwei Fingern skalieren).</p>`;
+    else h += `<p>„Im Raum“ braucht ein Handy mit AR (Android mit Chrome oder iPhone mit Safari).</p><a class="btn pri" href="#rundgang">Stattdessen Rundgang öffnen</a>`;
+    $('rstart').innerHTML = h; if (xr) $('bXR').onclick = startXR; }
+  if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then(startCard, () => startCard(false)); else startCard(false);
+
+  // ---------- WebXR-Szene ----------
+  let renderer, scene, cam, holder, yawG, kit, reticle, sun, plate, session, hitSrc, lastHit = null, placed = false, scale = 1 / 20, floorY = 0, mode = 'tisch';
+  const tmpM = new THREE.Matrix4(), V3 = () => new THREE.Vector3();
+  function build() {
+    renderer = makeRenderer($('rgl'), true); renderer.xr.enabled = true; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.01, 200); setupEnv(renderer, scene);
+    holder = new THREE.Group(); holder.visible = false; scene.add(holder); yawG = new THREE.Group(); holder.add(yawG);
+    kit = buildKit(); kit.root.rotation.x = -Math.PI / 2; yawG.add(kit.root); // z-oben → y-oben; Süd (Tür) zeigt nach +z
+    sun = new THREE.DirectionalLight(0xfff2e0, 3.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; holder.add(sun, sun.target);
+    plate = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.32 })); plate.rotation.x = -Math.PI / 2; plate.position.y = 0.002; plate.receiveShadow = true; holder.add(plate);
+    reticle = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.09, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9 })); reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
+    mountLayers($('rlbtn'), $('rlayers'), kit, () => kit.select(null));
+    setScale(1 / 20); }
+  function setScale(s) { scale = s; holder.scale.setScalar(s); const b = 14 * s; Object.assign(sun.shadow.camera, { left: -b, right: b, top: b, bottom: -b, near: 0.01, far: 60 * s + 1 }); sun.shadow.camera.updateProjectionMatrix();
+    sun.position.set(-7, 16, 9); sun.target.position.set(0, 0, 0);
+    for (const b2 of document.querySelectorAll('#rscale button')) b2.setAttribute('aria-pressed', Math.abs(+b2.dataset.s - 1 / s) < 0.5); }
+  async function startXR() {
+    if (!renderer) build();
+    try { session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor'], domOverlay: { root: ui } }); }
+    catch (e) { $('rstart').insertAdjacentHTML('beforeend', `<p class="err">AR konnte nicht starten (${esc(e.message || e)}).</p>`); return; }
+    renderer.xr.setReferenceSpaceType('local'); await renderer.xr.setSession(session); ui.classList.add('xr');
+    hitSrc = await session.requestHitTestSource({ space: await session.requestReferenceSpace('viewer') });
+    if (!session.domOverlayState) session.addEventListener('select', () => place()); // ohne DOM-Overlay: Tippen = Platzieren
+    session.addEventListener('end', () => { ui.classList.remove('xr'); renderer.setAnimationLoop(null); hitSrc = null; placed = false; holder.visible = false; say(''); });
+    say('Handy langsam über den Boden bewegen …'); renderer.setAnimationLoop(frame);
+  }
+  function frame(t, fr) {
+    if (fr && hitSrc) { const h = fr.getHitTestResults(hitSrc); if (h.length) { const p = h[0].getPose(renderer.xr.getReferenceSpace()); lastHit = p.transform.matrix; reticle.matrix.fromArray(lastHit); reticle.visible = !placed; if (!placed) say('Antippen, um das Gebäude hier abzustellen'); } else reticle.visible = false; }
+    // Tür öffnet sich, wenn man in Originalgröße davor steht
+    if (placed && scale === 1) { const d = kit.meshes.find(m => m.userData.c === 'IfcDoor'); if (d) { const c = V3(); d.geometry.computeBoundingSphere(); c.copy(d.geometry.boundingSphere.center); d.localToWorld(c); d.visible = c.distanceTo(renderer.xr.getCamera().getWorldPosition(V3())) > 1.6 && kit.on['Tür']; } }
+    kit.updateClip(); renderer.render(scene, cam);
+  }
+  const camFloor = () => { const c = renderer.xr.getCamera(), p = c.getWorldPosition(V3()), f = V3().set(0, 0, -1).applyQuaternion(c.getWorldQuaternion(new THREE.Quaternion())); f.y = 0; if (f.lengthSq() < 1e-6) f.set(0, 0, -1); f.normalize(); return { p, f }; };
+  function place() { if (!lastHit) return; tmpM.fromArray(lastHit); const p = V3().setFromMatrixPosition(tmpM); floorY = p.y; holder.position.copy(p); const { p: c } = camFloor();
+    yawG.rotation.y = Math.atan2(c.x - p.x, c.z - p.z); holder.visible = true; placed = true; reticle.visible = false; mode = 'tisch'; if (scale === 1) setScale(1 / 20);
+    say('Zwei Finger: vergrößern/drehen · ein Finger: drehen · 1:1 = hineingehen'); }
+  // Originalgröße: Nutzer steht im EG (oder vor der Tür), EG-Fußboden = echter Boden
+  function walkIn(where) { if (!placed) { say('Zuerst das Gebäude auf dem Boden abstellen'); return; } const { p, f } = camFloor(); setScale(1);
+    yawG.rotation.y = Math.atan2(-f.x, -f.z); const off = where === 'tuer' ? 5.6 : 1.4; holder.position.set(p.x + f.x * off, floorY - (0.3 + 0.06), p.z + f.z * off); mode = where;
+    say(where === 'tuer' ? 'Vor der Tür · einfach hineingehen' : 'Im Erdgeschoss · umsehen und herumgehen'); }
+  // ---------- Bedienung: Maßstab, Gesten ----------
+  $('rscale').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const s = +b.dataset.s; if (s === 1) walkIn('innen'); else { if (scale === 1 && placed) holder.position.y = floorY; setScale(1 / s); } };
+  $('rin').onclick = () => walkIn('innen'); $('rdoor').onclick = () => walkIn('tuer'); $('rre').onclick = () => { placed = false; holder.visible = false; say('Antippen, um neu abzustellen'); };
+  ui.addEventListener('beforexrselect', ev => ev.preventDefault()); // Tippen auf Bedienelemente löst kein AR-„select“ aus
+  let t0 = null;
+  ui.addEventListener('touchstart', ev => { if (!ui.classList.contains('xr') || ev.target.closest('button,a,label,.layers,#rinfo')) { t0 = null; return; } const T = ev.touches;
+    t0 = { n: T.length, x: T[0].clientX, y: T[0].clientY, time: performance.now(), s: scale, yaw: yawG.rotation.y, moved: false };
+    if (T.length === 2) { t0.d = Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY); t0.a = Math.atan2(T[1].clientY - T[0].clientY, T[1].clientX - T[0].clientX); } }, { passive: true });
+  ui.addEventListener('touchmove', ev => { if (!t0 || !placed) return; const T = ev.touches;
+    if (T.length === 2 && t0.d) { const d = Math.hypot(T[0].clientX - T[1].clientX, T[0].clientY - T[1].clientY), a = Math.atan2(T[1].clientY - T[0].clientY, T[1].clientX - T[0].clientX);
+      if (scale < 1) setScale(Math.min(1 / 5, Math.max(1 / 300, t0.s * d / t0.d))); yawG.rotation.y = t0.yaw - (a - t0.a); t0.moved = true; }
+    else if (T.length === 1 && t0.n === 1) { const dx = T[0].clientX - t0.x; if (Math.abs(dx) > 8) { t0.moved = true; yawG.rotation.y = t0.yaw + dx * 0.01; } } }, { passive: true });
+  ui.addEventListener('touchend', ev => { if (!t0) return; const tap = t0.n === 1 && !t0.moved && performance.now() - t0.time < 350; t0 = null; if (!tap) return;
+    if (!placed) { place(); return; } // Element antippen → IFC-Daten
+    const r = new THREE.Raycaster(), c = renderer.xr.getCamera(), e = ev.changedTouches[0]; r.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), c.cameras?.[0] || c);
+    const m = kit.select(kit.pick(r)); info.classList.toggle('hide', !m); if (m) info.innerHTML = infoHTML(m.userData); });
+  $('rexit').onclick = () => session ? session.end() : null;
+}
+
+// ===================== walk.js – Modus 3: Rundgang in Originalgröße (jedes Gerät, ohne AR) =====================
+// Gehen per Joystick/WASD, umsehen per Wischen oder durch Drehen des Handys (Gyro), Drohnenblick von außen, Geschosswechsel.
+function startWalk() {
+  const canvas = $('wgl'), renderer = makeRenderer(canvas, false), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(64, 1, 0.05, 400);
+  const hemi = setupEnv(renderer, scene); hemi.intensity = 0.75; renderer.toneMappingExposure = 0.82;
+  { const c = document.createElement('canvas'); c.width = 16; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#6f9fd8'); gr.addColorStop(.48, '#cfe0f0'); gr.addColorStop(.52, '#e7ece9'); gr.addColorStop(1, '#a9b39a'); g.fillStyle = gr; g.fillRect(0, 0, 16, 256);
+    const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; scene.background = t; }
+  scene.fog = new THREE.Fog(0xd9e4ec, 45, 180);
+  const kit = buildKit(); kit.root.rotation.x = -Math.PI / 2; scene.add(kit.root); // y oben; Tür (Süd) bei +z
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(170, 48), new THREE.MeshStandardMaterial({ map: (() => { const t = TX.gras[0].clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(90, 90); return t; })(), color: 0xd8dccb, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = 0.272; ground.receiveShadow = true; scene.add(ground);
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(-9, 16, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 }); scene.add(sun, sun.target);
+  for (const [z, y] of Object.entries(MODEL.storeys)) { const l = new THREE.PointLight(0xfff3e2, 4, 9, 2); l.position.set(0, 0.36 + y + 2.4, 0); scene.add(l); } // Raumlicht je Geschoss
+  mountLayers($('wlbtn'), $('wlayers'), kit, () => { kit.select(null); $('winfo').classList.add('hide'); });
+  // ---------- Bewegung & Kollision ----------
+  const EYE = 1.65, walls = kit.meshes.filter(m => /IfcWall|IfcWindow/.test(m.userData.c)), floors = [...kit.meshes.filter(m => /IfcSlab|IfcCovering/.test(m.userData.c)), ground, ...(kit.site ? kit.site.children : [])];
+  const door = kit.meshes.find(m => m.userData.c === 'IfcDoor');
+  const st = { mode: 'walk', x: -1.2, z: 12.5, y: 0.28 + EYE, yaw: -0.1, pitch: 0.1, orbit: { yaw: 0.7, pitch: 0.45, d: 22 }, move: [0, 0], keys: {}, gyro: false, gq: null, gyaw: 0 };
+  const ray = new THREE.Raycaster(), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function groundAt(x, z, fromY) { ray.set(V(x, fromY, z), V(0, -1, 0)); ray.far = 6; const h = ray.intersectObjects(floors.filter(o => o.visible !== false && (!o.userData?.c || o.visible)), false); return h.length ? h[0].point.y : 0.28; }
+  function blocked(x, z, dx, dz) { const len = Math.hypot(dx, dz); if (len < 1e-6) return false; const dir = V(dx / len, 0, dz / len);
+    for (const hh of [0.4, 1.2]) { ray.set(V(x, st.y - EYE + hh, z), dir); ray.far = len + 0.3; if (ray.intersectObjects(walls.filter(w => w.visible), false).length) return true; } return false; }
+  function step(dt) {
+    const k = st.keys; let fw = st.move[1] + ((k.w || k.arrowup) ? 1 : 0) - ((k.s || k.arrowdown) ? 1 : 0), sd = st.move[0] + ((k.d || k.arrowright) ? 1 : 0) - ((k.a || k.arrowleft) ? 1 : 0);
+    if (st.mode === 'walk') {
+      const sp = 1.6 * dt * (k.shift ? 2 : 1), dx = (-Math.sin(st.yaw) * fw + Math.cos(st.yaw) * sd) * sp, dz = (-Math.cos(st.yaw) * fw - Math.sin(st.yaw) * sd) * sp;
+      if (!blocked(st.x, st.z, dx, dz)) { st.x += dx; st.z += dz; } else if (!blocked(st.x, st.z, dx, 0)) st.x += dx; else if (!blocked(st.x, st.z, 0, dz)) st.z += dz; // an Wänden entlanggleiten
+      const gy = groundAt(st.x, st.z, st.y - EYE + 0.5) + EYE; st.y += (gy - st.y) * Math.min(1, dt * 8);
+      if (door) { const c = V(); door.geometry.computeBoundingSphere(); c.copy(door.geometry.boundingSphere.center); door.localToWorld(c); door.visible = kit.on['Tür'] && c.distanceTo(V(st.x, st.y - 0.6, st.z)) > 1.5; } // Tür öffnet sich
+    } else { st.orbit.yaw += sd * dt * 1.2; st.orbit.d = Math.max(6, Math.min(70, st.orbit.d * (1 - fw * dt))); } }
+  function camPose() {
+    if (st.mode === 'walk') { cam.position.set(st.x, st.y, st.z);
+      if (st.gyro && st.gq) { cam.quaternion.setFromAxisAngle(V(0, 1, 0), st.gyaw).multiply(st.gq); }
+      else cam.quaternion.setFromEuler(new THREE.Euler(st.pitch, st.yaw, 0, 'YXZ'));
+      if (st.gyro && st.gq) { const f = V(0, 0, -1).applyQuaternion(cam.quaternion); st.yaw = Math.atan2(-f.x, -f.z); } }
+    else { const o = st.orbit, t = V(0, 3.4, 0); cam.position.set(t.x + o.d * Math.sin(o.yaw) * Math.cos(o.pitch), t.y + o.d * Math.sin(o.pitch), t.z + o.d * Math.cos(o.yaw) * Math.cos(o.pitch)); cam.lookAt(t); } }
+  // ---------- Gyro: Handy drehen = umsehen ----------
+  const zee = V(0, 0, 1), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5)), eul = new THREE.Euler();
+  function onOri(e) { if (e.alpha == null) return; const so = (screen.orientation?.angle ?? window.orientation ?? 0) * Math.PI / 180, d = Math.PI / 180;
+    eul.set(e.beta * d, e.alpha * d, -e.gamma * d, 'YXZ'); const q = new THREE.Quaternion().setFromEuler(eul).multiply(q1).multiply(new THREE.Quaternion().setFromAxisAngle(zee, -so));
+    if (!st.gq) { const f = V(0, 0, -1).applyQuaternion(q); st.gyaw = st.yaw - Math.atan2(-f.x, -f.z); } st.gq = q; }
+  $('wgyro').onclick = async () => { if (!st.gyro) { try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (_) { }
+      st.gq = null; addEventListener('deviceorientation', onOri); st.gyro = true; } else { removeEventListener('deviceorientation', onOri); st.gyro = false; const f = V(0, 0, -1).applyQuaternion(cam.quaternion); st.pitch = Math.asin(Math.max(-1, Math.min(1, f.y))); }
+    $('wgyro').setAttribute('aria-pressed', st.gyro); };
+  // ---------- Joystick (links) & Blick (Wischen) ----------
+  const joy = $('wjoy'), knob = joy.firstElementChild; let jid = null, jc = null;
+  joy.addEventListener('pointerdown', e => { jid = e.pointerId; joy.setPointerCapture(jid); const r = joy.getBoundingClientRect(); jc = [r.left + r.width / 2, r.top + r.height / 2, r.width / 2]; move(e); });
+  const move = e => { if (e.pointerId !== jid) return; let dx = (e.clientX - jc[0]) / jc[2], dy = (e.clientY - jc[1]) / jc[2]; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } st.move = [dx, -dy]; knob.style.transform = `translate(${dx * 34}px,${dy * 34}px)`; };
+  joy.addEventListener('pointermove', move); const jend = e => { if (e.pointerId !== jid) return; jid = null; st.move = [0, 0]; knob.style.transform = ''; }; joy.addEventListener('pointerup', jend); joy.addEventListener('pointercancel', jend);
+  const pts = new Map(); let pinch0 = null, tap = null;
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); tap = pts.size === 1 ? [e.clientX, e.clientY, performance.now()] : null; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = [Math.hypot(a[0] - b[0], a[1] - b[1]), st.orbit.d]; } });
+  canvas.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()]; st.orbit.d = Math.max(6, Math.min(70, pinch0[1] * pinch0[0] / Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1])))); return; }
+    if (st.mode === 'walk') { if (st.gyro) st.gyaw += dx * 0.005; else { st.yaw += dx * 0.005; st.pitch = Math.max(-1.3, Math.min(1.3, st.pitch + dy * 0.004)); } }
+    else { st.orbit.yaw -= dx * 0.006; st.orbit.pitch = Math.max(0.05, Math.min(1.45, st.orbit.pitch + dy * 0.004)); } });
+  const pend = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null;
+    if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 8 && performance.now() - tap[2] < 350) { const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam); ray.far = Infinity;
+      const m = kit.select(kit.pick(ray)); $('winfo').classList.toggle('hide', !m); if (m) $('winfo').innerHTML = infoHTML(m.userData); } tap = null; };
+  canvas.addEventListener('pointerup', pend); canvas.addEventListener('pointercancel', pend);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); if (st.mode === 'orbit') st.orbit.d = Math.max(6, Math.min(70, st.orbit.d * (1 + e.deltaY * 0.001))); }, { passive: false });
+  addEventListener('keydown', e => { st.keys[e.key.toLowerCase()] = true; }); addEventListener('keyup', e => { st.keys[e.key.toLowerCase()] = false; });
+  // ---------- Ansichten & Geschosse ----------
+  const setMode = m => { st.mode = m; for (const b of document.querySelectorAll('#wmode button')) b.setAttribute('aria-pressed', b.dataset.m === m); $('wjoy').classList.toggle('dim', m !== 'walk'); if (door && m !== 'walk') door.visible = kit.on['Tür']; };
+  $('wmode').onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); };
+  $('wfloor').innerHTML = [['Außen', 'out'], ...Object.keys(MODEL.storeys).map(k => [k, k])].map(([t, k]) => `<button data-f="${esc(k)}">${esc(t)}</button>`).join('');
+  $('wfloor').onclick = e => { const b = e.target.closest('button'); if (!b) return; setMode('walk'); const f = b.dataset.f;
+    if (f === "out") { st.x = -1.2; st.z = 12.5; st.y = 0.28 + EYE; st.yaw = -0.1; st.pitch = 0.1; } else { st.x = -1.4; st.z = 1.9; st.y = 0.36 + MODEL.storeys[f] + 0.06 + EYE; st.yaw = -1.0; st.pitch = -0.05; } if (st.gyro) st.gq = null; };
+  // ---------- Schleife ----------
+  function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+  let last = performance.now();
+  renderer.setAnimationLoop(() => { const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); camPose(); kit.updateClip(); renderer.render(scene, cam); });
+  window.__app = Object.assign(window.__app || {}, { walk: st, kit });
+}
+
+// ===================== main.js – Weg wählen (gleicher QR für alle Modi) =====================
+const mobile = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
+const route = location.hash.slice(1);
+function show(id) { for (const x of ['desk', 'home', 'ar', 'room', 'walk']) $(x).classList.toggle('hide', x !== id); }
+if (route === 'blatt') { show('ar'); $('sname').textContent = MODEL.file.replace(/\.ifc$/i, ''); startSheet(); }
+else if (route === 'raum') { show('room'); startRoom(); }
+else if (route === 'rundgang') { show('walk'); startWalk(); }
+else if (route === 'ar' || mobile) {
+  show('home'); $('hname').textContent = MODEL.file.replace(/\.ifc$/i, ''); $('hfile').textContent = MODEL.file;
+  const tag = (t, ok) => { const e = $('hraum'); e.textContent = t; e.classList.toggle('no', !ok); };
+  const ql = document.createElement('a').relList?.supports?.('ar');
+  if (ql) tag('iPhone: Apple AR', true);
+  else if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then(ok => tag(ok ? 'AR direkt im Browser (ARCore)' : /Android/i.test(navigator.userAgent) ? 'über Google AR' : 'nur auf dem Handy', ok || /Android/i.test(navigator.userAgent)), () => tag('nur auf dem Handy', false));
+  else tag(/Android/i.test(navigator.userAgent) ? 'über Google AR' : 'nur auf dem Handy', /Android/i.test(navigator.userAgent));
+} else {
+  show('desk'); $('pname').textContent = MODEL.file; $('paper').innerHTML = sheetSVG();
+  $('qrurl').textContent = isHttp ? arURL : location.href; if (!isHttp) { $('qrwarn').classList.remove('hide'); $('qrwarn').textContent = 'Diese Seite läuft lokal. Damit andere per QR öffnen können, muss die Datei unter einer HTTPS-Adresse liegen (z. B. GitHub Pages, eigener Webspace). Der QR passt sich dann automatisch an.'; }
+  $('bPrint').onclick = () => window.print();
+}
+addEventListener('hashchange', () => location.reload()); // jeder Weg startet sauber
+window.__app = Object.assign(window.__app || {}, { sheetSVG });
+
 }
 </script>
 </body>

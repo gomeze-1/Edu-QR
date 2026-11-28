@@ -1,9 +1,14 @@
 # IFC MODELL EDU · AR-Blatt (Prototyp)
 
-Gedrucktes A4-Blatt + QR-Code → IFC-Modell in Augmented Reality auf dem Blatt, direkt im Handy-Browser (iPhone und Android), ohne App.
+Ein QR-Code → **drei Wege**, das IFC-Modell zu erleben, direkt im Handy-Browser (iPhone und Android), ohne App:
 
-- **Am PC öffnen:** zeigt das druckfertige Blatt (Sohle M 1:50, 12 ArUco-Marken à 28 mm rund um den Rand, QR, 100-mm-Kontrollmaß). Der QR zeigt automatisch auf die Adresse dieser Seite.
-- **QR mit dem Handy scannen → „Kamera starten“:** Modell steht auf der Sohle, Schnitte Alles / OG / EG / Sohle, Element antippen → IFC-Daten (GlobalId, Geschoss, OZ).
+1. **Auf dem QR-Blatt** – Kamera auf das gedruckte Blatt richten, das Modell steht genau auf der Sohle (1:50). 12 ArUco-Marken, synchrone Anzeige von Bild und Modell.
+2. **Im Raum abstellen** – Boden/Tisch erkennen, Gebäude abstellen, mit zwei Fingern skalieren bis 1:1 und hineingehen. Android: WebXR (ARCore); iPhone: Apple AR Quick Look (`usdz/*.usdz`); sonst Google Scene Viewer (`usdz/Cubo_1zu1.glb`).
+3. **Rundgang** – virtuell in Originalgröße um und durch das Gebäude gehen (Joystick/WASD), umsehen per Wischen oder durch Drehen des Handys, Drohnenblick, Geschosswechsel.
+
+Alle Modi: Ebenen-Panel (Geschosse Dach/OG/EG/Sohle, Bauteile, Grundriss-Schnitt, Gelände), Element antippen → IFC-Daten (GlobalId, Geschoss, OZ).
+
+- **Am PC öffnen:** zeigt das druckfertige Blatt; der QR zeigt automatisch auf `#ar` (Auswahl der drei Wege).
 
 Druckfertiges Blatt: [AR-Blatt_Cubo2G_A4.pdf](AR-Blatt_Cubo2G_A4.pdf) – QR öffnet https://gomeze-1.github.io/Edu-QR/#ar
 
