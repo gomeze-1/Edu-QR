@@ -181,3 +181,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 --- qrcode-generator-2.0.4 ---
 License: MIT
+
+
+three.js USDZExporter (examples/jsm, r149) - MIT License - three.js authors
+fflate - MIT License - Arjun Barrett
