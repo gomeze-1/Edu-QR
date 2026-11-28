@@ -2,18 +2,18 @@
  "format": "edu-ar-index/1",
  "projects": [
   {
-   "slug": "4hc4k7b5ye2",
+   "slug": "hybfe7vxi52",
    "private": true,
-   "created": "2026-11-28T19:12:54.870Z",
-   "updated": "2026-11-28T19:12:55.870Z",
-   "bytes": 1891844
+   "created": "2026-11-28T22:24:40.566Z",
+   "updated": "2026-11-28T22:24:40.636Z",
+   "bytes": 119140
   },
   {
-   "slug": "i5iyjrheah2",
+   "slug": "39ax99597xm",
    "private": true,
-   "created": "2026-11-28T19:12:31.310Z",
-   "updated": "2026-11-28T19:12:55.121Z",
-   "bytes": 2866085
+   "created": "2026-11-28T18:51:54.725Z",
+   "updated": "2026-11-28T18:52:00.651Z",
+   "bytes": 728305
   },
   {
    "slug": "prueba-inspeccion-360-cubo-2-geschosse",
@@ -30,5 +30,5 @@
    "bytes": 102194
   }
  ],
- "updated": "2026-11-28T19:17:08.202Z"
+ "updated": "2026-11-28T22:26:17.802Z"
 }

@@ -1,0 +1,1 @@
+{"format":"edu-ar-enc/1","updated":"2026-11-28T18:52:00.651Z","data":"data.bin","bytes":728305,"z":"gzip","kdf":{"name":"PBKDF2-SHA256","it":600000,"salt":"nwCgv/gN0dBJgPs/FxBrmg=="},"enc":{"name":"AES-256-GCM","iv":"9dqNXp834cESaDmJ"},"chk":{"iv":"20Nmf/Y8GUtmwliO","ct":"Ze9rGOKLSNTq6gFwvWbM+D2R0tL9THhMdg=="}}
