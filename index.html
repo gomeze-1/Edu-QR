@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141a22">
 <title>IFC MODELL EDU · AR</title>
-<meta name="edu-ar-viewer" content="6.0">
+<meta name="edu-ar-viewer" content="7.0">
 <style>
 /* VOICE: technisches Werkzeug, ruhig · IDEA: das gedruckte AR-Blatt ist das Bild · PICTURE: A4-Vorschau / Kamerabild · COLOUR: Weiß, Tinte #1d2530, Blau #1f6feb, Schnitt #cc3f68 · TYPE: system-ui · LAYOUT: Blatt links, Bedienung rechts; AR vollflächig */
 :root{--ink:#1d2530;--mut:#6b7684;--line:#e1e6ec;--bg:#eef1f5;--blue:#1f6feb;--cut:#cc3f68;--ok:#2f9e44}
@@ -118,6 +118,17 @@ aside{display:flex;flex-direction:column;gap:14px}
 .opt .th{flex:0 0 72px;width:72px;height:54px;object-fit:cover;border-radius:8px;background:var(--bg)}
 .col2{grid-column:1/-1}.stl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px}
 .stl button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:8px;min-height:34px;font-weight:600;font-size:13px}.stl button[aria-pressed=true]{background:#4c9aa6;border-color:#4c9aa6}
+#lock{position:fixed;inset:0;display:grid;place-items:center;background:#141a22;color:#fff;padding:24px;text-align:center;overflow:auto}
+#lock h1{font-size:21px}#lock p{margin:0;color:#c3ccd6;font-size:14px;line-height:1.45}
+#lockf{display:flex;flex-direction:column;gap:10px;width:100%}
+.pwrow{display:flex;width:100%;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:#0e131a;overflow:hidden}.pwrow:focus-within{border-color:var(--blue)}
+.pwrow input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:600 18px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;padding:14px 12px;outline:0}
+.pwrow button{border:0;background:transparent;color:#9fb0c3;font-weight:600;font-size:13px;padding:0 12px}
+.lrem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:#c3ccd6}.lrem input{width:18px;height:18px}
+#lockmsg{min-height:20px;font-size:14px;font-weight:600}#lockmsg.err{color:#ff8787}#lockmsg.ok{color:#8ce99a}
+.shake{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lockic{width:54px;height:54px;border-radius:14px;background:rgba(31,111,235,.16);display:grid;place-items:center}
+.locked{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:650;color:#0b5c8f;background:#e7f1fb;border-radius:99px;padding:2px 10px;margin-left:4px}.locked button{border:0;background:none;color:#0b5c8f;text-decoration:underline;font:inherit;padding:0}
 button.qlink{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}button.qlink.busy{opacity:.7}
 </style>
 </head>
@@ -136,7 +147,7 @@ button.qlink{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}but
 </div>
 <div id="home" class="hide">
   <div class="hhead"><div class="logo">LG</div><div><div class="t">BIM-LG · IFC MODELL EDU</div><div class="s">Projekt in AR & 3D</div></div></div>
-  <img id="hthumb" class="hthumb hide" alt=""><h2 id="hname" class="hname"></h2>
+  <img id="hthumb" class="hthumb hide" alt=""><h2 id="hname" class="hname"></h2><div id="hlock" class="hide"><span class="locked">🔒 Privates Projekt · <button id="hlockx" type="button">sperren</button></span></div>
   <h1>Wie möchten Sie das Gebäude ansehen?</h1>
   <a class="opt" id="o1" href="#blatt"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="8" width="36" height="28" rx="2"/><rect x="8" y="12" width="6" height="6" fill="#1f6feb"/><rect x="30" y="12" width="6" height="6" fill="#1f6feb"/><rect x="8" y="26" width="6" height="6" fill="#1f6feb"/><rect x="30" y="26" width="6" height="6" fill="#1f6feb"/><path d="M17 27v-9l5-3 5 3v9z"/></svg><span><b>Auf dem QR-Blatt</b><small id="o1s">Kamera auf das gedruckte Blatt richten – das Modell steht genau auf dem Grundriss.</small></span></a>
   <a class="opt" id="o2" href="#raum"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><path d="M4 34l14-8 22 4-14 9z"/><path d="M16 27V14l7-4 7 4v13"/><path d="M23 10v13M16 14l7 4 7-4"/></svg><span><b>Im Raum abstellen</b><small>Boden oder Tisch erkennen, Gebäude abstellen, mit zwei Fingern vergrößern bis 1:1 und hineingehen.</small><em id="hraum">…</em></span></a>
@@ -144,6 +155,12 @@ button.qlink{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}but
   <p class="foot"><span id="hfile"></span><br><a href="#projekte">Alle Projekte</a></p>
 </div>
 <div id="load" class="hide"><div class="lbox"><div class="logo" style="width:48px;height:48px;font-size:18px">LG</div><div id="loadt">Laden …</div><div class="lbar"><i id="loadp"></i></div><a id="loadx" class="btn hide" href="#projekte" style="text-align:center;text-decoration:none">Alle Projekte</a></div></div>
+<div id="lock" class="hide"><div class="lbox">
+  <div class="lockic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="#6ea8fe"/></svg></div>
+  <h1>Geschütztes Projekt</h1><p id="locktx">Nur für berechtigte Personen. Bitte das Passwort eingeben, das Sie zusammen mit dem QR-Code erhalten haben.</p>
+  <form id="lockf" autocomplete="off"><div class="pwrow"><input id="lockpw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passwort" aria-label="Passwort"><button type="button" id="lockeye" aria-pressed="false">zeigen</button></div>
+    <label class="lrem"><input type="checkbox" id="lockrem"> auf diesem Gerät merken</label><button class="btn pri" id="lockgo">Öffnen</button></form>
+  <div id="lockmsg" role="status"></div><div class="lbar"><i id="lockp"></i></div><p style="font-size:12px">Verschlüsselt mit AES-256 · das Modell wird erst auf diesem Gerät entschlüsselt</p></div></div>
 <div id="gal" class="hide"><div class="hhead"><div class="logo">LG</div><div><div class="t">BIM-LG · Projekte in AR</div><div class="s">auf GitHub veröffentlicht</div></div></div><h1>Projekte</h1><div id="glist" style="display:flex;flex-direction:column;gap:10px"></div></div>
 <div id="ar" class="hide">
   <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="bg"></canvas><canvas id="gl"></canvas></div>
@@ -3937,7 +3954,51 @@ Licensed under MIT. https://github.com/101arrowz/fflate/blob/master/LICENSE
 version 0.6.9
 */
 </script>
-<script>const DEMO={"project":{"format":"edu-ar/1","slug":"cubo-prueba-360","name":"Cubo Prueba 360 \u00b7 2 Geschosse","file":"Cubo_Prueba_360_2G.ifc","desc":"Testmodell: W\u00fcrfel mit EG und OG, Sohle, Fenster, T\u00fcr","author":"BIM-LG","created":"2026-11-28T15:03:27.986Z","updated":"2026-11-28T15:03:27.986Z","generator":"EDU-AR Demo","storeys":[{"n":"EG","z":0,"count":9},{"n":"OG","z":3.22,"count":8}],"cats":["Wand","Fenster","T\u00fcr","Decke","Dach","Belag","Gr\u00fcndung"],"bbox":[-0.24,-0.24,-0.3,5.24,5.24,6.22],"zBase":-0.3,"terrain":0,"foot":{"x0":-0.24,"y0":-0.24,"x1":5.24,"y1":5.24},"plan":[{"k":"t","p":[[2,-0.17],[3.01,-0.17],[3.01,-0.07],[2,-0.07]]},{"k":"w","p":[[-0.24,-0.24],[5.24,-0.24],[5.24,0],[-0.24,0]]},{"k":"w","p":[[5,0],[5.24,0],[5.24,5],[5,5]]},{"k":"w","p":[[-0.24,5],[5.24,5],[5.24,5.24],[-0.24,5.24]]},{"k":"w","p":[[-0.24,0],[0,0],[0,5],[-0.24,5]]},{"k":"f","p":[[5.11,1.9],[5.17,1.9],[5.17,3.16],[5.11,3.16]]}],"groups":{},"sheet":{"scale":50,"rot":0,"ref":[2.5,2.5],"cx":-40,"cy":0},"view":{"style":"rohbau","site":"demo","start":"aussen"},"stats":{"elements":17,"triangles":280,"vertices":168},"thumb":"","els":[{"g":"2WAQX$XsX8Sx7F$QmEn0wl","c":"IfcCovering","n":"Fu\u00dfboden Zementestrich","t":"FB-01","pt":"FLOORING","s":"EG","m":"Zementestrich CT-C25-F4","oz":"025.01.01","grp":"","col":null,"cat":"Belag","kind":"belag","b":[0,0,0,5,5,0.06],"vo":0,"vc":8,"io":0,"ic":36},{"g":"2XSlh8E1P2huPZg_nIJBjE","c":"IfcCovering","n":"Fu\u00dfboden OG Zementestrich","t":"FB-11","pt":"FLOORING","s":"OG","m":"Zementestrich CT-C25-F4","oz":"025.01.02","grp":"","col":null,"cat":"Belag","kind":"belag","b":[0,0,3.22,5,5,3.28],"vo":8,"vc":8,"io":36,"ic":36},{"g":"0rdxFjnA5Dfwv7OMDjiAI9","c":"IfcDoor","n":"T\u00fcr T-01","t":"T-01","pt":"","s":"EG","m":"Stahlzarge / Holzt\u00fcrblatt","oz":"026.02.01","grp":"","col":null,"cat":"T\u00fcr","kind":"tuer","b":[2,-0.17,0,3.01,-0.07,2.13],"vo":16,"vc":8,"io":72,"ic":36},{"g":"2r9VMZDljCvAddOy11t8Pv","c":"IfcSlab","n":"Bodenplatte (Sohle)","t":"SO-01","pt":"BASESLAB","s":"EG","m":"Stahlbeton C25/30","oz":"013.02.01","grp":"","col":null,"cat":"Gr\u00fcndung","kind":"beton","b":[-0.24,-0.24,-0.3,5.24,5.24,0],"vo":24,"vc":8,"io":108,"ic":36},{"g":"11hnoKMID6L9QYHp7LuDzv","c":"IfcSlab","n":"Decke \u00fcber EG","t":"DE-01","pt":"FLOOR","s":"EG","m":"Stahlbeton C25/30","oz":"013.03.01","grp":"","col":null,"cat":"Decke","kind":"beton","b":[-0.24,-0.24,3,5.24,5.24,3.22],"vo":32,"vc":8,"io":144,"ic":36},{"g":"34p6m8pKDEhw6g_wDVezKU","c":"IfcSlab","n":"Flachdach","t":"DA-01","pt":"ROOF","s":"OG","m":"Stahlbeton C25/30","oz":"013.03.02","grp":"","col":null,"cat":"Dach","kind":"dach","b":[-0.24,-0.24,6,5.24,5.24,6.22],"vo":40,"vc":8,"io":180,"ic":36},{"g":"2MMxxhHrfDVOL7dTqTwX8K","c":"IfcWall","n":"Wand S\u00fcd","t":"W-01","pt":"","s":"EG","m":"Kalksandstein KS 20-2,0","oz":"012.01.01","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[-0.24,-0.24,0,5.24,0,3],"vo":48,"vc":16,"io":216,"ic":84},{"g":"0bln9UTNX0JunLA0GfVU4K","c":"IfcWall","n":"Wand Ost","t":"W-02","pt":"","s":"EG","m":"Kalksandstein KS 20-2,0","oz":"012.01.01","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[5,0,0,5.24,5,3],"vo":64,"vc":16,"io":300,"ic":96},{"g":"30kp158TjC2AGHYi5LwmHZ","c":"IfcWall","n":"Wand Nord","t":"W-03","pt":"","s":"EG","m":"Kalksandstein KS 20-2,0","oz":"012.01.01","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[-0.24,5,0,5.24,5.24,3],"vo":80,"vc":8,"io":396,"ic":36},{"g":"2Y2LIclYzEP8wFiGMV3Pi3","c":"IfcWall","n":"Wand West","t":"W-04","pt":"","s":"EG","m":"Kalksandstein KS 20-2,0","oz":"012.01.01","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[-0.24,0,0,0,5,3],"vo":88,"vc":8,"io":432,"ic":36},{"g":"3Bihs9lAf1BPGkchrLQYmh","c":"IfcWall","n":"Wand S\u00fcd OG","t":"W-11","pt":"","s":"OG","m":"Kalksandstein KS 20-2,0","oz":"012.01.02","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[-0.24,-0.24,3.22,5.24,0,6],"vo":96,"vc":16,"io":468,"ic":96},{"g":"0Uu1Ec$kX8nf1$efKWTYO2","c":"IfcWall","n":"Wand Ost OG","t":"W-12","pt":"","s":"OG","m":"Kalksandstein KS 20-2,0","oz":"012.01.02","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[5,0,3.22,5.24,5,6],"vo":112,"vc":16,"io":564,"ic":96},{"g":"09$r49RV1E1eQyhi1VI93k","c":"IfcWall","n":"Wand Nord OG","t":"W-13","pt":"","s":"OG","m":"Kalksandstein KS 20-2,0","oz":"012.01.02","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[-0.24,5,3.22,5.24,5.24,6],"vo":128,"vc":8,"io":660,"ic":36},{"g":"17HEicrMH8OvtSvLogrKsZ","c":"IfcWall","n":"Wand West OG","t":"W-14","pt":"","s":"OG","m":"Kalksandstein KS 20-2,0","oz":"012.01.02","grp":"","col":null,"cat":"Wand","kind":"wand_mw","b":[-0.24,0,3.22,0,5,6],"vo":136,"vc":8,"io":696,"ic":36},{"g":"0K_9gtcsz76xnF1vD6Nz2J","c":"IfcWindow","n":"Fenster F-01","t":"F-01","pt":"","s":"EG","m":"Kunststofffenster 3-fach","oz":"026.01.01","grp":"","col":null,"cat":"Fenster","kind":"fenster","b":[5.11,1.9,0.9,5.17,3.16,2.29],"vo":144,"vc":8,"io":732,"ic":36},{"g":"0g6ReHzzP3383xOypjzFSU","c":"IfcWindow","n":"Fenster F-11","t":"F-11","pt":"","s":"OG","m":"Kunststofffenster 3-fach","oz":"026.01.01","grp":"","col":null,"cat":"Fenster","kind":"fenster","b":[1,-0.15,4.12,2.26,-0.09,5.51],"vo":152,"vc":8,"io":768,"ic":36},{"g":"1tLc573G92M8oMvHxF0zue","c":"IfcWindow","n":"Fenster F-12","t":"F-12","pt":"","s":"OG","m":"Kunststofffenster 3-fach","oz":"026.01.01","grp":"","col":null,"cat":"Fenster","kind":"fenster","b":[5.11,1.9,4.12,5.17,3.16,5.51],"vo":160,"vc":8,"io":804,"ic":36}],"geo":{"file":"geo.json","q":1000,"o":[-1,-1,-1]}},"geo":{"p":[1000,6000,1000,1000,1000,1000,1000,1000,1060,1000,6000,1060,6000,6000,1000,6000,6000,1060,6000,1000,1000,6000,1000,1060,1000,6000,4220,1000,1000,4220,1000,1000,4280,1000,6000,4280,6000,6000,4220,6000,6000,4280,6000,1000,4220,6000,1000,4280,3000,930,1000,3000,830,1000,3000,830,3135,3000,930,3135,4010,930,1000,4010,930,3135,4010,830,1000,4010,830,3135,760,6240,700,760,760,700,760,760,1000,760,6240,1000,6240,6240,700,6240,6240,1000,6240,760,700,6240,760,1000,760,6240,4000,760,760,4000,760,760,4220,760,6240,4220,6240,6240,4000,6240,6240,4220,6240,760,4000,6240,760,4220,760,6240,7000,760,760,7000,760,760,7220,760,6240,7220,6240,6240,7000,6240,6240,7220,6240,760,7000,6240,760,7220,6240,1000,1000,6240,760,1000,4010,760,1000,4010,1000,1000,4010,760,3135,4010,1000,3135,3000,760,3135,3000,1000,3135,3000,760,1000,3000,1000,1000,760,760,1000,760,1000,1000,760,760,4000,760,1000,4000,6240,760,4000,6240,1000,4000,6240,6000,4000,6240,6000,1000,6000,6000,1000,6000,6000,4000,6000,1000,1000,6240,1000,1000,6240,1000,4000,6000,1000,4000,6000,4160,1900,6240,4160,1900,6240,4160,3285,6000,4160,3285,6240,2900,3285,6240,2900,1900,6000,2900,1900,6000,2900,3285,760,6240,1000,760,6000,1000,760,6000,4000,760,6240,4000,6240,6240,1000,6240,6240,4000,6240,6000,1000,6240,6000,4000,760,1000,1000,1000,1000,1000,1000,1000,4000,760,1000,4000,760,6000,1000,760,6000,4000,1000,6000,1000,1000,6000,4000,6240,760,7000,6240,760,4220,6240,1000,4220,6240,1000,7000,760,1000,4220,760,760,4220,760,760,7000,760,1000,7000,3260,1000,5120,3260,760,5120,3260,760,6505,3260,1000,6505,2000,760,6505,2000,760,5120,2000,1000,5120,2000,1000,6505,6240,6000,7000,6240,6000,4220,6000,6000,4220,6000,6000,7000,6000,1000,4220,6240,1000,4220,6240,1000,7000,6000,1000,7000,6000,4160,5120,6240,4160,5120,6240,4160,6505,6000,4160,6505,6240,2900,6505,6240,2900,5120,6000,2900,5120,6000,2900,6505,760,6240,4220,760,6000,4220,760,6000,7000,760,6240,7000,6240,6240,4220,6240,6240,7000,6240,6000,4220,6240,6000,7000,760,1000,4220,1000,1000,4220,1000,1000,7000,760,1000,7000,760,6000,4220,760,6000,7000,1000,6000,4220,1000,6000,7000,6110,2900,1900,6170,2900,1900,6170,2900,3285,6110,2900,3285,6110,4160,1900,6110,4160,3285,6170,4160,1900,6170,4160,3285,2000,910,5120,2000,850,5120,2000,850,6505,2000,910,6505,3260,910,5120,3260,910,6505,3260,850,5120,3260,850,6505,6110,2900,5120,6170,2900,5120,6170,2900,6505,6110,2900,6505,6110,4160,5120,6110,4160,6505,6170,4160,5120,6170,4160,6505],"i":[0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,4,6,1,0,4,1,2,7,5,2,5,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,4,6,1,0,4,1,2,7,5,2,5,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,4,6,1,0,4,1,2,7,5,2,5,3,0,1,2,3,0,2,3,2,4,5,3,4,5,4,6,7,5,6,6,8,9,6,9,7,9,8,10,11,9,10,11,10,12,13,11,12,12,14,15,12,15,13,14,1,0,14,0,15,4,1,14,6,4,14,2,1,4,12,6,14,10,8,6,10,6,12,15,0,5,15,5,7,5,0,3,15,7,13,7,9,11,13,7,11,0,1,2,0,2,3,4,5,6,7,4,6,2,1,5,4,2,5,6,0,3,6,3,7,8,9,10,11,8,10,12,13,14,12,14,15,13,9,8,13,8,14,11,10,12,15,11,12,13,6,5,13,12,6,0,12,10,0,6,12,9,0,10,1,9,13,1,13,5,1,0,9,4,7,14,7,15,14,11,15,3,15,7,3,11,3,8,14,8,2,4,14,2,8,3,2,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,5,6,7,4,6,2,1,5,4,2,5,6,0,3,6,3,7,8,9,10,11,8,10,12,13,14,12,14,15,13,9,8,13,8,14,11,10,12,15,11,12,10,6,12,13,6,5,13,12,6,9,13,5,0,10,9,1,9,5,1,0,9,0,6,10,15,7,11,4,7,14,7,15,14,4,14,8,8,11,3,4,8,2,8,3,2,11,7,3,0,1,2,0,2,3,4,5,6,7,4,6,2,1,5,4,2,5,6,0,3,6,3,7,8,9,10,11,8,10,12,13,14,12,14,15,13,9,8,13,8,14,11,10,12,15,11,12,13,6,5,13,12,6,9,0,10,1,9,13,1,13,5,1,0,9,0,6,12,0,12,10,4,7,14,7,15,14,11,3,8,14,8,2,4,14,2,8,3,2,15,7,3,11,15,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3,0,1,2,0,2,3,4,0,3,4,3,5,6,4,5,6,5,7,1,6,7,1,7,2,0,4,6,0,6,1,7,5,3,2,7,3]}};</script>
+<script>// ===================== crypt.js – private Projekte: Verschlüsselung im Browser (identisch in IFC-EDU und Viewer) =====================
+// Format edu-ar-enc/1: projects/<id>/project.json = Kopf (ohne Namen), projects/<id>/data.bin = AES-256-GCM( gzip( {project, geo, thumb} ) )
+// Schlüssel = PBKDF2-SHA256(Passwort, Salz, 600 000) · Passwort verlässt nie das Gerät · ohne Passwort sind die Daten unlesbar
+const EDU_CRYPT = (() => {
+  const FORMAT = 'edu-ar-enc/1', IT = 600000, AAD = new TextEncoder().encode(FORMAT), te = new TextEncoder(), td = new TextDecoder();
+  const C = () => { const c = globalThis.crypto; if (!c || !c.subtle) throw new Error('Verschlüsselung braucht eine sichere Verbindung (https)'); return c; };
+  const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const unb64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const rnd = n => C().getRandomValues(new Uint8Array(n));
+  const ALPH = 'abcdefghijkmnpqrstuvwxyz23456789'; // 32 Zeichen, ohne l/o/0/1 – gut lesbar und diktierbar
+  const pick = n => { let s = ''; for (const b of rnd(n)) s += ALPH[b & 31]; return s; };
+  const password = () => [0, 1, 2, 3].map(() => pick(4)).join('-'); // 16 Zeichen · 80 bit
+  const randomId = (n = 11) => pick(n);
+  // erzeugte Passwörter tolerant annehmen: Groß/klein, Leer- oder ohne Bindestriche
+  const norm = pw => { const t = String(pw || '').trim().normalize('NFC'), k = t.replace(/[\s-]/g, '');
+    return /^[A-Za-z0-9]{16}$/.test(k) && /^[A-Za-z0-9]{4}([\s-]?[A-Za-z0-9]{4}){3}$/.test(t) ? k.toLowerCase().match(/.{4}/g).join('-') : t; };
+  async function derive(pw, salt, it = IT) {
+    const base = await C().subtle.importKey('raw', te.encode(norm(pw)), 'PBKDF2', false, ['deriveKey']);
+    return C().subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: it }, base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']); }
+  const enc = async (key, iv, u8) => new Uint8Array(await C().subtle.encrypt({ name: 'AES-GCM', iv, additionalData: AAD }, key, u8));
+  const dec = async (key, iv, u8) => new Uint8Array(await C().subtle.decrypt({ name: 'AES-GCM', iv, additionalData: AAD }, key, u8));
+  const pipe = async (u8, T) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new T('gzip'))).arrayBuffer());
+  const CHK = te.encode('EDU-AR-OK');
+  // obj → { header, data }   (header öffentlich, data verschlüsselt)
+  async function seal(pw, obj, meta = {}) {
+    if (norm(pw).length < 8) throw new Error('Passwort zu kurz (mindestens 8 Zeichen)');
+    const salt = rnd(16), iv = rnd(12), civ = rnd(12), key = await derive(pw, salt);
+    let plain = te.encode(JSON.stringify(obj)), z = '';
+    if (typeof CompressionStream !== 'undefined') { plain = await pipe(plain, CompressionStream); z = 'gzip'; }
+    const data = await enc(key, iv, plain), chk = await enc(key, civ, CHK);
+    const header = { format: FORMAT, updated: meta.updated || new Date().toISOString(), data: 'data.bin', bytes: data.length, z,
+      kdf: { name: 'PBKDF2-SHA256', it: IT, salt: b64(salt) }, enc: { name: 'AES-256-GCM', iv: b64(iv) }, chk: { iv: b64(civ), ct: b64(chk) } };
+    return { header, data }; }
+  async function check(key, H) { try { const p = await dec(key, unb64(H.chk.iv), unb64(H.chk.ct)); return td.decode(p) === 'EDU-AR-OK'; } catch { return false; } }
+  // Passwort prüfen → Schlüssel (schnell, ohne die Daten zu laden)
+  async function unlock(pw, H) { if (!H || H.format !== FORMAT) throw new Error('Kein verschlüsseltes Projekt');
+    const key = await derive(pw, unb64(H.kdf.salt), H.kdf.it); if (!(await check(key, H))) throw Object.assign(new Error('Passwort falsch'), { code: 'pw' }); return key; }
+  async function open(key, H, bytes) {
+    let u8; try { u8 = await dec(key, unb64(H.enc.iv), bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)); } catch { throw new Error('Daten beschädigt oder Passwort falsch'); }
+    if (H.z === 'gzip') u8 = await pipe(u8, DecompressionStream); return JSON.parse(td.decode(u8)); }
+  const exportKey = async key => b64(new Uint8Array(await C().subtle.exportKey('raw', key)));
+  const importKey = async s => C().subtle.importKey('raw', unb64(s), { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']);
+  return { FORMAT, password, randomId, norm, seal, unlock, check, open, exportKey, importKey, b64, unb64 };
+})();
+</script>
 <script>// Fusion Kamera (ArUco) + Gyroskop. Idee: das Blatt liegt fest im Raum. Die Drehung des Handys liefert das
 // Gyroskop sofort (60–100 Hz); die Kamera misst die Lage des Blatts im Raum und korrigiert nur langsam die Drift.
 // Alles im CV-Kamerasystem (x rechts, y unten, z nach vorn). Benötigt THREE (Vector3/Quaternion).
@@ -5504,17 +5565,24 @@ function mountLayers(btn, box, kit, onChange) {
   box.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; kit.on[k] = ev.target.checked; kit.apply(); onChange && onChange(k); };
   box.onclick = ev => { const b = ev.target.closest('button[data-st]'); if (!b) return; kit.setStyle(b.dataset.st); for (const x of box.querySelectorAll('[data-st]')) x.setAttribute('aria-pressed', x.dataset.st === kit.style); onChange && onChange('style'); };
   btn.onclick = () => { const open = box.classList.toggle('hide') === false; btn.setAttribute('aria-expanded', open); }; }
-// ===================== Projekt laden =====================
-const DEMO_SLUG = 'cubo-prueba-360';
-async function loadProject(slug, onProgress) {
-  if (!slug || slug === DEMO_SLUG) return { P: DEMO.project, G: DEMO.geo, base: '' };
+// ===================== Projekt laden (öffentlich: project.json + geo.json · privat: Kopf + data.bin, verschlüsselt) =====================
+const DEMO_SLUG = 'cubo-prueba-360'; // alte QR-Codes (#ar, #blatt, #raum, #rundgang) – seit v7 ebenfalls ein (privates) Projekt im Repository
+async function fetchBytes(url, onProgress) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error('Daten fehlen (' + r.status + ')');
+  const total = +(r.headers.get('content-length') || 0); if (!r.body || !total || !onProgress) return new Uint8Array(await r.arrayBuffer());
+  const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; onProgress(Math.min(.99, n / total)); }
+  return new Uint8Array(await new Blob(parts).arrayBuffer()); }
+// unlock(H) → CryptoKey (Passwortabfrage übernimmt main.js)
+async function loadProject(slug, onProgress, unlock) {
   const base = 'projects/' + encodeURIComponent(slug) + '/', bust = '?t=' + Date.now();
-  const r = await fetch(base + 'project.json' + bust, { cache: 'no-store' }); if (!r.ok) throw new Error('Projekt «' + slug + '» nicht gefunden (' + r.status + ')');
-  const P = await r.json(); if (P.format !== 'edu-ar/1') throw new Error('Unbekanntes Datenformat ' + P.format);
-  const g = await fetch(base + P.geo.file + '?v=' + encodeURIComponent(P.updated)); if (!g.ok) throw new Error('Geometrie fehlt (' + g.status + ')');
-  let G; if (g.body && g.headers.get('content-length') && onProgress) { const total = +g.headers.get('content-length'), rd = g.body.getReader(), parts = []; let n = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; onProgress(Math.min(.99, n / total)); }
-    G = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer())); } else G = await g.json();
+  const r = await fetch(base + 'project.json' + bust, { cache: 'no-store' }); if (!r.ok) throw new Error('Projekt nicht gefunden (' + r.status + ')');
+  const J = await r.json();
+  if (J.format === EDU_CRYPT.FORMAT) {
+    const dataP = fetchBytes(base + J.data + '?v=' + encodeURIComponent(J.updated), onProgress); dataP.catch(() => { });
+    const key = await unlock(J), o = await EDU_CRYPT.open(key, J, await dataP), P = o.project;
+    if (!P || P.format !== 'edu-ar/1') throw new Error('Unbekanntes Datenformat');
+    P.thumb = ''; P.thumbData = o.thumb || ''; P.locked = true; return { P, G: o.geo, base }; }
+  const P = J; if (P.format !== 'edu-ar/1') throw new Error('Unbekanntes Datenformat ' + P.format);
+  const G = JSON.parse(new TextDecoder().decode(await fetchBytes(base + P.geo.file + '?v=' + encodeURIComponent(P.updated), onProgress)));
   return { P, G, base }; }
 
 // ===================== sheet.js – Modus 1: Modell auf dem gedruckten QR-Blatt (Marken-Tracking) =====================
@@ -5603,7 +5671,7 @@ window.__app = Object.assign(window.__app || {}, { kit, poseCV: t => { const p =
 // ===================== room.js – Modus 2: Gebäude im Raum abstellen (ohne Marken), vergrößern bis 1:1 und hineingehen =====================
 // Android: WebXR (ARCore) mit Bodenerkennung · iPhone: Apple AR Quick Look (USDZ) · sonst: Google Scene Viewer (GLB)
 function startRoom(P, G, ctx) {
-  const demo = ctx.demo, sz0 = (() => { const f = P.foot; return Math.max(f.x1 - f.x0, f.y1 - f.y0, P.bbox[5] - P.zBase); })();
+  const sz0 = (() => { const f = P.foot; return Math.max(f.x1 - f.x0, f.y1 - f.y0, P.bbox[5] - P.zBase); })();
   const NICE = [5, 10, 20, 25, 50, 75, 100, 150, 200, 250, 500, 1000], nice = v => NICE.reduce((a, b) => Math.abs(Math.log(b / v)) < Math.abs(Math.log(a / v)) ? b : a);
   const TABLE = nice(sz0 / 0.45), PRESETS = [...new Set([nice(TABLE * 2), TABLE, nice(TABLE / 2.2)])].sort((a, b) => b - a);
   const EG = P.storeys.slice().sort((a, b) => Math.abs(a.z - P.terrain) - Math.abs(b.z - P.terrain))[0] || { n: '', z: P.terrain };
@@ -5612,8 +5680,7 @@ function startRoom(P, G, ctx) {
   const android = /Android/i.test(navigator.userAgent), base = location.href.replace(/#.*$/, '').replace(/[^/]*$/, '');
   const say = t => hint.textContent = t;
   // ---------- Startkarte je nach Gerät ----------
-  const QL = demo ? [['usdz/Cubo_Tisch_1zu20.usdz', 'Auf Boden oder Tisch (1:20)', 'Abstellen, mit zwei Fingern vergrößern und drehen', 'usdz/Cubo_Tisch_1zu20.png'], ['usdz/Cubo_EG_offen_1zu20.usdz', 'Hineinschauen (EG offen, 1:20)', 'Ohne OG und Dach – Blick in den Raum', 'usdz/Cubo_EG_offen_1zu20.png'], ['usdz/Cubo_Begehbar_1zu1.usdz', 'Begehbar in Originalgröße (1:1)', 'Freie Fläche wählen und durch die Tür hineingehen', 'usdz/Cubo_Begehbar_1zu1.png']]
-    : [['tisch', `Auf Boden oder Tisch (1:${TABLE})`, 'Abstellen, mit zwei Fingern vergrößern und drehen'], ['offen', `Hineinschauen (${EG.n || 'EG'} offen, 1:${TABLE})`, 'Obere Geschosse und Dach ausgeblendet'], ['1zu1', 'Begehbar in Originalgröße (1:1)', 'Freie Fläche wählen und hineingehen']];
+  const QL = [['tisch', `Auf Boden oder Tisch (1:${TABLE})`, 'Abstellen, mit zwei Fingern vergrößern und drehen'], ['offen', `Hineinschauen (${EG.n || 'EG'} offen, 1:${TABLE})`, 'Obere Geschosse und Dach ausgeblendet'], ['1zu1', 'Begehbar in Originalgröße (1:1)', 'Freie Fläche wählen und hineingehen']];
   // USDZ für Apple AR im Handy erzeugen (gleiche Materialien wie im Viewer)
   async function makeUSDZ(v) {
     const k = buildKit(P, G, { style: 'architektur' }); if (v === 'offen') { for (const s2 of P.storeys) if (s2.z > EG.z + 0.05) k.on[s2.n] = false; k.on.Dach = false; for (const m of k.meshes) if (m.userData.s === EG.n && m.userData.cat === 'Decke') m.visible = false; }
@@ -5628,9 +5695,7 @@ function startRoom(P, G, ctx) {
   function startCard(xr) {
     let h = '';
     if (xr) h += `<button class="btn pri" id="bXR">AR starten</button><p class="small">Kamera auf den Boden richten und das Handy langsam bewegen, bis der Ring erscheint.</p>`;
-    else if (ql) h += `<p class="small">Apple AR öffnet sich. Fläche suchen, Modell abstellen, mit zwei Fingern vergrößern – bis in Originalgröße.</p>` + (demo ? QL.map(([f, t, d, im]) => `<a class="qlink" rel="ar" href="${f}"><img src="${im}" alt=""><span><b>${t}</b><br><small>${d}</small></span></a>`).join('')
-      : QL.map(([v, t, d]) => `<button class="qlink" data-ql="${v}"><img src="${ctx.thumb || ''}" alt=""><span><b>${t}</b><br><small>${d}</small></span></button>`).join(''));
-    else if (android && demo) h += `<a class="btn pri" href="intent://arvr.google.com/scene-viewer/1.2?file=${encodeURIComponent(base + 'usdz/Cubo_1zu1.glb')}&mode=ar_preferred&title=${encodeURIComponent(P.file)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;">Mit Google AR öffnen</a><p class="small">Dieser Browser unterstützt WebXR nicht – Google Scene Viewer übernimmt (1:1, mit zwei Fingern skalieren).</p>`;
+    else if (ql) h += `<p class="small">Apple AR öffnet sich. Fläche suchen, Modell abstellen, mit zwei Fingern vergrößern – bis in Originalgröße.</p>` + QL.map(([v, t, d]) => `<button class="qlink" data-ql="${v}"><img src="${ctx.thumb || ''}" alt=""><span><b>${t}</b><br><small>${d}</small></span></button>`).join('');
     else if (!android) h += `<p>„Im Raum“ braucht ein Handy mit AR (Android mit Chrome oder iPhone mit Safari).</p><a class="btn pri" href="${ctx.link('rundgang')}">Stattdessen Rundgang öffnen</a>`;
     else if (android) h += `<p>Dieser Browser unterstützt AR im Raum nicht. Bitte die Seite in <b>Chrome</b> öffnen (Android mit ARCore) – oder den Rundgang nutzen.</p><a class="btn pri" href="${ctx.link('rundgang')}">Rundgang öffnen</a>`;
     $('rstart').innerHTML = h; if (xr) $('bXR').onclick = startXR; for (const b of $('rstart').querySelectorAll('[data-ql]')) b.onclick = () => openQL(b.dataset.ql, b); }
@@ -5792,36 +5857,60 @@ function startWalk(P, G) {
   window.__app = Object.assign(window.__app || {}, { walk: st, kit, bestSpot });
 }
 
-// ===================== main.js (v6) – Projekt wählen, Weg wählen (ein QR je Projekt) =====================
+// ===================== main.js (v7) – Projekt wählen, Zugang prüfen (private Projekte), Weg wählen (ein QR je Projekt) =====================
 const mobile = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
 const H = Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(x => { const i = x.indexOf('='); return i < 0 ? [x, ''] : [x.slice(0, i), decodeURIComponent(x.slice(i + 1))]; }));
 const LEGACY = ['ar', 'blatt', 'raum', 'rundgang'].find(k => k in H); // alte QR-Codes: Demo-Projekt
 const PAGES = location.origin + location.pathname;
 const qrMods = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), m = []; for (let i = 0; i < n; i++) { const r = []; for (let j = 0; j < n; j++) r.push(q.isDark(i, j)); m.push(r); } return m; };
-function show(id) { for (const x of ['desk', 'home', 'ar', 'room', 'walk', 'gal', 'load']) $(x).classList.toggle('hide', x !== id); }
+function show(id) { for (const x of ['desk', 'home', 'ar', 'room', 'walk', 'gal', 'load', 'lock']) $(x).classList.toggle('hide', x !== id); }
 function loading(t, p) { show('load'); $('loadt').textContent = t; $('loadp').style.width = Math.round((p || 0) * 100) + '%'; }
 function fail(msg) { show('load'); $('loadt').textContent = msg; $('loadp').parentElement.classList.add('hide'); $('loadx').classList.remove('hide'); }
 addEventListener('hashchange', () => location.reload()); // jeder Weg startet sauber
 window.__app = Object.assign(window.__app || {}, { EDU_SHEET });
+// ---------- Zugang zu privaten Projekten: Schlüssel je Projekt (Sitzung oder Gerät), Passwort im Link (#…&k=), Eingabe ----------
+const KS = 'edu-ar.key.';
+const keyStores = () => { const a = []; try { a.push(sessionStorage); } catch { } try { a.push(localStorage); } catch { } return a; };
+async function storedKey(id, H) { for (const st of keyStores()) { try { const v = JSON.parse(st.getItem(KS + id) || 'null'); if (!v || v.salt !== H.kdf.salt) continue;
+  const k = await EDU_CRYPT.importKey(v.k); if (await EDU_CRYPT.check(k, H)) return k; st.removeItem(KS + id); } catch { } } return null; }
+async function storeKey(id, H, key, geraet) { const v = JSON.stringify({ salt: H.kdf.salt, k: await EDU_CRYPT.exportKey(key) });
+  try { sessionStorage.setItem(KS + id, v); } catch { } try { geraet ? localStorage.setItem(KS + id, v) : localStorage.removeItem(KS + id); } catch { } }
+function forgetKey(id) { for (const st of keyStores()) try { st.removeItem(KS + id); } catch { } }
+let locked = false;
+function askPassword(id, H, hinweis) { return new Promise(res => {
+  locked = true; show('lock'); const pw = $('lockpw'), msg = $('lockmsg'), go = $('lockgo'), box = document.querySelector('#lock .lbox');
+  const say = (t, k) => { msg.textContent = t; msg.className = k || ''; }; if (hinweis) say(hinweis, 'err');
+  $('lockeye').onclick = () => { const z = pw.type === 'password'; pw.type = z ? 'text' : 'password'; $('lockeye').textContent = z ? 'verbergen' : 'zeigen'; $('lockeye').setAttribute('aria-pressed', z); pw.focus(); };
+  setTimeout(() => pw.focus(), 50);
+  $('lockf').onsubmit = async ev => { ev.preventDefault(); const v = pw.value; if (!v.trim()) { pw.focus(); return; }
+    go.disabled = true; say('Prüfe …'); await new Promise(r => setTimeout(r, 30));
+    try { const key = await EDU_CRYPT.unlock(v, H); await storeKey(id, H, key, $('lockrem').checked); say('Zugang gewährt', 'ok'); locked = false; res(key); }
+    catch (e) { say(e.code === 'pw' ? 'Passwort falsch – bitte erneut versuchen' : (e.message || String(e)), 'err'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); pw.select(); }
+    finally { go.disabled = false; } }; }); }
+async function unlockFor(id, H) {
+  let k = await storedKey(id, H); if (k) return k;
+  if (H_KEY) { try { k = await EDU_CRYPT.unlock(H_KEY, H); await storeKey(id, H, k, false); return k; } catch (e) { return askPassword(id, H, 'Das Passwort im Link ist nicht (mehr) gültig.'); } }
+  return askPassword(id, H); }
+const H_KEY = H.k || ''; if ('k' in H) { try { history.replaceState(null, '', location.pathname + location.search + '#' + location.hash.slice(1).split('&').filter(x => !/^k=/.test(x)).join('&')); } catch { } }
 
 (async () => {
   try {
     // ---------- Galerie aller veröffentlichten Projekte ----------
-    if ('projekte' in H) { show('gal'); let L = [];
+    if ('projekte' in H || (!H.p && !LEGACY && !('vorschau' in H))) { show('gal'); let L = [];
       try { const r = await fetch('projects/index.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) L = (await r.json()).projects || []; } catch { }
-      L = [{ slug: DEMO_SLUG, name: DEMO.project.name, file: DEMO.project.file, updated: DEMO.project.updated, demo: true }, ...L.filter(p => p.slug !== DEMO_SLUG)];
-      $('glist').innerHTML = L.map(p => `<a class="opt" href="#p=${encodeURIComponent(p.slug)}">${p.demo ? '<img class="th" src="usdz/Cubo_Tisch_1zu20.png" alt="">' : p.thumb ? `<img class="th" src="projects/${encodeURIComponent(p.slug)}/${esc(p.thumb)}" alt="">` : '<span class="th"></span>'}<span><b>${esc(p.name)}</b><small>${esc(p.file || '')}${p.updated ? ' · ' + new Date(p.updated).toLocaleDateString('de-DE') : ''}${p.elements ? ' · ' + p.elements + ' Bauteile' : ''}</small></span></a>`).join('');
+      L = L.filter(p => !p.private);
+      $('glist').innerHTML = (L.length ? '' : '<p class="foot" style="text-align:left">Keine öffentlichen Projekte. Private Projekte öffnen sich nur über ihren QR-Code – mit Passwort.</p>') + L.map(p => `<a class="opt" href="#p=${encodeURIComponent(p.slug)}">${p.thumb ? `<img class="th" src="projects/${encodeURIComponent(p.slug)}/${esc(p.thumb)}" alt="">` : '<span class="th"></span>'}<span><b>${esc(p.name)}</b><small>${esc(p.file || '')}${p.updated ? ' · ' + new Date(p.updated).toLocaleDateString('de-DE') : ''}${p.elements ? ' · ' + p.elements + ' Bauteile' : ''}</small></span></a>`).join('');
       return; }
     // ---------- Projekt bestimmen und laden ----------
-    let slug = H.p || DEMO_SLUG, P, G, preview = 'vorschau' in H;
+    let slug = H.p || DEMO_SLUG, P, G, preview = 'vorschau' in H; const prog = p => locked ? ($('lockp').style.width = Math.round(p * 100) + '%') : loading('Modell wird geladen …', .1 + .85 * p);
     if (preview) { loading('Warte auf Daten aus IFC-EDU …', .05); ({ P, G } = await new Promise((res, rej) => { const t0 = Date.now(), iv = setInterval(() => { try { (window.opener || window.parent).postMessage({ type: 'edu-ar:ready' }, '*'); } catch { } if (Date.now() - t0 > 20000) { clearInterval(iv); rej(new Error('Keine Daten aus IFC-EDU erhalten')); } }, 400);
         addEventListener('message', ev => { const d = ev.data; if (d && d.type === 'edu-ar:project' && d.project && d.geo) { clearInterval(iv); res({ P: d.project, G: d.geo }); } }); })); slug = P.slug; }
-    else if (slug !== DEMO_SLUG) { loading('Modell wird geladen …', .05); ({ P, G } = await loadProject(slug, p => loading('Modell wird geladen …', .1 + .85 * p))); }
-    else ({ P, G } = await loadProject(DEMO_SLUG));
+    else { loading('Modell wird geladen …', .05); ({ P, G } = await loadProject(slug, prog, H => unlockFor(slug, H))); loading('Modell wird geöffnet …', .97); }
     const demo = slug === DEMO_SLUG, mode = LEGACY && LEGACY !== 'ar' ? LEGACY : H.m || '';
     const link = m => preview ? '#vorschau' + (m ? '&m=' + m : '') : demo ? '#' + (m || 'ar') : '#p=' + encodeURIComponent(slug) + (m ? '&m=' + m : '');
     const qrURL = demo ? PAGES + '#ar' : PAGES + '#p=' + encodeURIComponent(slug), thumb = P.thumb && !preview && !demo ? 'projects/' + encodeURIComponent(slug) + '/' + P.thumb : (P.thumbData || '');
     document.title = P.name + ' · AR'; for (const a of document.querySelectorAll('a.back')) a.href = link('');
+    if (P.locked) document.querySelector('meta[name=robots]') || document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
     for (const [id, t] of [['tar', 'Auf dem QR-Blatt · AR'], ['troom', 'Im Raum · AR'], ['twalk', 'Rundgang · 1:1']]) $(id).textContent = t;
     const ctx = { slug, demo, preview, link, thumb };
     if (mode === 'blatt') { show('ar'); $('sname').textContent = P.name; startSheet(P, G); }
@@ -5831,7 +5920,7 @@ window.__app = Object.assign(window.__app || {}, { EDU_SHEET });
       show('desk'); $('pname').textContent = P.name; $('paper').innerHTML = EDU_SHEET.sheetSVG(P, { qr: qrMods, url: /^https?:$/.test(location.protocol) ? qrURL : '', footer: 'BIM-LG · IFC MODELL EDU · ' + P.file });
       $('qrurl').textContent = qrURL; $('bPrint').onclick = () => window.print(); $('dWalk').href = link('rundgang'); $('dSheet').href = link('blatt'); $('dScale').textContent = '1:' + P.sheet.scale; }
     else { // Start: drei Wege
-      show('home'); $('hname').textContent = P.name; $('hfile').textContent = P.file + (P.updated ? ' · Stand ' + new Date(P.updated).toLocaleDateString('de-DE') : '');
+      show('home'); $('hname').textContent = P.name; if (P.locked) { $('hlock').classList.remove('hide'); $('hlockx').onclick = () => { forgetKey(slug); location.reload(); }; } $('hfile').textContent = P.file + (P.updated ? ' · Stand ' + new Date(P.updated).toLocaleDateString('de-DE') : '');
       if (thumb) { $('hthumb').src = thumb; $('hthumb').classList.remove('hide'); }
       $('o1').href = link('blatt'); $('o2').href = link('raum'); $('o3').href = link('rundgang'); $('o1s').textContent = `Kamera auf das gedruckte Blatt richten – das Modell steht genau auf dem Grundriss (1:${P.sheet.scale}).`;
       const tag = (t, ok) => { const e = $('hraum'); e.textContent = t; e.classList.toggle('no', !ok); }, and = /Android/i.test(navigator.userAgent);
