@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141a22">
 <title>IFC MODELL EDU · AR</title>
-<meta name="edu-ar-viewer" content="8.0">
+<meta name="edu-ar-viewer" content="9.0">
 <style>
 /* VOICE: technisches Werkzeug, ruhig · IDEA: das gedruckte AR-Blatt ist das Bild · PICTURE: A4-Vorschau / Kamerabild · COLOUR: Weiß, Tinte #1d2530, Blau #1f6feb, Schnitt #cc3f68 · TYPE: system-ui · LAYOUT: Blatt links, Bedienung rechts; AR vollflächig */
 :root{--ink:#1d2530;--mut:#6b7684;--line:#e1e6ec;--bg:#eef1f5;--blue:#1f6feb;--cut:#cc3f68;--ok:#2f9e44}
@@ -46,7 +46,7 @@ aside{display:flex;flex-direction:column;gap:14px}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-radius:10px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;border-radius:8px;min-height:40px;font-weight:650;color:var(--mut)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.row{display:flex;gap:6px}.row .seg{flex:1}.hold{border:0;border-radius:10px;min-width:84px;font-weight:700;background:var(--bg);color:var(--ink)}.hold[aria-pressed=true]{background:var(--blue);color:#fff}.hold:disabled{opacity:.45}
+.row{display:flex;gap:6px}.row .seg{flex:1}.hold{border:0;border-radius:10px;min-width:84px;font-weight:700;background:var(--bg);color:var(--ink)}.hold[aria-pressed=true]{background:var(--blue);color:#fff}.hold:disabled{opacity:.45}.hold.fix{background:rgba(255,255,255,.95);height:40px;padding:0 22px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.hold.fix[aria-pressed=true]{background:var(--blue)}.hint:empty{display:none}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
 #info,#rinfo,#winfo{background:rgba(255,255,255,.97);border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;font-size:13px}
 #info b,#rinfo b,#winfo b{font-size:14px}#rinfo .m,#winfo .m{color:var(--mut)}#rinfo .gid,#winfo .gid{font:11px ui-monospace,Menlo,monospace}.info .gid,#info .gid{font:11px ui-monospace,Menlo,monospace;color:var(--ink)}#info .m{color:var(--mut)}
@@ -64,13 +64,13 @@ aside{display:flex;flex-direction:column;gap:14px}
 .hhead{display:flex;align-items:center;gap:10px;background:#1d2530;color:#fff;margin:-18px -18px 6px;padding:22px 18px 18px}
 .hhead .t{font-weight:700;font-size:18px}.hhead .s{color:#aab4c0;font-size:13px}
 #home h1{font-size:21px;line-height:1.25}
-.opt{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:0 1px 3px rgba(20,30,45,.06)}
+.opt{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;box-shadow:0 1px 3px rgba(20,30,45,.06)}
 .opt:active{background:var(--bg)}
 .opt svg{flex:0 0 44px;height:44px}
 .opt b{display:block;font-size:17px}.opt small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
-.opt em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:650;color:#0b5c8f;background:#e7f1fb;border-radius:99px;padding:2px 10px}
+.opt em{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:650;color:#0b5c8f;background:#e7f1fb;border-radius:99px;padding:2px 10px}
 .opt em.no{color:#8a4b08;background:#fff4e6}
-.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:auto}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:auto}.foot a{color:inherit;opacity:.8}
 /* ---------- gemeinsame Overlays ---------- */
 .back{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:0 6px 2px 0}
 .menu{position:absolute;left:0;top:50%;transform:translateY(-50%);width:52px;height:56px;border:0;border-radius:0 12px 12px 0;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5}
@@ -107,11 +107,11 @@ aside{display:flex;flex-direction:column;gap:14px}
 #walk .gb{left:12px}
 #wback{top:max(12px,env(safe-area-inset-top))}#wlbtn{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}#wmodeb{top:calc(max(12px,env(safe-area-inset-top)) + 108px)}#wgyro{top:calc(max(12px,env(safe-area-inset-top)) + 162px)}#whome{top:calc(max(12px,env(safe-area-inset-top)) + 216px)}
 #walk .layers{left:12px;right:12px;top:auto;bottom:12px;transform:none;width:auto;max-height:46vh;z-index:9}
-#wmap{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));border-radius:14px;overflow:hidden;background:#eef1f5;border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.28);line-height:0;cursor:zoom-in}
+#wmap{touch-action:none;position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));border-radius:14px;overflow:hidden;background:#eef1f5;border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.28);line-height:0;cursor:zoom-in}
 #wmap canvas{display:block}
-#wmap #wlvl{position:absolute;left:6px;bottom:5px;font:700 11px/1 system-ui,sans-serif;color:#1d2530;background:rgba(255,255,255,.85);border-radius:6px;padding:3px 6px}
+#wmap #wlvl{display:none;position:absolute;left:6px;bottom:5px;font:700 11px/1 system-ui,sans-serif;color:#1d2530;background:rgba(255,255,255,.85);border-radius:6px;padding:3px 6px}
 #wmap #wmapx{display:none;position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(18,24,32,.7);color:#fff;font-size:20px;line-height:34px;padding:0}
-#wmap.big{position:fixed;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);z-index:8;box-shadow:0 0 0 100vmax rgba(10,14,20,.5);cursor:crosshair}#wmap.big #wmapx{display:block}#wmap.big #wlvl{font-size:13px}
+#wmap.big{position:fixed;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);z-index:8;box-shadow:0 0 0 100vmax rgba(10,14,20,.5);cursor:crosshair}#wmap.big #wmapx{display:block}#wmap.big #wlvl{display:block;font-size:13px;top:10px;left:10px;bottom:auto}#wmap .wz{position:absolute;right:5px;bottom:5px;display:flex;flex-direction:column;gap:3px;line-height:1}#wmap .wz button{width:26px;height:26px;border:0;border-radius:50%;background:rgba(18,24,32,.72);color:#fff;font:600 17px/26px system-ui,sans-serif;padding:0}#wmap.big .wz button{width:38px;height:38px;font-size:22px;line-height:38px}#wmap.big .wz{right:10px;bottom:10px;gap:6px}
 .wlv{position:absolute;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + var(--mh,150px) + 8px);display:flex;align-items:center;background:rgba(18,24,32,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:99px;box-shadow:0 1px 6px rgba(0,0,0,.25);z-index:2}
 .wlv button{border:0;background:transparent;color:#fff;height:40px;min-width:40px;font-weight:700;font-size:14px;padding:0 6px}.wlv #wcur{min-width:64px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wlv svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
@@ -159,10 +159,9 @@ button.qlink{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}but
 <div id="home" class="hide">
   <div class="hhead"><div class="logo">LG</div><div><div class="t">BIM-LG · IFC MODELL EDU</div><div class="s">Projekt in AR & 3D</div></div></div>
   <img id="hthumb" class="hthumb hide" alt=""><h2 id="hname" class="hname"></h2><div id="hlock" class="hide"><span class="locked">🔒 Privates Projekt · <button id="hlockx" type="button">sperren</button></span></div>
-  <h1>Wie möchten Sie das Gebäude ansehen?</h1>
-  <a class="opt" id="o1" href="#blatt"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="8" width="36" height="28" rx="2"/><rect x="8" y="12" width="6" height="6" fill="#1f6feb"/><rect x="30" y="12" width="6" height="6" fill="#1f6feb"/><rect x="8" y="26" width="6" height="6" fill="#1f6feb"/><rect x="30" y="26" width="6" height="6" fill="#1f6feb"/><path d="M17 27v-9l5-3 5 3v9z"/></svg><span><b>Auf dem QR-Blatt</b><small id="o1s">Kamera auf das gedruckte Blatt richten – das Modell steht genau auf dem Grundriss.</small></span></a>
-  <a class="opt" id="o2" href="#raum"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><path d="M4 34l14-8 22 4-14 9z"/><path d="M16 27V14l7-4 7 4v13"/><path d="M23 10v13M16 14l7 4 7-4"/></svg><span><b>Im Raum abstellen</b><small>Gebäude auf Boden oder Tisch abstellen, bis 1:1 vergrößern und hineingehen.</small><em id="hraum">…</em></span></a>
-  <a class="opt" id="o3" href="#rundgang"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V18L22 7l16 11v20"/><circle cx="22" cy="22" r="3"/><path d="M22 25v8M18 29h8M17 38l5-5 5 5"/></svg><span><b>Rundgang</b><small>Als Person (1,60 m) um und durch das Gebäude gehen – mit Minikarte, Treppen und Geschossen.</small></span></a>
+  <a class="opt" id="o1" href="#blatt"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="8" width="36" height="28" rx="2"/><rect x="8" y="12" width="6" height="6" fill="#1f6feb"/><rect x="30" y="12" width="6" height="6" fill="#1f6feb"/><rect x="8" y="26" width="6" height="6" fill="#1f6feb"/><rect x="30" y="26" width="6" height="6" fill="#1f6feb"/><path d="M17 27v-9l5-3 5 3v9z"/></svg><span><b>Auf dem Blatt</b><small id="o1s">Modell steht auf dem gedruckten Blatt</small></span></a>
+  <a class="opt" id="o2" href="#raum"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round"><path d="M4 34l14-8 22 4-14 9z"/><path d="M16 27V14l7-4 7 4v13"/><path d="M23 10v13M16 14l7 4 7-4"/></svg><span><b>Im Raum</b><small>Abstellen, bis 1:1 hineingehen</small><em id="hraum">…</em></span></a>
+  <a class="opt" id="o3" href="#rundgang"><svg viewBox="0 0 44 44" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V18L22 7l16 11v20"/><circle cx="22" cy="22" r="3"/><path d="M22 25v8M18 29h8M17 38l5-5 5 5"/></svg><span><b>Rundgang</b><small>Als Person (1,60 m) hineingehen</small></span></a>
   <p class="foot"><span id="hfile"></span><br><a href="#projekte">Alle Projekte</a></p>
 </div>
 <div id="load" class="hide"><div class="lbox"><div class="logo" style="width:48px;height:48px;font-size:18px">LG</div><div id="loadt">Laden …</div><div class="lbar"><i id="loadp"></i></div><a id="loadx" class="btn hide" href="#projekte" style="text-align:center;text-decoration:none">Alle Projekte</a></div></div>
@@ -175,17 +174,17 @@ button.qlink{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}but
 <div id="gal" class="hide"><div class="hhead"><div class="logo">LG</div><div><div class="t">BIM-LG · Projekte in AR</div><div class="s">auf GitHub veröffentlicht</div></div></div><h1>Projekte</h1><div id="glist" style="display:flex;flex-direction:column;gap:10px"></div></div>
 <div id="ar" class="hide">
   <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="bg"></canvas><canvas id="gl"></canvas></div>
-  <div class="top"><div class="bar"><a class="back" href="#ar" style="pointer-events:auto">‹</a><div class="logo">LG</div><span id="tar">Auf dem QR-Blatt · AR</span></div><div class="chip"><span class="dot" id="dot"></span><span id="status">Blatt suchen …</span></div></div>
+  <div class="top"><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="padding:5px 14px"><a class="back" href="#ar" style="pointer-events:auto;font-size:22px;line-height:1">‹</a><span id="tar" hidden></span></div><div class="chip"><span class="dot" id="dot"></span><span id="status">Blatt suchen …</span></div></div></div>
   <button id="lbtn" class="menu" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2530" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10" width="18" height="4.5" rx="1.2"/><rect x="3" y="16" width="18" height="4.5" rx="1.2"/></svg></button><div id="layers" class="layers hide"></div>
   <div class="bottom">
     <div id="info" class="hide"></div>
-    <div class="panel"><div class="row"><div class="hint" id="hint" style="flex:1;text-align:left;margin:0;align-self:center">Element antippen für Details</div><button id="bHold" class="hold" aria-pressed="false" disabled>Fixieren</button></div></div>
+    <div class="row" style="justify-content:center"><div class="hint" id="hint" style="margin:0;align-self:center;background:rgba(16,20,26,.7);color:#fff;border-radius:99px;padding:5px 12px"></div><button id="bHold" class="hold fix" aria-pressed="false" disabled>Fixieren</button></div>
   </div>
-  <div id="start"><div class="box"><div class="logo" style="width:48px;height:48px;font-size:18px">LG</div><h1 style="font-size:24px" id="sname">IFC MODELL EDU</h1><p>Richte die Kamera auf das gedruckte AR-Blatt. Das Modell erscheint maßstäblich auf dem Grundriss.</p><button class="btn" id="bStart">Kamera starten</button><div id="err"></div><a class="back" href="#ar" style="color:#c3ccd6;font-size:15px">‹ andere Ansicht wählen</a></div></div>
+  <div id="start"><div class="box"><div class="logo" style="width:48px;height:48px;font-size:18px">LG</div><h1 style="font-size:24px" id="sname">IFC MODELL EDU</h1><p>Kamera auf das gedruckte Blatt richten.</p><button class="btn" id="bStart">Kamera starten</button><div id="err"></div><a class="back" href="#ar" style="color:#c3ccd6;font-size:15px">‹ andere Ansicht wählen</a></div></div>
 </div>
 <div id="room" class="hide">
   <canvas id="rgl"></canvas>
-  <div class="top"><div class="bar" style="pointer-events:auto"><a class="back" href="#ar">‹</a><div class="logo">LG</div><span id="troom">Im Raum · AR</span><button id="rexit" class="xbtn xr-only">Beenden</button></div><div class="chip xr-only"><span id="rhint"></span></div></div>
+  <div class="top"><div class="bar" style="pointer-events:auto"><a class="back" href="#ar" style="font-size:22px;line-height:1">‹</a><span id="troom" hidden></span><button id="rexit" class="xbtn xr-only">Beenden</button></div><div class="chip xr-only"><span id="rhint"></span></div></div>
   <button id="rlbtn" class="menu xr-only" aria-label="Ebenen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2530" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10" width="18" height="4.5" rx="1.2"/><rect x="3" y="16" width="18" height="4.5" rx="1.2"/></svg></button><div id="rlayers" class="layers hide"></div>
   <div class="bottom xr-only"><div id="rinfo" class="hide"></div><div class="panel"><div class="seg" id="rscale"><button data-s="100">1:100</button><button data-s="50">1:50</button><button data-s="20" aria-pressed="true">1:20</button><button data-s="1">1:1</button></div><div class="row2"><button id="rin">Im EG stehen</button><button id="rdoor">Vor der Tür</button><button id="rre">Neu abstellen</button></div></div></div>
   <div id="rstart"><div class="logo" style="width:48px;height:48px;font-size:18px;align-self:center">LG</div><h1 style="font-size:22px;text-align:center">Im Raum abstellen</h1></div>
@@ -196,8 +195,7 @@ button.qlink{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}but
   <button id="wlbtn" class="gb" aria-label="Ebenen" aria-expanded="false" title="Ebenen"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><div id="wlayers" class="layers hide"></div>
   <button id="wmodeb" class="gb" aria-label="Drohnenblick" aria-pressed="false" title="Drohnenblick"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2.3"/></svg></button>
   <button id="wgyro" class="gb" aria-label="Handy-Blick" aria-pressed="false" title="Mit dem Handy umsehen"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></svg></button>
-  <button id="whome" class="gb" aria-label="Zum Eingang" title="Zum Eingang"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button>
-  <div id="wmap" role="img" aria-label="Grundriss"><canvas id="wmapc" width="150" height="150"></canvas><span id="wlvl"></span><button id="wmapx" aria-label="Schließen">×</button></div>
+  <div id="wmap" role="img" aria-label="Grundriss"><canvas id="wmapc" width="150" height="150"></canvas><span id="wlvl"></span><div class="wz"><button id="wzin" aria-label="Karte vergrößern">+</button><button id="wzout" aria-label="Karte verkleinern">−</button></div><button id="wmapx" aria-label="Schließen">×</button></div>
   <div class="wlv"><button id="wdn" aria-label="Geschoss tiefer"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button id="wcur" aria-label="Geschoss wählen"></button><button id="wup" aria-label="Geschoss höher"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></div><div id="wfl" class="hide"></div>
   <div id="whint" class="hint2">Wischen: umsehen<br>Doppeltippen: hingehen</div>
   <div id="wjoy" class="joy" aria-label="Gehen"><i></i></div>
@@ -3726,15 +3724,23 @@ var EDU_SHEET = (function () {
   // ArUco MIP 36h12: weiße Zellen des 6×6-Innenfelds, Basis 36 (aus js-aruco2 erzeugt und geprüft)
   var BITS = { 0: 'pzfv731', 1: 'bu7chyd', 2: '28140vm', 3: 'vignq9g', 10: 'sy7clm5', 11: '3boxr9g', 12: 'm9huluv', 13: '5pkfsxn', 14: 'evtfr1k', 15: '4wsvqta', 16: 'gwsmbjl', 17: '9ds9xxi', 18: 'nl7jjm9', 19: 'r53z5gd', 20: '277mt1h', 21: '2sgns51' };
   Object.assign(BITS, {"30":"pp548wp","31":"u18hh7k","32":"oijlxxs","33":"7euld9h","34":"4v2jo0z","35":"8ge0z1f","36":"qxh0hg2","37":"7ht4n6h","38":"l4dg8tq","39":"gvgk41k","40":"mjovaqp","41":"m5zo1ty","42":"4ax3ea0","43":"l98hcsq","44":"l1n6s86","45":"9gcfmod","46":"bf4cuy8","47":"l1gjpxh","48":"v6c8cw","49":"l9u3cke","50":"e84ew6s","51":"hcwp6uc","52":"s5ex2is","53":"mffvvts","54":"4oz6tcf","55":"ttl014l"});
+  Object.assign(BITS, {"60":"d2of97u","61":"1lt14ho","62":"33ro9r3","63":"3b8ltjc","64":"pn2b5kw","65":"pqmhzzu","66":"gvldwri","67":"8fdqg1l","68":"r3c86tf","69":"kaisq9d","70":"ml6x4e5","71":"1hzninz","72":"u5uzeo4","73":"ix1w9bd","74":"jis8xhh","75":"gl65jq3","76":"fwvrabo","77":"d5zf276","78":"cddxwyd","79":"73k2nx4","80":"3j23fje","81":"nz1e82t","82":"g881505","83":"78tman1","84":"6lf58vv","85":"1nb3of9","86":"5u49oas","87":"gm8cwn5","88":"cc7ulb3","89":"peo9zp3","90":"21qbcxq","91":"nxllvo2","92":"6mfcrfo","93":"8ky0oaa","94":"t685nvw","95":"a1yd1hs","96":"5nka5xz","97":"5o8hflw","98":"891a2e1","99":"j21bnl3","100":"hkmtd34","101":"gwp7uic","102":"4o3lyc0","103":"4dywit0","104":"hqvm8og","105":"i9bjgj4","106":"g2sun0s","107":"1y39rna","108":"cvy2z9t","109":"dzzb7yg","110":"1v1yzop","111":"k55d6oo","112":"9dglt1i","113":"3zevj6u","114":"ldql5iv","115":"gdjq0p5","116":"85duxfo","117":"gqz5wo8","118":"eu4up8p","119":"9ob06m4"});
   var MK = 24; // Kantenlänge der schwarzen Marke (mm); mit Ruhezone 30 mm
   // v8: Ring aus 26 Marken (Kante A4 → 7 mm Rand): oben/unten je 9, links/rechts je 4 – Abstand 30 mm, Grundriss in der Mitte
   var MARKERS = (function () { var a = [], i = 30, x, y; for (x = -120; x <= 120; x += 30) a.push([x, 83]); for (x = -120; x <= 120; x += 30) a.push([x, -83]);
     [-45, -15, 15, 45].forEach(function (y) { a.push([-126, y]); a.push([126, y]); }); return a.map(function (c) { return { id: i++, c: c, s: MK }; }); })();
   // frühere Blätter (v6/v7: 12 Marken à 28 mm, ids 10–21) bleiben lesbar
   var MARKERS_V2 = [[-124, 80], [-62, 80], [0, 80], [62, 80], [124, 80], [-124, 0], [124, 0], [-124, -80], [-62, -80], [0, -80], [62, -80], [124, -80]].map(function (c, i) { return { id: 10 + i, c: c, s: 28 }; });
+  // Blatt v3: Marken über die ganze Sohle – Ring am Rand (24 mm, auch aus 0,5–1 m erkennbar) + Raster innen (16 mm, immer mehrere im Bild, wenn die Kamera nah am Modell ist).
+  // Der QR-Code sitzt allein in der Mitte (weiße Fläche ±32 × 55 mm), Name und Maßstab darunter.
+  var QRC = { s: 30, x: 0, y: 8, hw: 32, top: 26, bot: -29 }, MARKERS3 = (function () { var a = [], i = 60, k, xs = [], ys = [];
+    for (k = 0; k < 8; k++) xs.push(-127.5 + k * 255 / 7); for (k = 0; k < 6; k++) ys.push(-84 + k * 168 / 5);
+    xs.forEach(function (x) { a.push([x, 84, 24]); a.push([x, -84, 24]); }); ys.slice(1, -1).forEach(function (y) { a.push([-127.5, y, 24]); a.push([127.5, y, 24]); });
+    [-99, -72, -45, -18, 18, 45, 72, 99].forEach(function (x) { [-56, -28, 0, 28, 56].forEach(function (y) { if (Math.abs(x) === 18 && Math.abs(y) < 50) return; a.push([x, y, 16]); }); });
+    return a.map(function (c) { return { id: i++, c: [Math.round(c[0] * 100) / 100, Math.round(c[1] * 100) / 100], s: c[2] }; }); })();
   var MARKERS_V1 = [{ id: 0, c: [-125, 82], s: 20 }, { id: 1, c: [125, 82], s: 20 }, { id: 2, c: [-125, -82], s: 20 }, { id: 3, c: [125, -82], s: 20 }];
   var SCALES = [10, 20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000];
-  var AREA = { cx: 0, cy: 10, w: 186, h: 88 }; // freie Fläche für das Gebäude, mittig; darüber der Name, darunter der QR
+  var AREA = { cx: 0, cy: 0, w: 262, h: 176 }; // Sohle: fast das ganze A4 (Rand 9 mm); Gebäude füllt sie so weit wie möglich
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var nf = function (v, d) { return (+v).toFixed(d == null ? 2 : d).replace('.', ','); };
 
@@ -3747,43 +3753,51 @@ var EDU_SHEET = (function () {
     if (d) o.push('<path d="' + d + '" fill="#fff"/>');
     return '<g shape-rendering="crispEdges">' + o.join('') + '</g>';
   }
-  // Maßstab und Drehung so wählen, dass der Grundriss in die freie Fläche passt (lange Seite waagrecht)
+  // Maßstab und Drehung so wählen, dass der Grundriss die Sohle möglichst groß ausfüllt (Drehung mit dem größeren Modell; Maßstab auf runde Werte)
+  function nice(x) { var st = x < 60 ? 1 : x < 200 ? 5 : x < 500 ? 10 : x < 1000 ? 25 : x < 3000 ? 50 : 250; return Math.max(1, Math.ceil(x / st) * st); }
   function layout(foot, opt) {
     opt = opt || {};
-    var w = foot.x1 - foot.x0, h = foot.y1 - foot.y0, rot = opt.rot != null ? opt.rot : (h > w * 1.15 ? 90 : 0);
-    var W = rot === 90 ? h : w, H = rot === 90 ? w : h, scale = opt.scale;
-    if (!scale) { scale = SCALES[SCALES.length - 1]; for (var i = 0; i < SCALES.length; i++) if (W * 1000 / SCALES[i] <= AREA.w && H * 1000 / SCALES[i] <= AREA.h) { scale = SCALES[i]; break; } }
-    return { v: 2, scale: scale, rot: rot, ref: [(foot.x0 + foot.x1) / 2, (foot.y0 + foot.y1) / 2], cx: AREA.cx, cy: AREA.cy };
+    var w = foot.x1 - foot.x0, h = foot.y1 - foot.y0, need = function (r) { var W = r === 90 ? h : w, H = r === 90 ? w : h; return Math.max(W * 1000 / AREA.w, H * 1000 / AREA.h); };
+    var rot = opt.rot != null ? opt.rot : (need(90) < need(0) * .98 ? 90 : 0), scale = opt.scale || nice(need(rot));
+    return { v: 3, scale: scale, rot: rot, ref: [(foot.x0 + foot.x1) / 2, (foot.y0 + foot.y1) / 2], cx: AREA.cx, cy: AREA.cy };
   }
   function toSheet(L, x, y) {
     var dx = x - L.ref[0], dy = y - L.ref[1];
     if (L.rot === 90) { var t = dx; dx = -dy; dy = t; }
     return [L.cx + dx * 1000 / L.scale, L.cy + dy * 1000 / L.scale];
   }
-  // A4 quer, minimal: Ring aus 26 Marken, Name oben, Grundriss mittig (Umriss + unterstes Geschoss), QR unten
+  // A4 quer: Sohle füllt das Blatt, Marken über die ganze Fläche (Ring + Raster), QR allein in der Mitte, darunter Name und Maßstab
   function sheetSVG(P, opt) {
     opt = opt || {};
-    var L = P.sheet, v2 = L.v >= 2, X = function (x) { return 148.5 + x; }, Y = function (y) { return 105 - y; }, o = [], mm = function (v) { return v.toFixed(2); };
+    var L = P.sheet, v3 = L.v >= 3, v2 = L.v >= 2, X = function (x) { return 148.5 + x; }, Y = function (y) { return 105 - y; }, o = [], mm = function (v) { return v.toFixed(2); };
     o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="297mm" height="210mm"><rect width="297" height="210" fill="#fff"/>');
     var f = P.foot, c = [toSheet(L, f.x0, f.y0), toSheet(L, f.x1, f.y0), toSheet(L, f.x1, f.y1), toSheet(L, f.x0, f.y1)];
     o.push('<path d="M' + c.map(function (p) { return mm(X(p[0])) + ' ' + mm(Y(p[1])); }).join('L') + 'z" fill="#f3f5f8" stroke="#aeb7c3" stroke-width=".3" stroke-dasharray="1.2 1"/>');
     var COL = { w: '#9aa4b2', s: '#7d8795', f: '#c6dcf3', t: '#ffffff', b: '#dde2e9' };
+    o.push('<g' + (v3 ? ' opacity=".55"' : '') + '>');
     (P.plan || []).slice().sort(function (a, b) { return (a.k === 'b' ? 0 : 1) - (b.k === 'b' ? 0 : 1); }).forEach(function (q) {
       var pts = q.p.map(function (p) { var s = toSheet(L, p[0], p[1]); return mm(X(s[0])) + ' ' + mm(Y(s[1])); });
       o.push('<path d="M' + pts.join('L') + 'z" fill="' + (COL[q.k] || '#aab2be') + '"/>'); });
-    var mk = v2 ? MARKERS : MARKERS_V2; mk.forEach(function (m) { var tot = m.s / 8 * 10; o.push(markerSVG(m.id, X(m.c[0]) - tot / 2, Y(m.c[1]) - tot / 2, tot)); });
-    var name = String(P.name || P.file || ''), fs = name.length > 44 ? 4.2 : name.length > 32 ? 5.2 : 6.4;
-    o.push('<text x="148.5" y="' + mm(Y(v2 ? 58 : 100)) + '" font-size="' + fs + '" font-family="Helvetica,Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#1d2530" letter-spacing=".15">' + esc(name.length > 70 ? name.slice(0, 69) + '…' : name) + '</text>');
-    var qs = 26, qx = -13, qy = -38; // QR mittig unten
+    o.push('</g>');
+    var mk = v3 ? MARKERS3 : v2 ? MARKERS : MARKERS_V2; mk.forEach(function (m) { var tot = m.s / 8 * 10; o.push(markerSVG(m.id, X(m.c[0]) - tot / 2, Y(m.c[1]) - tot / 2, tot)); });
+    var name = String(P.name || P.file || ''), qs = v3 ? QRC.s : 26, qx = v3 ? QRC.x - qs / 2 : -13, qy = v3 ? QRC.y + qs / 2 : -38, FF = 'font-family="Helvetica,Arial,sans-serif"';
+    var lines = [name.length > (v3 ? 56 : 70) ? name.slice(0, v3 ? 55 : 69) + '…' : name], fs = name.length > 44 ? 4.2 : name.length > 32 ? 5.2 : 6.4, ty = 58;
+    if (v3) { var t = lines[0]; if (t.length > 22) { var m = t.lastIndexOf(' ', Math.ceil(t.length / 2) + 3); if (m < 6) m = t.indexOf(' ', Math.floor(t.length / 2)); if (m > 0) lines = [t.slice(0, m), t.slice(m + 1)]; }
+      fs = Math.max(lines[0].length, (lines[1] || '').length) > 24 ? 3.3 : 4.2; ty = QRC.y - qs / 2 - 5.5;
+      o.push('<rect x="' + mm(X(-QRC.hw)) + '" y="' + mm(Y(QRC.top)) + '" width="' + 2 * QRC.hw + '" height="' + (QRC.top - QRC.bot) + '" rx="2" fill="#fff"/>'); } // ruhige weiße Fläche unter QR und Beschriftung
+    lines.forEach(function (ln, i) { o.push('<text x="148.5" y="' + mm(Y(ty) + i * fs * 1.2) + '" font-size="' + fs + '" ' + FF + ' font-weight="700" text-anchor="middle" fill="#1d2530" letter-spacing=".1">' + esc(ln) + '</text>'); });
     if (opt.qr && opt.url) { var mods = opt.qr(opt.url), n = mods.length, md = qs / n, r = '';
       for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (mods[i][j]) r += 'M' + (X(qx) + j * md).toFixed(3) + ' ' + (Y(qy) + i * md).toFixed(3) + 'h' + md.toFixed(3) + 'v' + md.toFixed(3) + 'h-' + md.toFixed(3) + 'z';
       o.push('<path d="' + r + '" fill="#000" shape-rendering="crispEdges"/>'); }
     else o.push('<rect x="' + X(qx) + '" y="' + Y(qy) + '" width="' + qs + '" height="' + qs + '" fill="none" stroke="#e8590c" stroke-dasharray="2 1.5"/><text x="148.5" y="' + mm(Y(qy - qs / 2)) + '" font-size="2.6" font-family="Arial" text-anchor="middle" fill="#e8590c">QR nach Veröffentlichung</text>');
-    // Nordpfeil und Maßstab, klein, links unten
-    var ang = L.rot === 90 ? -90 : 0, nx = X(-98), ny = Y(-52);
-    o.push('<g transform="translate(' + mm(nx) + ' ' + mm(ny) + ') rotate(' + ang + ')"><path d="M0 -4.2l1.7 4.6h-3.4z" fill="#1d2530"/><text x="0" y="4.2" font-size="2.6" font-family="Arial" font-weight="700" text-anchor="middle" fill="#1d2530">N</text></g>');
-    o.push('<text x="' + X(-88) + '" y="' + mm(Y(-53)) + '" font-size="2.6" font-family="Arial" fill="#6b7684">1:' + L.scale + ' · 100 %</text>');
-    if (opt.footer) o.push('<text x="' + X(98) + '" y="' + mm(Y(-53)) + '" font-size="2.2" font-family="Arial" fill="#9aa3af" text-anchor="end">' + esc(opt.footer) + '</text>');
+    // Maßstab, Nordpfeil und (klein) Stand unter dem Namen
+    var ang = L.rot === 90 ? -90 : 0, sy = v3 ? ty - (lines.length - 1) * fs * 1.2 - 4.6 : -53, ft = String(opt.footer || '');
+    if (v3) { o.push('<g transform="translate(' + mm(X(QRC.hw - 6)) + ' ' + mm(Y(QRC.y + qs / 2 - 4)) + ') rotate(' + ang + ')"><path d="M0 -3.4l1.4 3.8h-2.8z" fill="#1d2530"/><text x="0" y="3.4" font-size="2.2" font-family="Arial" font-weight="700" text-anchor="middle" fill="#1d2530">N</text></g>');
+      o.push('<text x="148.5" y="' + mm(Y(sy)) + '" font-size="2.5" font-family="Arial" text-anchor="middle" fill="#6b7684">1:' + L.scale + ' · 100 %</text>');
+      if (ft) o.push('<text x="148.5" y="' + mm(Y(sy - 3.8)) + '" font-size="' + Math.min(2, 56 / (ft.length * .52)).toFixed(2) + '" font-family="Arial" fill="#9aa3af" text-anchor="middle">' + esc(ft) + '</text>'); }
+    else { o.push('<g transform="translate(' + mm(X(-98)) + ' ' + mm(Y(-52)) + ') rotate(' + ang + ')"><path d="M0 -4.2l1.7 4.6h-3.4z" fill="#1d2530"/><text x="0" y="4.2" font-size="2.6" font-family="Arial" font-weight="700" text-anchor="middle" fill="#1d2530">N</text></g>');
+      o.push('<text x="' + X(-88) + '" y="' + mm(Y(-53)) + '" font-size="2.6" font-family="Arial" fill="#6b7684">1:' + L.scale + ' · 100 %</text>');
+      if (opt.footer) o.push('<text x="' + X(98) + '" y="' + mm(Y(-53)) + '" font-size="2.2" font-family="Arial" fill="#9aa3af" text-anchor="end">' + esc(opt.footer) + '</text>'); }
     o.push('</svg>'); return o.join('');
   }
   // Einteilung der IFC-Klassen in Ebenen (Panel) und Materialarten (Darstellung)
@@ -3807,7 +3821,7 @@ var EDU_SHEET = (function () {
     return { cat: cat, kind: kind };
   }
   var CAT_ORDER = ['Wand', 'Stütze', 'Träger', 'Fassade', 'Fenster', 'Tür', 'Decke', 'Dach', 'Treppe', 'Geländer', 'Belag', 'Gründung', 'Ausstattung', 'TGA', 'Sonstiges', 'Außenanlage', 'Hilfsflächen'];
-  return { BITS: BITS, MK: MK, MARKERS: MARKERS, MARKERS_V2: MARKERS_V2, MARKERS_V1: MARKERS_V1, SCALES: SCALES, AREA: AREA, layout: layout, toSheet: toSheet, sheetSVG: sheetSVG, markerSVG: markerSVG, classify: classify, CAT_ORDER: CAT_ORDER, esc: esc, nf: nf, VERSION: '2.0' };
+  return { BITS: BITS, MK: MK, MARKERS: MARKERS, MARKERS3: MARKERS3, QRC: QRC, MARKERS_V2: MARKERS_V2, MARKERS_V1: MARKERS_V1, SCALES: SCALES, AREA: AREA, layout: layout, toSheet: toSheet, sheetSVG: sheetSVG, markerSVG: markerSVG, classify: classify, CAT_ORDER: CAT_ORDER, esc: esc, nf: nf, VERSION: '2.0' };
 })();
 if (typeof module !== 'undefined') module.exports = EDU_SHEET;
 </script>
@@ -5633,11 +5647,11 @@ async function loadProject(slug, onProgress, unlock, phase) {
 
 // ===================== sheet.js – Modus 1: Modell auf dem gedruckten QR-Blatt (Marken-Tracking) =====================
 function startSheet(P, G) {
-const L = P.sheet, MARKERS = L.v >= 2 ? EDU_SHEET.MARKERS : EDU_SHEET.MARKERS_V2, MARKERS_V1 = EDU_SHEET.MARKERS_V1; // ältere Blätter (12 Marken) bleiben lesbar
+const L = P.sheet, MARKERS = L.v >= 3 ? EDU_SHEET.MARKERS3 : L.v >= 2 ? EDU_SHEET.MARKERS : EDU_SHEET.MARKERS_V2, MARKERS_V1 = EDU_SHEET.MARKERS_V1; // ältere Blätter (12 Marken) bleiben lesbar
 const canvas = $('gl'), renderer = makeRenderer(canvas, true), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, 0.01, 20), hemi = setupEnv(renderer, scene);
 const anchor = new THREE.Group(); anchor.matrixAutoUpdate = false; anchor.visible = false; scene.add(anchor);
 renderer.setPixelRatio(Math.min(1.25, devicePixelRatio || 1)); renderer.shadowMap.autoUpdate = false; // Schatten nur bei Änderung neu zeichnen (Modell und Sonne bewegen sich gemeinsam)
-const kit = buildKit(P, G, { site: false, doors: false }); kit.root.scale.setScalar(1 / L.scale); kit.root.rotation.z = (L.rot || 0) * Math.PI / 180; anchor.add(kit.root); kit.onChange = () => { renderer.shadowMap.needsUpdate = true; }; kit.onChange();
+const kit = buildKit(P, G, { site: false, doors: false }); kit.on.Bezugsebene = false; kit.apply(); kit.root.scale.setScalar(1 / L.scale); kit.root.rotation.z = (L.rot || 0) * Math.PI / 180; anchor.add(kit.root); kit.onChange = () => { renderer.shadowMap.needsUpdate = true; }; kit.onChange();
 const sz = kit.size(), LIFT = Math.min(.03, Math.max(.008, .4 * sz.h / L.scale)); kit.root.position.set(L.cx / 1000, L.cy / 1000, LIFT); // Gebäude schwebt über dem Blatt: Fundament und Untergeschoss bleiben sichtbar
 const FW = (L.rot === 90 ? sz.d : sz.w) / L.scale, FD = (L.rot === 90 ? sz.w : sz.d) / L.scale, FC = new THREE.Vector3(L.cx / 1000, L.cy / 1000, 0), SH = Math.max(FW, FD) * .75 + Math.max(.04, sz.h / L.scale);
 const sun = new THREE.DirectionalLight(0xfff4e6, 3.2); sun.position.copy(FC).add(new THREE.Vector3(-0.09, 0.07, 0.42)); sun.target.position.copy(FC); anchor.add(sun, sun.target);
@@ -5647,7 +5661,7 @@ const catcher = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.23), new THREE.Sh
 { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.filter = 'blur(18px)'; g.fillStyle = '#000'; g.fillRect(48, 48, 160, 160);
   const ao = new THREE.Mesh(new THREE.PlaneGeometry(FW * 1.6, FD * 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.34, depthWrite: false, color: 0x000000 }));
   ao.material.alphaMap = ao.material.map; ao.position.copy(FC).setZ(0.0003); anchor.add(ao); }
-mountLayers($('lbtn'), $('layers'), kit, () => { if (kit.sel != null && !$('info').classList.contains('hide')) sel(kit.sel); $('hint').textContent = kit.cutZ == null ? 'Element antippen für Details' : `Grundriss: Schnitt +1,20 m · rot = geschnitten`; draw(); });
+mountLayers($('lbtn'), $('layers'), kit, () => { if (kit.sel != null && !$('info').classList.contains('hide')) sel(kit.sel); $('hint').textContent = kit.cutZ == null ? '' : `Grundriss: Schnitt +1,20 m · rot = geschnitten`; draw(); });
 // ===================== Kamera, Erkennung (Worker), Sensor-Fusion =====================
 const vid = $('vid'), stage = $('stage'), bg = $('bg'), bgx = bg.getContext('2d');
 let VW = 0, VH = 0, F = 0, fVotes = [], fLocked = false, frozen = false, frozenPose = null, dispT = 0, shownT = -1, nSeen = 0, seenWall = -1e9, light = { L: 140, rgb: [1, 1, 1] };
@@ -5875,7 +5889,7 @@ function startWalk(P, G) {
           const nyn = ny / l; if (isF && nyn > .5) rasterFloor(ax, ay, az, bx, by, bz, cx, cy, cz); if (isW && Math.abs(nyn) < .6) { curWin = m.userData.cat === 'Fenster'; sampleWall(ax, ay, az, bx, by, bz, cx, cy, cz); }
           if ((ti & 511) === 0 && performance.now() - t0 > 9) { fin(); setTimeout(chunk, 0); return; } } mi++; ti = 0; }
       fin();
-      navReady = true; mapCache.clear(); mapDirty = true; $('wjoy').classList.remove('dim'); st.goto = null; if (!st.ready) { st.ready = true; spawn(); } })(); }
+      navReady = true; mapCache.clear(); mapDirty = true; $('wjoy').classList.remove('dim'); st.goto = null; if (!st.ready) { st.ready = true; spawn(); } mz = Math.abs(st.x - MC[0]) < side / 2 && Math.abs(st.z - MC[2]) < side / 2 ? Math.max(1, Math.min(6, side / 26)) : 1; })(); }
   const groundAt = (x, z, feet) => { const a = fl.get(kF(x, z)); let b = -Infinity; if (a) for (const h of a) if (h <= feet + STEP && h > b) b = h; return b; };
   function hitsWall(x, z, y0, y1, r) { const i0 = Math.floor((x - r - GX0) / CW), i1 = Math.floor((x + r - GX0) / CW), j0 = Math.floor((z - r - GZ0) / CW), j1 = Math.floor((z + r - GZ0) / CW);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const a = wl.get(kW(i, j)); if (!a) continue; const px = GX0 + (i + .5) * CW, pz = GZ0 + (j + .5) * CW; if (Math.hypot(px - x, pz - z) > r + CW * .5) continue;
@@ -5918,8 +5932,10 @@ function startWalk(P, G) {
       else cam.quaternion.setFromEuler(new THREE.Euler(st.pitch, st.yaw, 0, 'YXZ')); }
     else { const o = st.orbit, t = V(...W3(CX, CY, P.zBase + HT * .45)); cam.position.set(t.x + o.d * Math.sin(o.yaw) * Math.cos(o.pitch), t.y + o.d * Math.sin(o.pitch), t.z + o.d * Math.cos(o.yaw) * Math.cos(o.pitch)); cam.lookAt(t); } }
   // ---------- Minikarte: Grundriss des aktuellen Geschosses (Schnitt 1,30 m über Boden), Position und Blickrichtung ----------
-  const mapCanvas = $('wmapc'), mctx = mapCanvas.getContext('2d'), mapCache = new Map(), MAPN = 384, side = Math.max(SZ * 1.08 + 6, 24), MC = W3(CX, CY, 0);
-  const mapPix = (x, z) => [(x - (MC[0] - side / 2)) / side, (z - (MC[2] - side / 2)) / side];
+  const mapCanvas = $('wmapc'), mctx = mapCanvas.getContext('2d'), mapCache = new Map(), side = Math.max(SZ * 1.08 + 6, 24), MAPN = Math.min(1024, Math.max(384, Math.ceil(side / 0.14 / 64) * 64)), MC = W3(CX, CY, 0);
+  // Ausschnitt der Karte: bei Zoom 1 das ganze Geschoss, sonst um die eigene Position (folgt dem Punkt, bleibt im Plan)
+  let mz = 1; const MZMAX = 10, mapView = () => { const sp = side / mz, h = sp / 2; let cx = MC[0], cz = MC[2]; if (mz > 1.02) { cx = st.x; cz = st.z; } return { x0: cx - h, z0: cz - h, sp }; };
+  const mapPix = (x, z) => { const v = mapView(); return [(x - v.x0) / v.sp, (z - v.z0) / v.sp]; };
   function planImage(li) { if (!navReady) { const c0 = document.createElement('canvas'); c0.width = c0.height = 8; return c0; } if (mapCache.has(li)) return mapCache.get(li);
     const zf = LV[li].z - ZB, px = side / MAPN, x0 = MC[0] - side / 2, z0 = MC[2] - side / 2, buf = new Uint32Array(MAPN * MAPN), rgba = (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r;
     const BG = rgba(243, 245, 248), FLOOR = rgba(223, 228, 234), STAIR = rgba(196, 204, 214), WALL = rgba(40, 49, 62), WIN = rgba(110, 165, 215); buf.fill(BG);
@@ -5929,18 +5945,31 @@ function startWalk(P, G) {
     for (const [k, a] of wl) { let hit = false; for (let i = 0; i < a.length; i += 2) if (a[i] < zf + 1.7 && a[i + 1] > zf + .35) { hit = true; break; } if (!hit) continue; put(GX0 + ((k % NWX) + .5) * CW, GZ0 + (Math.floor(k / NWX) + .5) * CW, Math.max(CW * 1.2, px * 1.9), wwin.has(k) ? WIN : WALL); }
     const c = document.createElement('canvas'); c.width = c.height = MAPN; const x = c.getContext('2d'), im = new ImageData(new Uint8ClampedArray(buf.buffer), MAPN, MAPN); x.putImageData(im, 0, 0); mapCache.set(li, c); return c; }
   let mapBig = false, mapDirty = true, mapPx = 0;
-  function sizeMap() { const css = mapBig ? Math.min(innerWidth, innerHeight) * .82 : Math.min(150, Math.max(104, innerWidth * .3)), d = Math.min(2, devicePixelRatio || 1), px = Math.round(css * d); if (mapPx !== px) { mapPx = px; mapCanvas.width = mapCanvas.height = px; mapCanvas.style.width = mapCanvas.style.height = css + 'px'; } if (!mapBig) $('walk').style.setProperty('--mh', (Math.round(css) + 4) + 'px'); mapDirty = true; }
+  function sizeMap() { const css = mapBig ? Math.min(innerWidth, innerHeight) * .82 : Math.min(168, Math.max(112, innerWidth * .36)), d = Math.min(2, devicePixelRatio || 1), px = Math.round(css * d); if (mapPx !== px) { mapPx = px; mapCanvas.width = mapCanvas.height = px; mapCanvas.style.width = mapCanvas.style.height = css + 'px'; } if (!mapBig) $('walk').style.setProperty('--mh', (Math.round(css) + 4) + 'px'); mapDirty = true; }
   function drawMapImage() { mapDirty = true; }
-  function drawMap() { if (st.mode !== 'walk') return; const N = mapPx; mctx.clearRect(0, 0, N, N); mctx.drawImage(planImage(lvl), 0, 0, N, N);
-    const [u, v] = mapPix(st.x, st.z), px = u * N, py = v * N, fx = -Math.sin(st.yaw), fz = -Math.cos(st.yaw), a = Math.atan2(fz, fx), R = N * (mapBig ? .1 : .17);
+  function drawMap() { if (st.mode !== 'walk') return; const N = mapPx; mctx.clearRect(0, 0, N, N); const vw = mapView(), kk = MAPN / side; mctx.imageSmoothingEnabled = true; mctx.imageSmoothingQuality = 'high';
+    mctx.fillStyle = '#f3f5f8'; mctx.fillRect(0, 0, N, N);
+    { const ax = (vw.x0 - (MC[0] - side / 2)) * kk, az = (vw.z0 - (MC[2] - side / 2)) * kk, sw = vw.sp * kk, sc = N / sw, sx = Math.max(0, ax), sy = Math.max(0, az), ex = Math.min(MAPN, ax + sw), ey = Math.min(MAPN, az + sw);
+      if (ex > sx && ey > sy) mctx.drawImage(planImage(lvl), sx, sy, ex - sx, ey - sy, (sx - ax) * sc, (sy - az) * sc, (ex - sx) * sc, (ey - sy) * sc); }
+    { const nice = [1, 2, 5, 10, 20, 50, 100], bm = nice.filter(v => v / vw.sp * N <= N * .34).pop() || 1, bw = bm / vw.sp * N, m = Math.max(6, N * .04), fs = Math.max(10, Math.min(N * .075, 26)); mctx.fillStyle = 'rgba(29,37,48,.85)'; mctx.fillRect(m, N - m - 3, bw, 3); mctx.fillRect(m, N - m - 8, 2, 8); mctx.fillRect(m + bw - 2, N - m - 8, 2, 8);
+      mctx.font = '700 ' + fs + 'px system-ui,sans-serif'; mctx.textBaseline = 'bottom'; mctx.fillText(bm + ' m', m + bw + 6, N - m + 1); }
+    const [u, v] = mapPix(st.x, st.z), mg = Math.max(8, N * .05), px = Math.max(mg, Math.min(N - mg, u * N)), py = Math.max(mg, Math.min(N - mg, v * N)), fx = -Math.sin(st.yaw), fz = -Math.cos(st.yaw), a = Math.atan2(fz, fx), R = N * (mapBig ? .1 : .17);
     const g = mctx.createRadialGradient(px, py, 0, px, py, R); g.addColorStop(0, 'rgba(31,111,235,.75)'); g.addColorStop(1, 'rgba(31,111,235,0)'); mctx.fillStyle = g; mctx.beginPath(); mctx.moveTo(px, py); mctx.arc(px, py, R, a - .62, a + .62); mctx.closePath(); mctx.fill();
     mctx.fillStyle = '#1f6feb'; mctx.strokeStyle = '#fff'; mctx.lineWidth = Math.max(2, N / 60); mctx.beginPath(); mctx.arc(px, py, Math.max(4, N / 40), 0, 7); mctx.fill(); mctx.stroke(); }
   function setLevel(i) { lvl = Math.max(0, Math.min(LV.length - 1, i)); $('wcur').textContent = LV[lvl].n; $('wlvl').textContent = LV[lvl].n; mapDirty = true; for (const b of $('wfl').children) b.setAttribute('aria-pressed', +b.dataset.i === lvl); }
-  $('wmap').onclick = e => { if (e.target.closest('#wmapx')) { mapBig = false; $('wmap').classList.remove('big'); sizeMap(); return; }
+  // Zoom: Tasten, Pinch, Mausrad – Doppeltippen auf die große Karte setzt zurück
+  const zoomBy = f => { mz = Math.max(1, Math.min(MZMAX, mz * f)); mapDirty = true; }, closeBig = () => { mapBig = false; $('wmap').classList.remove('big'); sizeMap(); };
+  $('wzin').onclick = e => { e.stopPropagation(); zoomBy(1.7); }; $('wzout').onclick = e => { e.stopPropagation(); zoomBy(1 / 1.7); };
+  $('wmap').addEventListener('wheel', e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * .0022)); }, { passive: false });
+  const ptr = new Map(); let pd0 = 0, mz0 = 1, tPinch = 0;
+  $('wmap').addEventListener('pointerdown', e => { ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 2) { const [p1, p2] = [...ptr.values()]; pd0 = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) || 1; mz0 = mz; } });
+  $('wmap').addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 2) { const [p1, p2] = [...ptr.values()]; mz = Math.max(1, Math.min(MZMAX, mz0 * Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) / pd0)); mapDirty = true; tPinch = performance.now(); } });
+  const pUp = e => { ptr.delete(e.pointerId); }; $('wmap').addEventListener('pointerup', pUp); $('wmap').addEventListener('pointercancel', pUp);
+  $('wmap').onclick = e => { if (performance.now() - tPinch < 350) return; if (e.target.closest('#wmapx')) { closeBig(); return; }
     if (!mapBig) { mapBig = true; $('wmap').classList.add('big'); sizeMap(); return; }
     const r = mapCanvas.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height; if (u < 0 || u > 1 || v < 0 || v > 1) return;
-    const x = MC[0] - side / 2 + u * side, z = MC[2] - side / 2 + v * side, s = LV[lvl], zf = s.z - ZB, g = groundAt(x, z, zf + .6);
-    if (g > -1e8 && Math.abs(g - zf) < 1) { st.x = x; st.z = z; st.y = g + EYE; st.goto = null; mapBig = false; $('wmap').classList.remove('big'); sizeMap(); } else $('whint').textContent = 'Dort ist kein begehbarer Boden'; };
+    const vw = mapView(), x = vw.x0 + u * vw.sp, z = vw.z0 + v * vw.sp, s = LV[lvl], zf = s.z - ZB, g = groundAt(x, z, zf + .6);
+    if (g > -1e8 && Math.abs(g - zf) < 1) { st.x = x; st.z = z; st.y = g + EYE; st.goto = null; closeBig(); } else $('whint').textContent = 'Dort ist kein begehbarer Boden'; };
   // ---------- Gyro: Handy drehen = umsehen ----------
   const zee = V(0, 0, 1), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5)), eul = new THREE.Euler();
   function onOri(e) { if (e.alpha == null) return; const so = (screen.orientation?.angle ?? window.orientation ?? 0) * Math.PI / 180, d = Math.PI / 180;
@@ -5976,7 +6005,7 @@ function startWalk(P, G) {
     if (b) { st.x = b.x; st.z = b.z; st.y = b.y; st.yaw = b.yaw; } else { const w2 = W3(CX, CY, s2.z); st.x = w2[0]; st.z = w2[2]; st.y = s2.z - ZB + EYE; } st.pitch = -0.04; setLevel(i); if (st.gyro) st.gq = null; };
   const outside = () => { setMode('walk'); st.x = START.x; st.z = START.z; st.y = T0 + EYE; st.yaw = START.yaw; st.pitch = 0.06; st.goto = null; setLevel(Math.max(0, LV.findIndex(s => Math.abs(s.z - P.terrain) < .3))); if (st.gyro) st.gq = null; };
   $('wfl').innerHTML = LV.map((s, i) => `<button data-i="${i}">${esc(s.n)}</button>`).reverse().join(''); $('wfl').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('wfl').classList.add('hide'); gotoLevel(+b.dataset.i); };
-  $('wup').onclick = () => gotoLevel(lvl + 1); $('wdn').onclick = () => gotoLevel(lvl - 1); $('wcur').onclick = () => $('wfl').classList.toggle('hide'); $('whome').onclick = outside;
+  $('wup').onclick = () => gotoLevel(lvl + 1); $('wdn').onclick = () => gotoLevel(lvl - 1); $('wcur').onclick = () => $('wfl').classList.toggle('hide'); if (typeof DeviceOrientationEvent === 'undefined' || !matchMedia('(pointer:coarse)').matches) $('wgyro').remove();
   // ---------- Schleife ----------
   function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); sizeMap(); }
   addEventListener('resize', resize); resize(); setLevel(lvl); setTimeout(buildNav, 30); setTimeout(() => { $('whint').classList.add('fade'); }, 9000);
@@ -6051,7 +6080,7 @@ const H_KEY = H.k || ''; if ('k' in H) { try { history.replaceState(null, '', lo
     else { // Start: drei Wege
       show('home'); $('hname').textContent = P.name; if (P.locked) { $('hlock').classList.remove('hide'); $('hlockx').onclick = () => { forgetKey(slug); location.reload(); }; } $('hfile').textContent = P.file + (P.updated ? ' · Stand ' + new Date(P.updated).toLocaleDateString('de-DE') : '');
       if (thumb) { $('hthumb').src = thumb; $('hthumb').classList.remove('hide'); }
-      $('o1').href = link('blatt'); $('o2').href = link('raum'); $('o3').href = link('rundgang'); $('o1s').textContent = `Kamera auf das gedruckte Blatt richten – das Modell steht genau auf dem Grundriss (1:${P.sheet.scale}).`;
+      $('o1').href = link('blatt'); $('o2').href = link('raum'); $('o3').href = link('rundgang'); $('o1s').textContent = 'Modell steht auf dem gedruckten Blatt';
       const tag = (t, ok) => { const e = $('hraum'); e.textContent = t; e.classList.toggle('no', !ok); }, and = /Android/i.test(navigator.userAgent);
       if (document.createElement('a').relList?.supports?.('ar')) tag('iPhone: Apple AR', true);
       else if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then(ok => tag(ok ? 'AR direkt im Browser (ARCore)' : and ? 'Chrome mit ARCore nötig' : 'nur auf dem Handy', ok), () => tag('nur auf dem Handy', false));
