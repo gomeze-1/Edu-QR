@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141a22">
 <title>IFC MODELL EDU · AR</title>
-<meta name="edu-ar-viewer" content="9.0">
+<meta name="edu-ar-viewer" content="10.0">
 <style>
 /* VOICE: technisches Werkzeug, ruhig · IDEA: das gedruckte AR-Blatt ist das Bild · PICTURE: A4-Vorschau / Kamerabild · COLOUR: Weiß, Tinte #1d2530, Blau #1f6feb, Schnitt #cc3f68 · TYPE: system-ui · LAYOUT: Blatt links, Bedienung rechts; AR vollflächig */
 :root{--ink:#1d2530;--mut:#6b7684;--line:#e1e6ec;--bg:#eef1f5;--blue:#1f6feb;--cut:#cc3f68;--ok:#2f9e44}
@@ -3725,6 +3725,7 @@ var EDU_SHEET = (function () {
   var BITS = { 0: 'pzfv731', 1: 'bu7chyd', 2: '28140vm', 3: 'vignq9g', 10: 'sy7clm5', 11: '3boxr9g', 12: 'm9huluv', 13: '5pkfsxn', 14: 'evtfr1k', 15: '4wsvqta', 16: 'gwsmbjl', 17: '9ds9xxi', 18: 'nl7jjm9', 19: 'r53z5gd', 20: '277mt1h', 21: '2sgns51' };
   Object.assign(BITS, {"30":"pp548wp","31":"u18hh7k","32":"oijlxxs","33":"7euld9h","34":"4v2jo0z","35":"8ge0z1f","36":"qxh0hg2","37":"7ht4n6h","38":"l4dg8tq","39":"gvgk41k","40":"mjovaqp","41":"m5zo1ty","42":"4ax3ea0","43":"l98hcsq","44":"l1n6s86","45":"9gcfmod","46":"bf4cuy8","47":"l1gjpxh","48":"v6c8cw","49":"l9u3cke","50":"e84ew6s","51":"hcwp6uc","52":"s5ex2is","53":"mffvvts","54":"4oz6tcf","55":"ttl014l"});
   Object.assign(BITS, {"60":"d2of97u","61":"1lt14ho","62":"33ro9r3","63":"3b8ltjc","64":"pn2b5kw","65":"pqmhzzu","66":"gvldwri","67":"8fdqg1l","68":"r3c86tf","69":"kaisq9d","70":"ml6x4e5","71":"1hzninz","72":"u5uzeo4","73":"ix1w9bd","74":"jis8xhh","75":"gl65jq3","76":"fwvrabo","77":"d5zf276","78":"cddxwyd","79":"73k2nx4","80":"3j23fje","81":"nz1e82t","82":"g881505","83":"78tman1","84":"6lf58vv","85":"1nb3of9","86":"5u49oas","87":"gm8cwn5","88":"cc7ulb3","89":"peo9zp3","90":"21qbcxq","91":"nxllvo2","92":"6mfcrfo","93":"8ky0oaa","94":"t685nvw","95":"a1yd1hs","96":"5nka5xz","97":"5o8hflw","98":"891a2e1","99":"j21bnl3","100":"hkmtd34","101":"gwp7uic","102":"4o3lyc0","103":"4dywit0","104":"hqvm8og","105":"i9bjgj4","106":"g2sun0s","107":"1y39rna","108":"cvy2z9t","109":"dzzb7yg","110":"1v1yzop","111":"k55d6oo","112":"9dglt1i","113":"3zevj6u","114":"ldql5iv","115":"gdjq0p5","116":"85duxfo","117":"gqz5wo8","118":"eu4up8p","119":"9ob06m4"});
+  Object.assign(BITS, {"120":"nkqh8m2","121":"qp6w5gl","122":"4copi0w","123":"6uf8ro4","124":"l70gor7","125":"6pd8f09","126":"93lc9lu","127":"gpkx6b","128":"ohfvgil","129":"bcdcx2f","130":"c3xoun5","131":"l6mnnpo","132":"6z1kgp1","133":"qw1idkd","134":"21cdfjd","135":"9j2e1kb","136":"enwu4bl","137":"jg3pikd","138":"tg7hks1","139":"sh5yywf","140":"8efiav7","141":"my6j5dh","142":"62d96ln","143":"dfhy78l","144":"grzzogd","145":"hev1j4d","146":"5extcm9","147":"qe39egc","148":"8pj8v8k","149":"grgoonn","150":"86jc516","151":"f41v5g2","152":"emp83tc","153":"ixz6sxg","154":"ff3bhvm","155":"np4mgdn","156":"i1pt5jb","157":"42w69j4","158":"jmnyhs4","159":"45tg6h","160":"f707tzg","161":"cn3ilrd","162":"pnovnsv","163":"3jwtt4w","164":"idliptn","165":"umb2hdc","166":"70wynw6","167":"6oyksp1","168":"pf01pn6","169":"f387ovc","170":"2ko9p4c","171":"bnwh520","172":"m29u23t","173":"f722tz","174":"mszqwyz","175":"1swgml3","176":"q85uyhm","177":"gs2k376","178":"8uhqskx","179":"79a6b1g","180":"dlx23xw","181":"6eeosr5","182":"59oj8dp","183":"h4zf963","184":"sfvzase","185":"e26b265","186":"li86qky","187":"29bpxk6","188":"21f24w1","189":"rzhexnk","190":"lsuxegj","191":"v8ybb0m","192":"8f6pdzs","193":"nhwmqui","194":"ctvrg1o","195":"l7mny5k","196":"iq3nggs","197":"3lwx8nc","198":"37se5fy","199":"seludmp","200":"k5yl7l3","201":"6pjlf1v","202":"sqbnret","203":"5oyupcl","204":"h5pnz83","205":"ueq8oc2","206":"8kpp7ri","207":"5orznh8","208":"rsdapp","209":"7krq68g","210":"2s7nu29","211":"7p1pfex","212":"9waoc4j","213":"37sfcb9","214":"cfas9xe","215":"1ady3p1","216":"3tw5krk","217":"kvqy3jb","218":"tzhscul","219":"45uffuk","220":"rmxn2k0","221":"9mw67ts","222":"l02nia1","223":"ruadhkz","224":"40j83jc","225":"gcc4iw5","226":"jk2v6mw","227":"5gw8gyk","228":"ia9e5ub","229":"g3o84dq","230":"1cb3g1","231":"povmivd","232":"jqozxnx","233":"holk3zt","234":"p8jaomv","235":"p1jhoca","236":"v4b15qr","237":"j2isd9s","238":"nf5aloc","239":"rn00a64","240":"9bfvd80","241":"mp8rg3b","242":"6e8h3s9","243":"21uupfx","244":"orevgib","245":"re7fd63","246":"8qdhvbo","247":"69n5lj5","248":"dv9f4zo","249":"9jdku5c"});
   var MK = 24; // Kantenlänge der schwarzen Marke (mm); mit Ruhezone 30 mm
   // v8: Ring aus 26 Marken (Kante A4 → 7 mm Rand): oben/unten je 9, links/rechts je 4 – Abstand 30 mm, Grundriss in der Mitte
   var MARKERS = (function () { var a = [], i = 30, x, y; for (x = -120; x <= 120; x += 30) a.push([x, 83]); for (x = -120; x <= 120; x += 30) a.push([x, -83]);
@@ -3755,7 +3756,7 @@ var EDU_SHEET = (function () {
   }
   // Maßstab und Drehung so wählen, dass der Grundriss die Sohle möglichst groß ausfüllt (Drehung mit dem größeren Modell; Maßstab auf runde Werte)
   function nice(x) { var st = x < 60 ? 1 : x < 200 ? 5 : x < 500 ? 10 : x < 1000 ? 25 : x < 3000 ? 50 : 250; return Math.max(1, Math.ceil(x / st) * st); }
-  function layout(foot, opt) {
+  function layout3(foot, opt) {
     opt = opt || {};
     var w = foot.x1 - foot.x0, h = foot.y1 - foot.y0, need = function (r) { var W = r === 90 ? h : w, H = r === 90 ? w : h; return Math.max(W * 1000 / AREA.w, H * 1000 / AREA.h); };
     var rot = opt.rot != null ? opt.rot : (need(90) < need(0) * .98 ? 90 : 0), scale = opt.scale || nice(need(rot));
@@ -3767,7 +3768,7 @@ var EDU_SHEET = (function () {
     return [L.cx + dx * 1000 / L.scale, L.cy + dy * 1000 / L.scale];
   }
   // A4 quer: Sohle füllt das Blatt, Marken über die ganze Fläche (Ring + Raster), QR allein in der Mitte, darunter Name und Maßstab
-  function sheetSVG(P, opt) {
+  function sheetSVG3(P, opt) {
     opt = opt || {};
     var L = P.sheet, v3 = L.v >= 3, v2 = L.v >= 2, X = function (x) { return 148.5 + x; }, Y = function (y) { return 105 - y; }, o = [], mm = function (v) { return v.toFixed(2); };
     o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="297mm" height="210mm"><rect width="297" height="210" fill="#fff"/>');
@@ -3800,6 +3801,85 @@ var EDU_SHEET = (function () {
       if (opt.footer) o.push('<text x="' + X(98) + '" y="' + mm(Y(-53)) + '" font-size="2.2" font-family="Arial" fill="#9aa3af" text-anchor="end">' + esc(opt.footer) + '</text>'); }
     o.push('</svg>'); return o.join('');
   }
+  // ===================== Blatt v4 (Parche 12) =====================
+  // Das Blatt ist ein bekanntes Bild: Grundriss (schwarz), Sohle (Rahmen), QR in der Mitte (transparent, ohne weiße Fläche) und Marken NUR auf freiem Papier –
+  // nie auf einer Linie. Die Marken werden je Projekt aus dem Grundriss berechnet: freie Taschen zwischen den Wänden und das Band um die Sohle,
+  // vier Größen (20/15/11/8 mm), gleichmäßig verteilt (Farthest-Point), damit aus jeder Entfernung und Neigung mehrere Marken im Bild sind.
+  var QR_ECC = 'Q', QR4 = 34, RES = .5, GW = 594, GH = 420, DOM = { x: 141.5, top: 100, bot: -88.5 }, CLEAR = 1.1, SZ = [20, 15, 11, 8, 6], BONUS = { 20: 10, 15: 6, 11: 3, 8: 1, 6: 0 }, ID0 = 120, CAP = 72, MINSP = 12;
+  var AREA4 = { w: 268, h: 174, cx: 0, cy: 4 };
+  function rasterPoly(ob, pts) { // Fläche (konvexe Hülle) + Kanten, Zellen 0,5 mm; Kanten 3 Zellen breit
+    var n = pts.length, i, j, y, minY = 1e9, maxY = -1e9, g = pts.map(function (p) { return [(p[0] + 148.5) / RES, (105 - p[1]) / RES]; });
+    function set(x, y) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < GW && y < GH) ob[y * GW + x] = 1; }
+    for (i = 0; i < n; i++) { var a = g[i], b = g[(i + 1) % n], len = Math.hypot(b[0] - a[0], b[1] - a[1]), st = Math.max(1, Math.ceil(len * 2)); minY = Math.min(minY, a[1]); maxY = Math.max(maxY, a[1]);
+      for (j = 0; j <= st; j++) { var x = a[0] + (b[0] - a[0]) * j / st, yy = a[1] + (b[1] - a[1]) * j / st; set(x, yy); set(x + 1, yy); set(x - 1, yy); set(x, yy + 1); set(x, yy - 1); } }
+    for (y = Math.max(0, Math.floor(minY)); y <= Math.min(GH - 1, Math.ceil(maxY)); y++) { var lo = 1e9, hi = -1e9, yc = y + .5;
+      for (i = 0; i < n; i++) { var p = g[i], q = g[(i + 1) % n]; if ((p[1] <= yc && q[1] > yc) || (q[1] <= yc && p[1] > yc)) { var xx = p[0] + (yc - p[1]) / (q[1] - p[1]) * (q[0] - p[0]); lo = Math.min(lo, xx); hi = Math.max(hi, xx); } }
+      if (hi >= lo) for (var x2 = Math.max(0, Math.floor(lo) - 1); x2 <= Math.min(GW - 1, Math.ceil(hi) + 1); x2++) ob[y * GW + x2] = 1; } }
+  function rasterRect(ob, x0, y0, x1, y1) { // x,y in mm (y oben); Zellen im Rechteck sperren
+    var ix0 = Math.max(0, Math.floor((x0 + 148.5) / RES)), ix1 = Math.min(GW - 1, Math.ceil((x1 + 148.5) / RES)), iy0 = Math.max(0, Math.floor((105 - y1) / RES)), iy1 = Math.min(GH - 1, Math.ceil((105 - y0) / RES));
+    for (var y = iy0; y <= iy1; y++) for (var x = ix0; x <= ix1; x++) ob[y * GW + x] = 1; }
+  function makeObstacles(polys, rect, qr) {
+    var ob = new Uint8Array(GW * GH), x, y;
+    rasterRect(ob, -200, -200, -DOM.x, 200); rasterRect(ob, DOM.x, -200, 200, 200); rasterRect(ob, -200, DOM.top, 200, 200); rasterRect(ob, -200, -200, 200, DOM.bot); // außerhalb des druckbaren Bereichs und Fußzeile
+    polys.forEach(function (q) { rasterPoly(ob, q.p); });
+    if (rect) { var t = 1.1; rasterRect(ob, rect[0] - t, rect[1] - t, rect[2] + t, rect[1] + t); rasterRect(ob, rect[0] - t, rect[3] - t, rect[2] + t, rect[3] + t); rasterRect(ob, rect[0] - t, rect[1] - t, rect[0] + t, rect[3] + t); rasterRect(ob, rect[2] - t, rect[1] - t, rect[2] + t, rect[3] + t); }
+    if (qr) { var h = qr.s / 2 + 3; rasterRect(ob, qr.x - h, qr.y - h, qr.x + h, qr.y + h); }
+    return ob; }
+  function satOf(ob) { var W = GW + 1, S = new Int32Array(W * (GH + 1)), x, y; for (y = 0; y < GH; y++) { var run = 0; for (x = 0; x < GW; x++) { run += ob[y * GW + x]; S[(y + 1) * W + x + 1] = S[y * W + x + 1] + run; } } return S; }
+  function placeMarkers(ob, cap) {
+    var S = satOf(ob), W = GW + 1, C = [], si, x, y;
+    for (si = 0; si < SZ.length; si++) { var s = SZ[si], tot = s * 1.25, hc = Math.ceil((tot / 2 + CLEAR) / RES);
+      for (y = hc + 1; y < GH - hc - 1; y += 3) for (x = hc + 1; x < GW - hc - 1; x += 3) { var sum = S[(y + hc + 1) * W + x + hc + 1] - S[(y - hc) * W + x + hc + 1] - S[(y + hc + 1) * W + x - hc] + S[(y - hc) * W + x - hc]; if (!sum) C.push({ x: x * RES - 148.5, y: 105 - y * RES, s: s, tot: tot, d: 1e9, ok: 1 }); } }
+    var M = [];
+    function add(c) { M.push({ x: c.x, y: c.y, s: c.s, tot: c.tot }); c.ok = 0; for (var j = 0; j < C.length; j++) { var k = C[j]; if (!k.ok) continue; var dx = Math.abs(k.x - c.x), dy = Math.abs(k.y - c.y);
+        if (Math.max(dx, dy) < (k.tot + c.tot) / 2 + CLEAR + .6) { k.ok = 0; continue; } var d = Math.hypot(dx, dy); if (d < k.d) k.d = d; if (k.d < MINSP) k.ok = 0; } }
+    [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(function (q) { var best = null, bs = -1e9, cx = q[0] * 150, cy = q[1] * 100; C.forEach(function (c) { if (!c.ok) return; var sc = BONUS[c.s] * 3 - Math.hypot(c.x - cx, c.y - cy); if (sc > bs) { bs = sc; best = c; } }); if (best) add(best); });
+    while (M.length < cap) { var b = null, bsc = -1e9; for (var j = 0; j < C.length; j++) { var k = C[j]; if (!k.ok) continue; var sc = Math.min(k.d, 60) + BONUS[k.s]; if (sc > bsc) { bsc = sc; b = k; } } if (!b) break; add(b); }
+    return M; }
+  function quality(M, rect) { // Anteil der Sohle, in dem mindestens 2 Marken im Umkreis von 42 mm liegen (Blickfeld bei 8–10 cm Abstand)
+    var n = 0, ok = 0, x, y, big = M.filter(function (m) { return m.s >= 15; }), x0 = rect[0] - 4, x1 = rect[2] + 4, y0 = rect[1] - 4, y1 = rect[3] + 4;
+    for (y = y0; y <= y1; y += 6) for (x = x0; x <= x1; x += 6) { var a = 1e9, b = 1e9; M.forEach(function (m) { var d = Math.hypot(m.x - x, m.y - y); if (d < a) { b = a; a = d; } else if (d < b) b = d; }); n++; if (b <= 42) ok++; }
+    var bx = big.map(function (m) { return m.x; }), by = big.map(function (m) { return m.y; }), sp = big.length ? [Math.max.apply(null, bx) - Math.min.apply(null, bx), Math.max.apply(null, by) - Math.min.apply(null, by)] : [0, 0];
+    return { n: M.length, big: big.length, cov: n ? ok / n : 0, spread: sp, ok: M.length >= 30 && big.length >= 4 && sp[0] > 150 && sp[1] > 90 && ok / n >= .96 }; }
+  function layout4(foot, opt) {
+    opt = opt || {};
+    var w = foot.x1 - foot.x0, h = foot.y1 - foot.y0, plan = opt.plan || [], ref = [(foot.x0 + foot.x1) / 2, (foot.y0 + foot.y1) / 2];
+    var need = function (r, f) { var W = r === 90 ? h : w, H = r === 90 ? w : h; return Math.max(W * 1000 / (AREA4.w * f), H * 1000 / (AREA4.h * f)); };
+    var rot = opt.rot != null ? opt.rot : (need(90, 1) < need(0, 1) * .98 ? 90 : 0), tried = {}, best = null, F = opt.scale ? [1] : [1, .97, .94, .91, .88, .85, .82, .79];
+    for (var fi = 0; fi < F.length; fi++) { var scale = opt.scale || nice(need(rot, F[fi])); if (tried[scale]) continue; tried[scale] = 1;
+      var L = { v: 4, scale: scale, rot: rot, ref: ref, cx: AREA4.cx, cy: AREA4.cy }, c0 = toSheet(L, foot.x0, foot.y0), c1 = toSheet(L, foot.x1, foot.y1), rect = [Math.min(c0[0], c1[0]) - .8, Math.min(c0[1], c1[1]) - .8, Math.max(c0[0], c1[0]) + .8, Math.max(c0[1], c1[1]) + .8];
+      var polys = plan.map(function (q) { return { k: q.k, p: q.p.map(function (p) { return toSheet(L, p[0], p[1]); }) }; }), qr = { x: L.cx, y: L.cy, s: QR4 };
+      var M = placeMarkers(makeObstacles(polys, rect, qr), CAP), q = quality(M, rect), r = { L: L, rect: rect, M: M, q: q, f: F[fi] };
+      if (!best || (q.ok && !best.q.ok) || (!best.q.ok && q.cov + .02 * Math.min(q.big, 6) > best.q.cov + .02 * Math.min(best.q.big, 6) + .01)) best = r; if (q.ok) { best = r; break; } }
+    var L2 = best.L; L2.mk = best.M.map(function (m, i) { return [ID0 + i, Math.round(m.x * 100) / 100, Math.round(m.y * 100) / 100, m.s]; }); L2.qr = { x: L2.cx, y: L2.cy, s: QR4 }; L2.rect = best.rect.map(function (v) { return Math.round(v * 100) / 100; }); L2.q = { n: best.q.n, big: best.q.big, cov: Math.round(best.q.cov * 1000) / 1000 };
+    return L2; }
+  function layout(foot, opt) { return opt && opt.v === 3 ? layout3(foot, opt) : layout4(foot, opt); }
+  function markersOf(L) { return L.v >= 4 ? (L.mk || []).map(function (m) { return { id: m[0], c: [m[1], m[2]], s: m[3] }; }) : L.v >= 3 ? MARKERS3 : L.v >= 2 ? MARKERS : MARKERS_V2; }
+  function sheetSVG4(P, opt) {
+    opt = opt || {};
+    var L = P.sheet, X = function (x) { return 148.5 + x; }, Y = function (y) { return 105 - y; }, o = [], mm = function (v) { return v.toFixed(2); }, FF = 'font-family="Helvetica,Arial,sans-serif"';
+    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="297mm" height="210mm"><rect width="297" height="210" fill="#fff"/>');
+    // Grundriss: Wände schwarz, Stützen schwarz, Fenster/Türen weiß mit Linie – kräftig, auch im Schwarz-Weiß-Druck
+    var ORD = { w: 0, s: 1, f: 2, t: 3 }, STY = { w: 'fill="#161616" stroke="#000" stroke-width=".25"', s: 'fill="#000" stroke="#000" stroke-width=".25"', f: 'fill="#fff" stroke="#000" stroke-width=".2"', t: 'fill="#fff" stroke="#000" stroke-width=".2"' };
+    o.push('<g stroke-linejoin="round">'); (P.plan || []).slice().sort(function (a, b) { return (ORD[a.k] || 0) - (ORD[b.k] || 0); }).forEach(function (q) {
+      o.push('<path d="M' + q.p.map(function (p) { var s = toSheet(L, p[0], p[1]); return mm(X(s[0])) + ' ' + mm(Y(s[1])); }).join('L') + 'z" ' + (STY[q.k] || STY.w) + '/>'); }); o.push('</g>');
+    var r = L.rect; o.push('<rect x="' + mm(X(r[0])) + '" y="' + mm(Y(r[3])) + '" width="' + mm(r[2] - r[0]) + '" height="' + mm(r[3] - r[1]) + '" fill="none" stroke="#000" stroke-width=".6"/>'); // Sohle
+    markersOf(L).forEach(function (m) { var tot = m.s / 8 * 10; o.push(markerSVG(m.id, X(m.c[0]) - tot / 2, Y(m.c[1]) - tot / 2, tot)); });
+    var q = L.qr, qs = q.s, qx = q.x - qs / 2, qy = q.y + qs / 2;
+    o.push('<rect x="' + mm(X(q.x - qs / 2 - 2.5)) + '" y="' + mm(Y(q.y + qs / 2 + 2.5)) + '" width="' + mm(qs + 5) + '" height="' + mm(qs + 5) + '" fill="#fff" fill-opacity=".84"/>'); // Grundriss unter dem QR nur noch als blasse Linie: bleibt sichtbar (nichts wird gelöscht), der QR bleibt lesbar
+    if (opt.qr && opt.url) { var mods = opt.qr(opt.url), n = mods.length, md = qs / n, d = '';
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (mods[i][j]) d += 'M' + (X(qx) + j * md).toFixed(3) + ' ' + (Y(qy) + i * md).toFixed(3) + 'h' + md.toFixed(3) + 'v' + md.toFixed(3) + 'h-' + md.toFixed(3) + 'z';
+      o.push('<path d="' + d + '" fill="#000" shape-rendering="crispEdges"/>'); } // QR ohne weißen Grund: der Grundriss bleibt darunter sichtbar
+    else o.push('<rect x="' + X(qx) + '" y="' + Y(qy) + '" width="' + qs + '" height="' + qs + '" fill="none" stroke="#e8590c" stroke-dasharray="2 1.5"/><text x="' + X(q.x) + '" y="' + mm(Y(q.y)) + '" font-size="2.6" font-family="Arial" text-anchor="middle" fill="#e8590c">QR nach Veröffentlichung</text>');
+    // Fußzeile: Name, Maßstab, Nordpfeil – klein, am unteren Rand
+    var name = String(P.name || P.file || ''), fs = Math.min(4.4, 190 / (Math.max(10, name.length) * .56)), ft = String(opt.footer || ''), ang = L.rot === 90 ? -90 : 0;
+    o.push('<text x="' + X(-DOM.x + 1) + '" y="' + mm(Y(-95.6)) + '" font-size="' + fs.toFixed(2) + '" ' + FF + ' font-weight="700" fill="#000">' + esc(name) + '</text>');
+    if (ft) o.push('<text x="' + X(-DOM.x + 1) + '" y="' + mm(Y(-99.4)) + '" font-size="2.3" ' + FF + ' fill="#333">' + esc(ft) + '</text>');
+    o.push('<text x="' + X(DOM.x - 12) + '" y="' + mm(Y(-95.4)) + '" font-size="3.4" ' + FF + ' font-weight="700" text-anchor="end" fill="#000">1:' + L.scale + '</text><text x="' + X(DOM.x - 12) + '" y="' + mm(Y(-99.4)) + '" font-size="2.3" ' + FF + ' text-anchor="end" fill="#333">Druck 100 %</text>');
+    o.push('<g transform="translate(' + mm(X(DOM.x - 5)) + ' ' + mm(Y(-94.6)) + ') rotate(' + ang + ')"><path d="M0 -4.2l1.7 4.6h-3.4z" fill="#000"/><text x="0" y="4.4" font-size="2.6" font-family="Arial" font-weight="700" text-anchor="middle" fill="#000">N</text></g>');
+    o.push('</svg>'); return o.join('');
+  }
+  function sheetSVG(P, opt) { return P.sheet.v >= 4 ? sheetSVG4(P, opt) : sheetSVG3(P, opt); }
   // Einteilung der IFC-Klassen in Ebenen (Panel) und Materialarten (Darstellung)
   function classify(e) {
     var c = e.c || '', pt = (e.pt || '').toUpperCase(), m = ((e.m || '') + ' ' + (e.n || '')).toLowerCase(), cat, kind;
@@ -3821,7 +3901,7 @@ var EDU_SHEET = (function () {
     return { cat: cat, kind: kind };
   }
   var CAT_ORDER = ['Wand', 'Stütze', 'Träger', 'Fassade', 'Fenster', 'Tür', 'Decke', 'Dach', 'Treppe', 'Geländer', 'Belag', 'Gründung', 'Ausstattung', 'TGA', 'Sonstiges', 'Außenanlage', 'Hilfsflächen'];
-  return { BITS: BITS, MK: MK, MARKERS: MARKERS, MARKERS3: MARKERS3, QRC: QRC, MARKERS_V2: MARKERS_V2, MARKERS_V1: MARKERS_V1, SCALES: SCALES, AREA: AREA, layout: layout, toSheet: toSheet, sheetSVG: sheetSVG, markerSVG: markerSVG, classify: classify, CAT_ORDER: CAT_ORDER, esc: esc, nf: nf, VERSION: '2.0' };
+  return { QR_ECC: QR_ECC, QR4: QR4, DOM: DOM, markersOf: markersOf, placeMarkers: placeMarkers, makeObstacles: makeObstacles, BITS: BITS, MK: MK, MARKERS: MARKERS, MARKERS3: MARKERS3, QRC: QRC, MARKERS_V2: MARKERS_V2, MARKERS_V1: MARKERS_V1, SCALES: SCALES, AREA: AREA, layout: layout, toSheet: toSheet, sheetSVG: sheetSVG, markerSVG: markerSVG, classify: classify, CAT_ORDER: CAT_ORDER, esc: esc, nf: nf, VERSION: '4.0' };
 })();
 if (typeof module !== 'undefined') module.exports = EDU_SHEET;
 </script>
@@ -4035,7 +4115,7 @@ const EDU_CRYPT = (() => {
 // Alles im CV-Kamerasystem (x rechts, y unten, z nach vorn). Benötigt THREE (Vector3/Quaternion).
 function createTracker(THREE, o = {}) {
   const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion();
-  const cfg = Object.assign({ warmup: 3, missGyro: 2500, missCam: 1500, fade: 350, maxDt: 0.25, camMin: 0.15, camBeta: 6, gyrMin: 0.12, gyrBeta: 2, kfR: 0.002, qCam: 40, F: 1000, sigma: 1.5, lo: 0.08, rObj: 0.12 }, o);
+  const cfg = Object.assign({ warmup: 3, missGyro: 2500, missCam: 1500, fade: 350, maxDt: 0.25, camMin: 0.15, camBeta: 6, gyrMin: 0.4, gyrBeta: 3, kfR: 0.002, qCam: 40, F: 1000, sigma: 0.8, lo: 0.5, rObj: 0.12 }, o);
   // ---------- Gyro: Rohdaten (Gerätesystem, rad/s), Kandidaten-Abbildungen auf das Kamerasystem ----------
   const raw = [];                       // {t, x, y, z}
   const CANDS = [];                     // 4 Bildschirmwinkel × 4 Vorzeichen × 2 Einheiten
@@ -4060,7 +4140,7 @@ function createTracker(THREE, o = {}) {
   const kf = { v: V(), t: 0, a: 1, b: 0, c: 1 };
   function kfPred(t) { const dt = Math.max(0, (t - kf.t) / 1000); if (!dt) return; const q = active ? 0.15 : 0.2 + cfg.qCam * vRot.lengthSq(); Pw.addScaledVector(kf.v, dt);
     kf.a += dt * (2 * kf.b + dt * kf.c) + q * dt ** 4 / 4; kf.b += dt * kf.c + q * dt ** 3 / 2; kf.c += q * dt * dt; kf.t = t; }
-  function kfUpd(z) { const R = cfg.kfR ** 2, S = kf.a + R, k1 = kf.a / S, k2 = kf.b / S, y = z.clone().sub(Pw); Pw.addScaledVector(y, k1); kf.v.addScaledVector(y, k2);
+  function kfUpd(z, sP) { const R = (sP || cfg.kfR) ** 2, S = kf.a + R, k1 = kf.a / S, k2 = kf.b / S, y = z.clone().sub(Pw); Pw.addScaledVector(y, k1); kf.v.addScaledVector(y, k2);
     kf.c -= k2 * kf.b; kf.b *= 1 - k1; kf.a *= 1 - k1; }
   function kfInit(t, z) { Pw.copy(z); kf.v.set(0, 0, 0); kf.t = t; kf.a = 1e-4; kf.b = 0; kf.c = 0.04; }
   // Korrekturen nicht springen lassen, sondern in ~90 ms einblenden
@@ -4080,10 +4160,10 @@ function createTracker(THREE, o = {}) {
       // 2) Messung in Weltsystem überführen
       const q = active ? qAt(t + lag) : Qt(); const Qm = q.clone().multiply(Qcs), Pm = Pcs.clone().applyQuaternion(q);
       if (!have) { Qws.copy(Qm); kfInit(t, Pm); have = true; lastMeasT = t; warm = 1; lastSeen = t; T.stats.accepted++; pushVis(t, Qcs); return true; }
-      kfPred(t); const dA = Qm.angleTo(Qws), dP = Pm.distanceTo(Pw), lim = Math.max(0.05, 0.2 * Pw.length());
-      if (dA > 0.3 || dP > lim) { // Ausreißer oder echter Sprung: erst übernehmen, wenn 4 Bilder übereinstimmen
+      kfPred(t); const gap = lastMeasT == null ? 0 : Math.min(3, Math.max(0, (t - lastMeasT) / 1000)), good = rms != null && rms < 1.8, dA = Qm.angleTo(Qws), dP = Pm.distanceTo(Pw), lim = Math.max(0.05, 0.2 * Pw.length()) * (1 + 3 * gap), limA = (active ? 0.3 + gap : 0.3 + 3 * gap); // je länger keine Messung kam, desto mehr Bewegung ist plausibel; saubere Messung (viele Marken, kleiner Fehler) zählt schneller
+      if (dA > limA || dP > lim) { // Ausreißer oder echter Sprung: erst übernehmen, wenn 4 Bilder übereinstimmen
         const last = outl[outl.length - 1]; if (last && (Qm.angleTo(last.Q) > 0.12 || Pm.distanceTo(last.P) > lim * 0.5)) outl = []; outl.push({ Q: Qm, P: Pm });
-        T.stats.rejected++; if (outl.length < 4) return false; Qws.copy(Qm); kfInit(t, Pm); off.P.set(0, 0, 0); off.Q.identity(); outl = []; vRot.set(0, 0, 0); vPos.set(0, 0, 0); T.stats.reinit++; lastMeasT = t; lastSeen = t; pushVis(t, Qcs); return true; }
+        T.stats.rejected++; T.stats.last = [+dA.toFixed(3), +dP.toFixed(3), +lim.toFixed(3), +(t - lastMeasT).toFixed(0)]; if (outl.length < (good ? 2 : 4)) return false; Qws.copy(Qm); kfInit(t, Pm); off.P.set(0, 0, 0); off.Q.identity(); outl = []; vRot.set(0, 0, 0); vPos.set(0, 0, 0); T.stats.reinit++; lastMeasT = t; lastSeen = t; pushVis(t, Qcs); return true; }
       outl = [];
       const dt = Math.max(0.01, Math.min(cfg.maxDt, (t - lastMeasT) / 1000)); lastMeasT = t;
       // 3) One-Euro-Filter (wie MindAR) – mit Gyro ist die Lage im Raum fast konstant → starke Glättung ohne Verzug
@@ -4094,7 +4174,7 @@ function createTracker(THREE, o = {}) {
       // Abweichung in Bildpixeln: innerhalb des Messrauschens stark glätten, darüber sofort folgen (Totband wie AR.js smoothThreshold)
       const z = Math.max(0.05, Pw.length()), eR = dA * cfg.F * cfg.rObj / z, yc = Pm.clone().sub(Pw).applyQuaternion(q.clone().invert()), eP = cfg.F / z * Math.hypot(yc.x, yc.y, yc.z * cfg.rObj / z), sg = Math.max(cfg.sigma, 0.6 * (rms || 0));
       const g = e => { const a = Math.min(1, Math.max(0, (e - sg) / (2.5 * sg))); return cfg.lo + (1 - cfg.lo) * a * a; };
-      if (active) { Qws.slerp(Qm, Math.max(kR, g(eR) * 0.5)); kfUpd(Pm); }
+      if (active) { Qws.slerp(Qm, Math.max(kR, g(eR) * 0.5)); kfUpd(Pm, Math.min(cfg.kfR, Math.max(3e-4, 1.2 * Math.max(rms || 1, 0.8) * z / cfg.F))); } // Messrauschen der Position ~ Pixelfehler · Abstand / Brennweite (nah & gut gemessen → kaum glätten)
       else { Qws.slerp(Qm, g(eR)); const k = g(eP); Pw.lerp(Pm, k); kf.v.set(0, 0, 0); kf.t = t; }
       if (active && eR < 3 * sg && eP < 3 * sg) { off.P.multiplyScalar(f0).add(Pb.sub(Pw)); off.Q = Qt().slerp(off.Q, f0).multiply(Qb.multiply(Qws.clone().invert())); off.t = t; } // nur kleine Korrekturen einblenden
       else { off.P.set(0, 0, 0); off.Q.identity(); }
@@ -4160,14 +4240,14 @@ const Pose = (() => {
   function proj(R, t, X, F) { const x = R[0][0] * X[0] + R[0][1] * X[1] + t[0], y = R[1][0] * X[0] + R[1][1] * X[1] + t[1], z = R[2][0] * X[0] + R[2][1] * X[1] + t[2]; return [F * x / z, F * y / z, z]; }
   function rmsOf(R, t, src, dst, F) { let s = 0; for (let i = 0; i < src.length; i++) { const p = proj(R, t, src[i], F); s += (p[0] - dst[i][0]) ** 2 + (p[1] - dst[i][1]) ** 2; } return Math.sqrt(s / src.length); }
   // Gauss-Newton über 6 Parameter (Drehvektor-Inkrement + Verschiebung), analytische Jacobi-Matrix
-  function refine(src, dst, F, R, t, it = 6) {
+  function refine(src, dst, F, R, t, it = 6, hk = 0) {
     for (let k = 0; k < it; k++) { const JtJ = Array.from({ length: 6 }, () => Array(6).fill(0)), Jtr = Array(6).fill(0);
       for (let i = 0; i < src.length; i++) { const X = [src[i][0], src[i][1], 0], Pc = add([R[0][0] * X[0] + R[0][1] * X[1], R[1][0] * X[0] + R[1][1] * X[1], R[2][0] * X[0] + R[2][1] * X[1]], t);
-        const [x, y, z] = Pc, iz = 1 / z, u = F * x * iz, v = F * y * iz, ru = u - dst[i][0], rv = v - dst[i][1];
+        const [x, y, z] = Pc, iz = 1 / z, u = F * x * iz, v = F * y * iz, ru = u - dst[i][0], rv = v - dst[i][1]; const rr = Math.hypot(ru, rv), wg = hk && rr > hk ? hk / rr : 1;
         const du = [F * iz, 0, -F * x * iz * iz], dv = [0, F * iz, -F * y * iz * iz], RX = sub(Pc, t); // d(Pc)/dω = -[RX]×
         const dPdw = [[0, RX[2], -RX[1]], [-RX[2], 0, RX[0]], [RX[1], -RX[0], 0]];
         const Ju = [0, 1, 2].map(j => du[0] * dPdw[0][j] + du[1] * dPdw[1][j] + du[2] * dPdw[2][j]).concat(du), Jv = [0, 1, 2].map(j => dv[0] * dPdw[0][j] + dv[1] * dPdw[1][j] + dv[2] * dPdw[2][j]).concat(dv);
-        for (let a = 0; a < 6; a++) { Jtr[a] += Ju[a] * ru + Jv[a] * rv; for (let b = 0; b < 6; b++) JtJ[a][b] += Ju[a] * Ju[b] + Jv[a] * Jv[b]; } }
+        for (let a = 0; a < 6; a++) { Jtr[a] += wg * (Ju[a] * ru + Jv[a] * rv); for (let b = 0; b < 6; b++) JtJ[a][b] += wg * (Ju[a] * Ju[b] + Jv[a] * Jv[b]); } }
       for (let a = 0; a < 6; a++) JtJ[a][a] *= 1.0001; const d = solve(JtJ, Jtr.map(v => -v)); if (!d) break;
       R = mm(rod(d.slice(0, 3)), R); t = add(t, d.slice(3)); if (Math.hypot(...d) < 1e-7) break; }
     return { R, t, rms: rmsOf(R, t, src, dst, F) }; }
@@ -4185,7 +4265,43 @@ const Pose = (() => {
     for (let i = 0; i < src.length; i++) { const X = src[i], rx = R[0][0] * X[0] + R[0][1] * X[1], ry = R[1][0] * X[0] + R[1][1] * X[1], rz = R[2][0] * X[0] + R[2][1] * X[1], [u, v] = dst[i];
       for (const [row, rhs] of [[[F, 0, -u], u * rz - F * rx], [[0, F, -v], v * rz - F * ry]]) for (let a = 0; a < 3; a++) { b[a] += row[a] * rhs; for (let c = 0; c < 3; c++) A[a][c] += row[a] * row[c]; } }
     const t = solve(A, b); return t && { R, t, rms: rmsOf(R, t, src, dst, F) }; }
-  return { homography, estimateF, fromH, refine, solve6, solveT, proj, rmsOf };
+
+  // 7 Parameter (Lage + Brennweite) mit Kovarianz der Brennweite: nur bei schräger Ansicht ist die Brennweite messbar – die Varianz sagt, wie sehr man dem Bild trauen darf
+  function refine7(src, dst, F, R, t, it = 6) {
+    const build = () => { const JtJ = Array.from({ length: 7 }, () => Array(7).fill(0)), Jtr = Array(7).fill(0);
+      for (let i = 0; i < src.length; i++) { const X = [src[i][0], src[i][1], 0], RX = [R[0][0] * X[0] + R[0][1] * X[1], R[1][0] * X[0] + R[1][1] * X[1], R[2][0] * X[0] + R[2][1] * X[1]], Pc = add(RX, t), [x, y, z] = Pc, iz = 1 / z;
+        const ru = F * x * iz - dst[i][0], rv = F * y * iz - dst[i][1], du = [F * iz, 0, -F * x * iz * iz], dv = [0, F * iz, -F * y * iz * iz], dPdw = [[0, RX[2], -RX[1]], [-RX[2], 0, RX[0]], [RX[1], -RX[0], 0]];
+        const Ju = [0, 1, 2].map(j => du[0] * dPdw[0][j] + du[1] * dPdw[1][j] + du[2] * dPdw[2][j]).concat(du, [x * iz]), Jv = [0, 1, 2].map(j => dv[0] * dPdw[0][j] + dv[1] * dPdw[1][j] + dv[2] * dPdw[2][j]).concat(dv, [y * iz]);
+        for (let a = 0; a < 7; a++) { Jtr[a] += Ju[a] * ru + Jv[a] * rv; for (let b = 0; b < 7; b++) JtJ[a][b] += Ju[a] * Ju[b] + Jv[a] * Jv[b]; } } return { JtJ, Jtr }; };
+    for (let k = 0; k < it; k++) { const { JtJ, Jtr } = build(); for (let a = 0; a < 7; a++) JtJ[a][a] *= 1.0001; const d = solve(JtJ, Jtr.map(v => -v)); if (!d) break;
+      R = mm(rod(d.slice(0, 3)), R); t = add(t, d.slice(3, 6)); F = Math.max(50, F + d[6]); if (Math.hypot(...d.slice(0, 6)) < 1e-7 && Math.abs(d[6]) < 1e-3) break; }
+    const rms = rmsOf(R, t, src, dst, F), { JtJ } = build(), e = solve(JtJ, [0, 0, 0, 0, 0, 0, 1]); // (JtJ)^-1 [6][6]
+    return { R, t, F, rms, varF: e ? Math.max(0, e[6]) * Math.max(rms * rms, 0.09) : Infinity }; }
+  // laufende Schätzung der Brennweite (relativ zur größeren Bildseite): Bayes-Mittel aus Vorwissen und allen schrägen Ansichten, gewichtet mit 1/Varianz
+  function makeFCal(f0, lam = 0.997, std0 = 0.15) { let sw = 0, swf = 0, n = 0; const W0 = 1 / (std0 * std0), WMAX = 6000;
+    return { update(f, v) { if (!(v > 0) || !isFinite(v) || f < 0.45 || f > 1.6) return false; const w = Math.min(WMAX, 1 / v); sw = sw * lam + w; swf = swf * lam + w * f; n++; return true; },
+      get f() { return (swf + W0 * f0) / (sw + W0); }, get std() { return 1 / Math.sqrt(sw + W0); }, get n() { return n; }, get info() { return sw; } }; }
+  // Eine Kalibrier-Messung aus einem Bild: Startwert aus der Homographie mit der aktuellen Brennweite, dann 7-Parameter-Anpassung
+  function calibFrame(src, dst, F, Lg) { const H = homography(src, dst); if (!H) return null; let p = fromH(H, F); p = refine(src, dst, F, p.R, p.t, 4); if (!isFinite(p.rms) || !(p.t[2] > 0)) return null;
+    const q = refine7(src, dst, F, p.R, p.t, 8); if (!isFinite(q.rms) || !isFinite(q.varF)) return null; return { f: q.F / Lg, v: q.varF / (Lg * Lg), rms: q.rms, tilt: Math.acos(Math.min(1, Math.abs(p.R[2][2]))) }; }
+  // Robuste Lage: erst alles zusammen; bei Ausreißern RANSAC über Markenpaare, danach Huber-gewichtete Verfeinerung auf allen Inliern
+  function solveRobust(src, dst, grp, F, Lg) {
+    const by = {}; grp.forEach((g, i) => (by[g] = by[g] || []).push(i)); const ids = Object.keys(by), thr = Math.max(2, 0.0035 * Lg);
+    const ev = p => { const inl = [], per = {}; let cost = 0; for (const g of ids) { let e = 0; for (const i of by[g]) { const q = proj(p.R, p.t, src[i], F); e += (q[0] - dst[i][0]) ** 2 + (q[1] - dst[i][1]) ** 2; } e = Math.sqrt(e / by[g].length); per[g] = e; if (e < thr) { inl.push(g); cost += e; } } return { inl, cost, per }; };
+    const pick = gs => { const idx = []; gs.forEach(g => idx.push(...by[g])); return idx; };
+    const fit = (gs, it) => { const idx = pick(gs), S = idx.map(i => src[i]), D = idx.map(i => dst[i]), H = homography(S, D); if (!H) return null; let p = fromH(H, F); p = refine(S, D, F, p.R, p.t, it); return isFinite(p.rms) && p.t[2] > 0.01 ? p : null; };
+    if (ids.length < 3) return solve6(src, dst, grp, F);
+    let p = fit(ids, 6), e = p && ev(p), best = null;
+    if (p && e.inl.length === ids.length) best = { p, e };
+    else { let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff, pairs = []; for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push([ids[i], ids[j]]);
+      for (let i = pairs.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; }
+      for (const pr of pairs.slice(0, 32)) { const q = fit(pr, 4); if (!q) continue; const ee = ev(q), sc = ee.inl.length * 1e4 - ee.cost; if (!best || sc > best.sc) best = { p: q, e: ee, sc }; if (ee.inl.length === ids.length) break; }
+      if (!best && p) best = { p, e }; if (!best) return null; }
+    let inl = best.e.inl; if (inl.length < 2) return null;
+    for (let pass = 0; pass < 2; pass++) { const idx = pick(inl), S = idx.map(i => src[i]), D = idx.map(i => dst[i]), q = refine(S, D, F, best.p.R, best.p.t, 6, 1.2); if (!isFinite(q.rms)) break; best.p = q; const e2 = ev(q), in2 = ids.filter(g => e2.per[g] < thr * 1.4); if (in2.length >= 2) inl = in2; }
+    const idx = pick(inl), S = idx.map(i => src[i]), D = idx.map(i => dst[i]), q = refine(S, D, F, best.p.R, best.p.t, 3, 1.2); let mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9; D.forEach(d => { mnx = Math.min(mnx, d[0]); mxx = Math.max(mxx, d[0]); mny = Math.min(mny, d[1]); mxy = Math.max(mxy, d[1]); });
+    return { R: q.R, t: q.t, rms: q.rms, n: inl.length, nAll: ids.length, inl, spread: Math.max(mxx - mnx, mxy - mny) / Lg, dropped: ids.length - inl.length }; }
+  return { homography, estimateF, fromH, refine, refine7, makeFCal, calibFrame, solveRobust, solve6, solveT, proj, rmsOf };
 })();
 if (typeof module !== 'undefined') module.exports = Pose;
 </script>
@@ -5433,13 +5549,16 @@ onmessage = e => {
 const $ = id => document.getElementById(id);
 const esc = EDU_SHEET.esc, nf = EDU_SHEET.nf;
 // ===================== Licht & Umgebung =====================
-function envTex() { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#f6f8fb'); gr.addColorStop(.46, '#dde4ec'); gr.addColorStop(.54, '#bdb6aa'); gr.addColorStop(1, '#6d675f'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
-  g.fillStyle = '#fff'; g.fillRect(110, 34, 110, 30); g.fillRect(300, 40, 80, 22); const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
+function envTex() { const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#86a9d6'); gr.addColorStop(.22, '#a8c4e6'); gr.addColorStop(.42, '#dfe8f2'); gr.addColorStop(.5, '#f3f4f2'); gr.addColorStop(.505, '#cfc8bb'); gr.addColorStop(.7, '#9a9386'); gr.addColorStop(1, '#6a655d'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; // weiche Wolken
+  for (let i = 0; i < 26; i++) { const x = r() * W, y = H * (.12 + r() * .3), rx = 50 + r() * 110, ry = 8 + r() * 16, cg = g.createRadialGradient(x, y, 0, x, y, rx); cg.addColorStop(0, 'rgba(255,255,255,.55)'); cg.addColorStop(1, 'rgba(255,255,255,0)'); g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y); g.fillStyle = cg; g.beginPath(); g.arc(x, y, rx, 0, 7); g.fill(); g.restore(); }
+  const sx = W * .6, sy = H * .27, sg = g.createRadialGradient(sx, sy, 0, sx, sy, 150); sg.addColorStop(0, 'rgba(255,252,240,1)'); sg.addColorStop(.1, 'rgba(255,246,225,.9)'); sg.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H);
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding; return t; }
 function makeRenderer(canvas, alpha) { const r = new THREE.WebGLRenderer({ canvas, alpha, antialias: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(2, devicePixelRatio)); r.localClippingEnabled = true; r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping;
   r.physicallyCorrectLights = true; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; return r; }
-function setupEnv(renderer, scene) { scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(envTex()).texture; const hemi = new THREE.HemisphereLight(0xf4f6fa, 0x8a8378, 0.9); scene.add(hemi); return hemi; }
+function setupEnv(renderer, scene) { scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(envTex()).texture; const hemi = new THREE.HemisphereLight(0xf4f6fa, 0x8a8378, 1.1); scene.add(hemi); return hemi; }
 
 // ---------- Prozedurale Texturen (keine Downloads) ----------
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -5499,11 +5618,18 @@ const STYLES = { ifc: 'IFC original', architektur: 'Architektur', rohbau: 'Rohba
 // Rückseiten werden nur im Schnitt rot gezeichnet (Schnittfläche). Ohne Schnitt nie – sonst erscheinen offene oder gespiegelte Flächen beim Drehen als rote „Schnitte“.
 const CUTU = { value: 0 };
 const CUTSH = sh => { sh.uniforms.uCut = CUTU; sh.fragmentShader = 'uniform float uCut;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(uCut>0.5&&!gl_FrontFacing) gl_FragColor=vec4(0.66,0.24,0.27,1.0);'); };
+// Auflösen (Bauteile blenden würfelweise aus, mit blauem Rand) + Auswahl-Tönung – Uniforms je Netz über onBeforeRender
+const DISSH = (sh, m) => { const ud = m.userData, u = ud.dis = { value: 1 }, us = ud.sel = { value: 0 }; sh.uniforms.uDis = u; sh.uniforms.uSel = us;
+  sh.vertexShader = 'varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLp = position;');
+  sh.fragmentShader = 'varying vec3 vLp; uniform float uDis; uniform float uSel;\nfloat dh(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}\n' + sh.fragmentShader
+    .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat dEdge=0.0; if(uDis<0.999){ float dn=0.6*dh(floor(vLp*7.0))+0.4*dh(floor(vLp*45.0)); if(dn>uDis) discard; dEdge=smoothstep(uDis-0.14,uDis,dn); }')
+    .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(0.14,0.5,1.0),uSel*0.42)+vec3(0.1,0.45,1.0)*dEdge*1.2*step(uDis,0.999);'); };
+const onBR = function () { const mu = this.material && this.material.userData; if (mu && mu.dis) { mu.dis.value = this.userData.dis; mu.sel.value = this.userData.sel; this.material.uniformsNeedUpdate = true; } };
 const POFF = { belag: -1, glas: -1, fenster: -1, rahmen: -1, tuer: -1 }; // überlagernde Flächen gewinnen gegen deckungsgleiche Bauteile (kein Flimmern)
 function materialFor(style, kind, clips) {
   const po = POFF[kind] ? { polygonOffset: true, polygonOffsetFactor: POFF[kind], polygonOffsetUnits: POFF[kind] } : {};
   const o = Object.assign({ side: THREE.DoubleSide, clippingPlanes: clips, roughness: .9, metalness: 0, envMapIntensity: .55 }, po), T = k => TX[k][0], Bm = k => TX[k][1];
-  const std = x => { const m = new THREE.MeshStandardMaterial(Object.assign({}, o, x)); m.onBeforeCompile = CUTSH; return m; };
+  const std = x => { const m = new THREE.MeshStandardMaterial(Object.assign({}, o, x)); m.onBeforeCompile = sh => { CUTSH(sh); DISSH(sh, m); }; return m; };
   const glas = x => std(Object.assign({ map: T('fenster'), transparent: true, roughness: .12, metalness: .25, envMapIntensity: 1.6, side: THREE.FrontSide, depthWrite: false }, x));
   const isGlass = kind === 'fenster' || kind === 'glas';
   if (style === 'ifc') return isGlass ? std({ vertexColors: true, transparent: true, opacity: .42, roughness: .08, metalness: .2, envMapIntensity: 1.2, side: THREE.FrontSide, depthWrite: false }) : std({ vertexColors: true, roughness: .72, envMapIntensity: .5 });
@@ -5555,7 +5681,8 @@ function buildParkSite(P, trees) { // Rasenplatte um das Gebäude, optional Bäu
 // Geometrie ohne UV-Koordinaten (nur für Textur-Stile, bei Bedarf), flache Normalen direkt beim Aufbau, Normalen/Farben als Byte-Attribute (ca. 54 B je Dreieck).
 function buildKit(P, G, o = {}) {
   const root = new THREE.Group(), inner = new THREE.Group(); inner.position.set(-P.sheet.ref[0], -P.sheet.ref[1], -P.zBase); root.add(inner);
-  const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6), clip2 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6), clips = [clip, clip2];
+  const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6), clip2 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6), clip3 = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6), clips = [clip, clip2, clip3]; // clip3: Schnitt an Fläche
+  const cut = { on: false, n: new THREE.Vector3(0, 0, 1), p: new THREE.Vector3(), off: 0 }, LIFT = Math.max(.6, .12 * (P.bbox[5] - P.zBase));
   const q = 1 / (P.geo.q || 1000), O = P.geo.o, Pp = G.p, Ii = G.i, O0 = O[0], O1 = O[1], O2 = O[2];
   const groups = new Map(), meshes = [], edges = [], doors = [], byG = new Map();
   const tot = P.els.reduce((s, e) => s + e.ic / 3, 0), withEdges = o.edges != null ? o.edges : tot < 120000, nDoors = P.els.reduce((s, e) => s + (e.kind === 'tuer' ? 1 : 0), 0), sepDoors = o.doors !== false && nDoors <= (o.doorsMax || 160);
@@ -5574,7 +5701,7 @@ function buildKit(P, G, o = {}) {
         tri2el[t] = ei; }
       range.set(ei, [start, t - start]); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true)); geo.setAttribute('color', new THREE.BufferAttribute(cl, 3, true));
-    const m = new THREE.Mesh(geo, null); m.castShadow = gp.kind !== 'fenster' && gp.kind !== 'glas'; m.receiveShadow = true; m.userData = { key, s: gp.s, cat: gp.cat, kind: gp.kind, tri2el, range }; inner.add(m); meshes.push(m);
+    const m = new THREE.Mesh(geo, null); m.castShadow = gp.kind !== 'fenster' && gp.kind !== 'glas'; m.receiveShadow = true; m.userData = { key, s: gp.s, cat: gp.cat, kind: gp.kind, tri2el, range, dis: 1, tgt: 1, sel: 0, hid: false, cs: m.castShadow, lifts: gp.cat === 'Decke' || gp.cat === 'Belag' || gp.cat === 'Dach' }; m.onBeforeRender = onBR; inner.add(m); meshes.push(m);
     if (gp.kind === 'tuer' && sepDoors) doors.push(m);
     if (withEdges) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x23272d, transparent: true, opacity: .28, clippingPlanes: clips })); m.add(l); edges.push(l); } }
   // Bezugsebene auf Geländehöhe (±0,00): zeigt, was über und was unter dem Boden liegt (Fundament, Untergeschoss)
@@ -5594,18 +5721,49 @@ function buildKit(P, G, o = {}) {
   const kit = { P, root, inner, meshes, doors, clip, clip2, clips, site: null, ref, canSite, extras: [], ST, groups: ST.map(s => s[0]).reverse(), cats: P.cats, on, cutZ: null, style: o.style || 'ifc', sel: null, byG, onChange: null,
     addExtra(key, obj, label) { kit.extras.push({ key, obj, label: label || key }); on[key] = true; },
     setStyle(st) { kit.style = STYLES[st] ? st : 'ifc'; const cache = {}, tex = kit.style === 'architektur' || kit.style === 'rohbau'; for (const m of meshes) { const k = m.userData.kind; m.material = cache[k] || (cache[k] = materialFor(kit.style, k, clips)); if (tex && TEXKINDS[k]) ensureUV(m); } kit.onChange && kit.onChange(); },
-    apply() { for (const m of meshes) m.visible = on[m.userData.s] !== false && on[m.userData.cat] !== false;
+    fx(m) { const u = m.userData, d = u.dis; m.visible = d > 0.001 || u.tgt > 0; m.position.z = u.lifts ? (1 - d) * LIFT : 0; m.castShadow = u.cs && d > .55; for (const c of m.children) c.visible = d > .97; },
+    tick(now) { const dt = Math.min(.1, Math.max(0, (now - (kit._tk || now)) / 1000)); kit._tk = now; if (kit.tour) kit.tourStep(now); if (!kit.busy) return; let any = false;
+      for (const m of meshes) { const u = m.userData; if (u.dis !== u.tgt) { const sp = (u.rate || 2.2) * dt; u.dis = u.tgt > u.dis ? Math.min(u.tgt, u.dis + sp) : Math.max(u.tgt, u.dis - sp); kit.fx(m); any = true; } }
+      kit.busy = any; if (any && kit.onChange) kit.onChange(); },
+    apply() { for (const m of meshes) { const u = m.userData; u.tgt = on[u.s] !== false && on[u.cat] !== false && !u.hid ? 1 : 0; if (!kit.animate) u.dis = u.tgt; kit.fx(m); } kit.busy = !!kit.animate && meshes.some(m => m.userData.dis !== m.userData.tgt);
       if (on.Gelände && canSite && !site) { site = kit.site = P.view.site === 'demo' ? buildDemoSite() : buildParkSite(P, P.view.site !== 'rasen'); inner.add(site); } if (site) site.visible = !!on.Gelände;
       if (ref) ref.visible = on.Bezugsebene !== false; for (const x of kit.extras) x.obj.visible = on[x.key] !== false;
       if (on.Grundriss) { const vis = ST.filter(s => on[s[0]]); kit.cutZ = (vis.length ? vis[vis.length - 1][1] : ST[0] ? ST[0][1] : 0) + 1.2; } else kit.cutZ = null;
       if (kit.sel && !meshes.some(m => m.visible && m.userData.range.has(kit.sel))) kit.select(null); kit.onChange && kit.onChange(); },
-    updateClip() { CUTU.value = kit.cutZ == null ? 0 : 1; if (kit.cutZ == null) clip.set(new THREE.Vector3(0, 0, -1), 1e6); else { root.updateMatrixWorld(); clip.set(new THREE.Vector3(0, 0, -1), kit.cutZ).applyMatrix4(inner.matrixWorld); } },
+    updateClip() { kit.tick(performance.now()); CUTU.value = kit.cutZ != null || cut.on ? 1 : 0; if (kit.cutZ == null) clip.set(new THREE.Vector3(0, 0, -1), 1e6); else { root.updateMatrixWorld(); clip.set(new THREE.Vector3(0, 0, -1), kit.cutZ).applyMatrix4(inner.matrixWorld); }
+      if (cut.on) { inner.updateWorldMatrix(true, false); clip3.set(cut.n.clone().negate(), cut.n.dot(cut.p) + cut.off).applyMatrix4(inner.matrixWorld); } else clip3.set(new THREE.Vector3(0, 0, -1), 1e6); },
     // Schnittbereich für den Grundriss eines Geschosses (zLow ≤ z ≤ zHigh) – nur für die Minikarte
     setBand(zLow, zHigh) { root.updateMatrixWorld(true); clip.set(new THREE.Vector3(0, 0, -1), zHigh).applyMatrix4(inner.matrixWorld); clip2.set(new THREE.Vector3(0, 0, 1), -zLow).applyMatrix4(inner.matrixWorld); },
     clearBand() { clip2.set(new THREE.Vector3(0, 0, 1), 1e6); kit.updateClip(); },
     planMode(onn) { for (const m of meshes) { if (onn) { m.userData.__mat = m.material; m.material = planMats[m.userData.cat] || (planMats[m.userData.cat] = new THREE.MeshBasicMaterial({ color: PLANC[m.userData.cat] || 0xc4cad3, side: THREE.DoubleSide, clippingPlanes: clips })); m.visible = true; } else if (m.userData.__mat) { m.material = m.userData.__mat; m.userData.__mat = null; }
         for (const c of m.children) c.visible = !onn; } if (ref) ref.visible = !onn && on.Bezugsebene !== false; hl.visible = !onn && kit.sel != null; if (!onn) kit.apply(); },
-    pick(ray) { const h = ray.intersectObjects(meshes.filter(m => m.visible), false).filter(x => kit.cutZ == null || inner.worldToLocal(x.point.clone()).z <= kit.cutZ + 1e-4); if (!h.length) return null; const x = h[0]; return x.object.userData.tri2el[x.faceIndex]; },
+    pick(ray) { const h = ray.intersectObjects(meshes.filter(m => m.visible), false).filter(x => clips.every(c => c.distanceToPoint(x.point) >= -1e-4)); if (!h.length) return null; const x = h[0]; if (kit.tool === 'cut') { kit.cutAt(x, ray); return null; } return x.object.userData.tri2el[x.faceIndex]; },
+    // ---- Schnitt an Fläche (wie die Schere in IFC-EDU): Ebene parallel zur getippten Fläche, ersetzt den vorigen Schnitt, verschiebbar, umkehrbar
+    cut, cutR() { const z = kit.size(); return Math.max(z.w, z.d, z.h) * .6; },
+    setTool(t) { kit.tool = t; kit.onTool && kit.onTool(t); },
+    cutAt(x, ray) { const a = x.object.geometry.attributes.normal, i = x.faceIndex * 3, nl = new THREE.Vector3(a.getX(i), a.getY(i), a.getZ(i)).normalize(); inner.updateWorldMatrix(true, false);
+      if (nl.clone().transformDirection(inner.matrixWorld).dot(ray.ray.direction) > 0) nl.negate();
+      for (const ax of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) { const d = nl.x * ax[0] + nl.y * ax[1] + nl.z * ax[2]; if (Math.abs(d) > .985) { nl.set(ax[0], ax[1], ax[2]).multiplyScalar(Math.sign(d)); break; } } // fast achsparallel → einrasten
+      cut.n.copy(nl); cut.p.copy(inner.worldToLocal(x.point.clone())); cut.off = 0; cut.on = true; kit.onCut && kit.onCut(cut); kit.onChange && kit.onChange(); },
+    cutOffset(v) { cut.off = v; kit.onChange && kit.onChange(); }, cutFlip() { cut.n.negate(); cut.off = -cut.off; kit.onCut && kit.onCut(cut); kit.onChange && kit.onChange(); },
+    cutClear() { cut.on = false; kit.onCut && kit.onCut(cut); kit.onChange && kit.onChange(); },
+    // ---- Sonne (Tageszeit 6–20 Uhr): Richtung im Modellsystem, die Ansicht (Blatt / Raum / Rundgang) setzt sie in ihr Koordinatensystem um
+    setSunHour(h) { kit.sunH = h; const k = Math.PI * (h - 6) / 14, az = (90 + (h - 6) / 14 * 180) * Math.PI / 180, el = (14 + 41 * Math.sin(k)) * Math.PI / 180, d = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), Math.sin(el));
+      const w = THREE.MathUtils.smoothstep(el * 180 / Math.PI, 14, 40); kit.sunApply && kit.sunApply(d, new THREE.Color(0xffc48e).lerp(new THREE.Color(0xfff4e6), w)); kit.onChange && kit.onChange(); },
+    // ---- Decken: einzeln ein-/ausblenden und als Tour (jede Decke wird markiert, kurz erklärt und löst sich auf; danach baut sich alles wieder auf)
+    slabs: null, toggleSlab(i) { const sl = kit.slabs[i], h = !sl.meshes[0].userData.hid; for (const m of sl.meshes) { m.userData.hid = h; m.userData.rate = h ? .9 : 1.6; } kit.apply(); return h; },
+    slabInfo(sl) { if (sl.info) return sl.info; let ar = 0, th = 0, mat = ''; const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+      for (const m of sl.meshes) if (m.userData.cat === 'Decke') { const pa = m.geometry.attributes.position, na = m.geometry.attributes.normal; for (let t = 0; t < pa.count; t += 3) if (na.getZ(t) > .8) { A.fromBufferAttribute(pa, t); B.fromBufferAttribute(pa, t + 1); C.fromBufferAttribute(pa, t + 2); ar += B.sub(A).cross(C.sub(A)).length() / 2; } }
+      for (const e of P.els) if (e.cat === 'Decke' && e.s === sl.id) { th = Math.max(th, e.b[5] - e.b[2]); mat = mat || e.m || ''; }
+      sl.info = sl.label + (ar > 1 ? ' · ' + Math.round(ar) + ' m²' : '') + (th > .02 && th < 2 ? ' · d ' + Math.round(th * 100) + ' cm' : '') + (mat ? ' · ' + mat : ''); return sl.info; },
+    tourStart() { kit.tourStop(true); kit.tour = { t0: performance.now(), paused: false, label: '' }; kit.setTool(null); kit.busy = true; kit.onTour && kit.onTour(kit.tour); },
+    tourPause() { const T = kit.tour; if (!T) return; if (T.paused) { T.t0 += performance.now() - T.tp; T.paused = false; } else { T.paused = true; T.tp = performance.now(); } kit.onTour && kit.onTour(T); },
+    tourStop(silent) { if (!kit.tour && !silent) return; kit.tour = null; for (const sl of kit.slabs || []) for (const m of sl.meshes) { m.userData.hid = false; m.userData.sel = 0; m.userData.rate = 1.6; } kit.apply(); kit.onTour && !silent && kit.onTour(null); },
+    tourStep(now) { const T = kit.tour, sl = kit.slabs; if (!T || T.paused || !sl.length) return; const t = (now - T.t0) / 1000, n = sl.length, D = 2.7, tin = n * D + 1.0, total = tin + n * .5 + 1; let dirty = false;
+      sl.forEach((x, k) => { const out = k * D + .8, back = tin + (n - 1 - k) * .5, hid = t >= out && t < back, pul = t >= k * D && t < k * D + 1.4 ? .5 + .5 * Math.sin((t - k * D) * 7) : 0;
+        for (const m of x.meshes) { const u = m.userData; if (u.hid !== hid) { u.hid = hid; u.rate = hid ? .85 : 1.7; dirty = true; } u.sel = u.cat === 'Belag' ? 0 : pul; } });
+      const cur = Math.min(n - 1, Math.floor(t / D)), lb = t < tin ? kit.slabInfo(sl[cur]) : 'Alles wieder aufgebaut'; if (lb !== T.label) { T.label = lb; kit.onTour && kit.onTour(T); }
+      if (dirty) kit.apply(); if (t >= total) kit.tourStop(); },
     select(ei) { kit.sel = ei == null ? null : ei; if (ei == null) { hl.visible = false; return null; }
       const e0 = P.els[ei], ids = e0.g && byG.get(e0.g) || [ei], parts = []; for (const k of ids) for (const m of meshes) { const r = m.userData.range.get(k); if (r) parts.push(m.geometry.attributes.position.array.subarray(r[0] * 9, (r[0] + r[1]) * 9)); }
       const n = parts.reduce((s, p) => s + p.length, 0), arr = new Float32Array(n); let off = 0; for (const p of parts) { arr.set(p, off); off += p.length; }
@@ -5613,7 +5771,9 @@ function buildKit(P, G, o = {}) {
     el: ei => P.els[ei],
     // Größen für Ansichten (m)
     size() { const f = P.foot; return { w: f.x1 - f.x0, d: f.y1 - f.y0, h: P.bbox[5] - P.zBase }; } };
-  kit.setStyle(kit.style); kit.apply(); return kit; }
+  kit.slabs = (() => { const out = []; for (const st of [...ST].sort((a, b) => b[1] - a[1])) { const ms = meshes.filter(m => m.userData.s === st[0] && (m.userData.cat === 'Decke' || m.userData.cat === 'Belag')); if (ms.some(m => m.userData.cat === 'Decke')) out.push({ id: st[0], label: 'Decke ' + st[0], meshes: ms }); }
+    const rf = meshes.filter(m => m.userData.cat === 'Dach'); if (rf.length) out.unshift({ id: 'Dach', label: 'Dach', meshes: rf }); return out; })();
+  kit.setStyle(kit.style); kit.apply(); kit.animate = true; return kit; }
 const infoHTML = (e, P) => { const g = P && P.groups && P.groups[e.oz], pos = g && g.pos && g.pos.length ? `<div class="m">${g.pos.slice(0, 3).map(p => esc(p[0] + ' ' + p[1] + (p[2] ? ' · ' + p[2] : ''))).join('<br>')}</div>` : '';
   return `<b>${esc(e.c)} · ${esc(e.n || e.t)}</b> <span class="m">${esc(e.t && e.t !== e.n ? e.t : '')}</span><div class="m">Geschoss ${esc(e.s || '–')}${e.oz ? ' · OZ ' + esc(e.oz) : ''}${e.grp ? ' · ' + esc(e.grp) : ''}${e.m ? ' · ' + esc(e.m) : ''}</div>${pos}<div class="gid">GlobalId ${esc(e.g)}</div>`; };
 // Ebenen-Panel (Geschosse | Bauteile | Darstellung)
@@ -5623,7 +5783,34 @@ function mountLayers(btn, box, kit, onChange) {
     <div class="col2"><h3>Darstellung</h3><div class="stl">${Object.entries(STYLES).map(([k, t]) => `<button data-st="${k}" aria-pressed="${k === kit.style}">${t}</button>`).join('')}</div></div>`;
   box.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; kit.on[k] = ev.target.checked; kit.apply(); onChange && onChange(k); };
   box.onclick = ev => { const b = ev.target.closest('button[data-st]'); if (!b) return; kit.setStyle(b.dataset.st); for (const x of box.querySelectorAll('[data-st]')) x.setAttribute('aria-pressed', x.dataset.st === kit.style); onChange && onChange('style'); };
-  btn.onclick = () => { const open = box.classList.toggle('hide') === false; btn.setAttribute('aria-expanded', open); }; }
+  btn.onclick = () => { const open = box.classList.toggle('hide') === false; btn.setAttribute('aria-expanded', open); };
+  mountPres(btn, box, kit); }
+// Präsentation: Decken-Tour · Schnitt an Fläche · Sonne – Knöpfe im Ebenen-Panel, Bedienleiste oben in der Mitte
+function mountPres(btn, box, kit) {
+  if (!document.getElementById('presCss')) { const st = document.createElement('style'); st.id = 'presCss';
+    st.textContent = '.pdock{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(12px,env(safe-area-inset-top)) + 64px);z-index:9;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 20px);background:rgba(255,255,255,.96);border-radius:99px;padding:6px 8px 6px 14px;box-shadow:0 2px 12px rgba(0,0,0,.25);font:600 13px system-ui,sans-serif;color:#1d2530}.pdock span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}.pdock button{flex:0 0 auto;width:36px;height:36px;border:0;border-radius:50%;background:#e8edf3;color:#1d2530;font-size:17px;font-weight:700;padding:0}.pdock button.pri{background:#1f6feb;color:#fff}.pdock input[type=range]{width:min(46vw,230px);accent-color:#1f6feb}.pdock.hide{display:none}.pres .stl{margin-bottom:6px}#walk .pdock{left:66px;transform:none;max-width:calc(100vw - 78px)}#walk .pdock span{max-width:48vw}';
+    document.head.appendChild(st); }
+  const host = box.closest('#ar,#room,#walk') || document.body, dock = document.createElement('div'); dock.className = 'pdock hide'; host.appendChild(dock);
+  const sec = document.createElement('div'); sec.className = 'col2 pres';
+  sec.innerHTML = `<h3>Präsentation</h3><div class="stl"><button data-p="tour">▶ Decken-Tour</button><button data-p="cut" aria-pressed="false">✂ Schnitt an Fläche</button><button data-p="sun" style="grid-column:1/-1">☀ Sonne · Tageszeit</button></div>`; box.insertBefore(sec, box.firstChild);
+  if (kit.slabs.length) { const sl = document.createElement('div'); sl.className = 'col2'; sl.innerHTML = `<h3>Decken einzeln ausblenden</h3><div class="stl">${kit.slabs.map((s, i) => `<button data-chip="${i}" aria-pressed="false">${esc(s.label)}</button>`).join('')}</div>`; box.appendChild(sl); }
+  const R = kit.cutR(); let mode = null;
+  const draw = () => { const T = kit.tour, c = kit.cut; sec.querySelector('[data-p=cut]').setAttribute('aria-pressed', kit.tool === 'cut');
+    if (!mode) { dock.classList.add('hide'); return; } dock.classList.remove('hide');
+    if (mode === 'tour') dock.innerHTML = `<button class="pri" data-d="pause" aria-label="Pause">${T && T.paused ? '▶' : '❚❚'}</button><span>${esc(T ? T.label : '')}</span><button data-d="x" aria-label="Beenden">✕</button>`;
+    else if (mode === 'cut') dock.innerHTML = c.on ? `<span>✂</span><input type="range" min="${-R}" max="${R}" step="${R / 300}" value="${c.off}" aria-label="Schnitt verschieben"><button data-d="flip" aria-label="Seite wechseln">⇄</button><button class="pri" data-d="ok" aria-label="Fertig">✓</button><button data-d="x" aria-label="Schnitt entfernen">✕</button>` : `<span>✂ Fläche antippen</span><button data-d="x" aria-label="Beenden">✕</button>`;
+    else if (mode === 'sun') dock.innerHTML = `<span>☀</span><input type="range" min="6" max="20" step=".1" value="${kit.sunH || 15.5}" aria-label="Tageszeit"><span data-d="h" style="min-width:42px">${hh(kit.sunH || 15.5)}</span><button class="pri" data-d="ok" aria-label="Fertig">✓</button>`; };
+  const hh = h => String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0');
+  const setMode = m => { if (mode === 'tour' && m !== 'tour') kit.tourStop(); if (mode === 'cut' && m !== 'cut') kit.setTool(null); mode = m; draw(); };
+  kit.onTour = T => { if (T === null && mode === 'tour') { mode = null; } draw(); }; kit.onCut = () => draw(); kit.onTool = () => draw();
+  box.addEventListener('click', ev => { const b = ev.target.closest('button[data-p],button[data-chip]'); if (!b) return;
+    if (b.dataset.chip != null) { b.setAttribute('aria-pressed', kit.toggleSlab(+b.dataset.chip)); return; }
+    const p = b.dataset.p; box.classList.add('hide'); btn.setAttribute('aria-expanded', 'false');
+    if (p === 'tour') { setMode('tour'); kit.tourStart(); } else if (p === 'cut') { setMode('cut'); kit.setTool('cut'); } else if (p === 'sun') { setMode('sun'); if (kit.sunH == null) kit.setSunHour(15.5); draw(); } });
+  dock.addEventListener('click', ev => { const b = ev.target.closest('button[data-d]'); if (!b) return; const a = b.dataset.d;
+    if (a === 'pause') kit.tourPause(); else if (a === 'flip') { kit.cutFlip(); } else if (a === 'ok') { if (mode === 'cut') kit.setTool(null); mode = null; draw(); }
+    else if (a === 'x') { if (mode === 'cut') { kit.cutClear(); } setMode(null); } });
+  dock.addEventListener('input', ev => { const v = +ev.target.value; if (mode === 'cut') kit.cutOffset(v); else if (mode === 'sun') { kit.setSunHour(v); const h = dock.querySelector('[data-d=h]'); if (h) h.textContent = hh(v); } }); }
 // ===================== Projekt laden (öffentlich: project.json + geo.json · privat: Kopf + data.bin, verschlüsselt) =====================
 const DEMO_SLUG = 'cubo-prueba-360'; // alte QR-Codes (#ar, #blatt, #raum, #rundgang) – seit v7 ebenfalls ein (privates) Projekt im Repository
 // Datei-URLs tragen die Version (?v=): aus dem Zwischenspeicher, nur der Kopf wird frisch geholt
@@ -5647,7 +5834,7 @@ async function loadProject(slug, onProgress, unlock, phase) {
 
 // ===================== sheet.js – Modus 1: Modell auf dem gedruckten QR-Blatt (Marken-Tracking) =====================
 function startSheet(P, G) {
-const L = P.sheet, MARKERS = L.v >= 3 ? EDU_SHEET.MARKERS3 : L.v >= 2 ? EDU_SHEET.MARKERS : EDU_SHEET.MARKERS_V2, MARKERS_V1 = EDU_SHEET.MARKERS_V1; // ältere Blätter (12 Marken) bleiben lesbar
+const L = P.sheet, MARKERS = EDU_SHEET.markersOf(L), MARKERS_V1 = L.v < 3 ? EDU_SHEET.MARKERS_V1 : []; // ältere Blätter (v1–v3) bleiben lesbar
 const canvas = $('gl'), renderer = makeRenderer(canvas, true), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, 0.01, 20), hemi = setupEnv(renderer, scene);
 const anchor = new THREE.Group(); anchor.matrixAutoUpdate = false; anchor.visible = false; scene.add(anchor);
 renderer.setPixelRatio(Math.min(1.25, devicePixelRatio || 1)); renderer.shadowMap.autoUpdate = false; // Schatten nur bei Änderung neu zeichnen (Modell und Sonne bewegen sich gemeinsam)
@@ -5655,6 +5842,7 @@ const kit = buildKit(P, G, { site: false, doors: false }); kit.on.Bezugsebene = 
 const sz = kit.size(), LIFT = Math.min(.03, Math.max(.008, .4 * sz.h / L.scale)); kit.root.position.set(L.cx / 1000, L.cy / 1000, LIFT); // Gebäude schwebt über dem Blatt: Fundament und Untergeschoss bleiben sichtbar
 const FW = (L.rot === 90 ? sz.d : sz.w) / L.scale, FD = (L.rot === 90 ? sz.w : sz.d) / L.scale, FC = new THREE.Vector3(L.cx / 1000, L.cy / 1000, 0), SH = Math.max(FW, FD) * .75 + Math.max(.04, sz.h / L.scale);
 const sun = new THREE.DirectionalLight(0xfff4e6, 3.2); sun.position.copy(FC).add(new THREE.Vector3(-0.09, 0.07, 0.42)); sun.target.position.copy(FC); anchor.add(sun, sun.target);
+kit.sunApply = (d, col) => { const a = (L.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); sun.position.set(FC.x + (d.x * c - d.y * s) * .43, FC.y + (d.x * s + d.y * c) * .43, d.z * .43); sun.color.copy(col); sun.updateMatrixWorld(true); }; kit.setSunHour(15.5); // Sonne folgt der Tageszeit (Regler), Schatten fallen auf das Blatt
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.0006; sun.shadow.radius = 3;
 Object.assign(sun.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 0.01, far: 1.2 });
 const catcher = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.23), new THREE.ShadowMaterial({ opacity: 0.3 })); catcher.receiveShadow = true; catcher.position.z = 0.0002; anchor.add(catcher);
@@ -5664,7 +5852,7 @@ const catcher = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.23), new THREE.Sh
 mountLayers($('lbtn'), $('layers'), kit, () => { if (kit.sel != null && !$('info').classList.contains('hide')) sel(kit.sel); $('hint').textContent = kit.cutZ == null ? '' : `Grundriss: Schnitt +1,20 m · rot = geschnitten`; draw(); });
 // ===================== Kamera, Erkennung (Worker), Sensor-Fusion =====================
 const vid = $('vid'), stage = $('stage'), bg = $('bg'), bgx = bg.getContext('2d');
-let VW = 0, VH = 0, F = 0, fVotes = [], fLocked = false, frozen = false, frozenPose = null, dispT = 0, shownT = -1, nSeen = 0, seenWall = -1e9, light = { L: 140, rgb: [1, 1, 1] };
+let VW = 0, VH = 0, F = 0, Lg = 1, fcal = null, calN = 0, frozen = false, frozenPose = null, dispT = 0, shownT = -1, nSeen = 0, seenWall = -1e9, light = { L: 140, rgb: [1, 1, 1] };
 const CV2GL = new THREE.Matrix4().makeScale(1, -1, -1), LAT = 45;
 const WORLD = {}; for (const m of [...MARKERS, ...MARKERS_V1]) { const h = m.s / 2000, [cx, cy] = [m.c[0] / 1000, m.c[1] / 1000]; WORLD[m.id] = [[cx - h, cy + h], [cx + h, cy + h], [cx + h, cy - h], [cx - h, cy - h]]; }
 const trk = createTracker(THREE), WURL = URL.createObjectURL(new Blob([$('wsrc').textContent], { type: 'text/javascript' }));
@@ -5673,6 +5861,9 @@ const POOL = [0, 1].map(() => { const c = document.createElement('canvas'), w = 
 window.__dbg = {};
 function layout() { if (!VW) return; const s = Math.max(innerWidth / VW, innerHeight / VH), w = VW * s, h = VH * s; stage.style.width = w + 'px'; stage.style.height = h + 'px'; renderer.setSize(w, h, false); draw(); }
 addEventListener('resize', layout);
+function initF() { Lg = Math.max(VW, VH); let sv = null; try { sv = JSON.parse(localStorage.getItem('edu-ar.f') || 'null'); } catch (_) { } const k = VW + 'x' + VH, ok = sv && sv.k === k && sv.f > .45 && sv.f < 1.6; // zuletzt gemessene Brennweite dieses Geräts als Vorwissen
+  fcal = Pose.makeFCal(ok ? sv.f : 0.78, .997, ok ? .035 : .15); F = fcal.f * Lg; }
+let lastSave = 0; function saveF() { if (fcal.std < .012 && performance.now() - lastSave > 20000) { lastSave = performance.now(); try { localStorage.setItem('edu-ar.f', JSON.stringify({ k: VW + 'x' + VH, f: +fcal.f.toFixed(4) })); } catch (_) { } } }
 function onMotion(e) { const r = e.rotationRate; if (!r || r.alpha == null) return; const t = Math.abs(e.timeStamp - performance.now()) < 1000 ? e.timeStamp : performance.now(); trk.gyro(t, r.beta, r.gamma, r.alpha); }
 $('bStart').onclick = async () => {
   $('err').textContent = '';
@@ -5681,12 +5872,12 @@ $('bStart').onclick = async () => {
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { $('err').textContent = 'Kamera nur über HTTPS verfügbar. Bitte die HTTPS-Adresse öffnen.'; return; }
   try { const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
     vid.srcObject = st; await vid.play(); } catch (e) { $('err').textContent = 'Kamera nicht erlaubt oder nicht verfügbar (' + (e.name || e) + ').'; return; }
-  VW = vid.videoWidth; VH = vid.videoHeight; F = 0.78 * Math.max(VW, VH); $('start').classList.add('hide'); layout();
+  VW = vid.videoWidth; VH = vid.videoHeight; initF(); $('start').classList.add('hide'); layout();
   if ('requestVideoFrameCallback' in vid) vid.requestVideoFrameCallback(onFrame); else (function raf() { let last = -1; const f = () => { if (vid.currentTime !== last) { last = vid.currentTime; onFrame(performance.now(), null); } requestAnimationFrame(f); }; f(); })();
 };
 // Jedes Kamerabild: Modell für genau dieses Bild zeichnen (klebt am Papier) und – falls frei – an den Worker geben
 function onFrame(now, md) {
-  if (vid.videoWidth !== VW) { VW = vid.videoWidth; VH = vid.videoHeight; layout(); }
+  if (vid.videoWidth !== VW) { VW = vid.videoWidth; VH = vid.videoHeight; initF(); layout(); }
   const tc = md && md.captureTime ? md.captureTime : (md ? md.expectedDisplayTime : now) - LAT;
   if (!frozen) { const w = POOL.find(w => !w.busy); if (w) grab(w, tc); }
   if (md !== null) vid.requestVideoFrameCallback(onFrame);
@@ -5700,10 +5891,17 @@ function measure(r) { const sc = r.w / VW, src = [], dst = [], grp = [];
   nSeen = ms.length; Object.assign(window.__dbg, { ids: ms.map(m => m.id), n: src.length, cost: Math.round(r.ms_cost), fused: trk.fused, lag: trk.lag, stats: trk.stats, frames: (window.__dbg.frames || 0) + 1 });
   // Licht aus dem Kamerabild: Belichtung und Farbstimmung des Modells folgen dem Raum
   const L = .299 * r.rgb[0] + .587 * r.rgb[1] + .114 * r.rgb[2], mx = Math.max(...r.rgb, 1); light.L += (L - light.L) * .15; light.rgb = light.rgb.map((v, i) => v + (r.rgb[i] / mx - v) * .15);
-  if (ms.length >= 2) { // volle Lage: robust + Gauss-Newton über alle Ecken
-    if (!fLocked && ms.length >= 3) { const H = Pose.homography(src, dst), f = H && Pose.estimateF(H), Lg = Math.max(VW, VH); if (f && f > 0.55 * Lg && f < 1.3 * Lg) { fVotes.push(f); const s = fVotes.slice().sort((a, b) => a - b); F = s[s.length >> 1]; if (fVotes.length >= 25) fLocked = true; } }
-    trk.setF(F); const p = Pose.solve6(src, dst, grp, F); if (!p || !(p.t[2] > 0.03)) return; Object.assign(window.__dbg, { rms: +p.rms.toFixed(2), F: Math.round(F), fLocked, used: p.n });
-    if (p.rms > 4 + 0.003 * Math.max(VW, VH)) return; const { Q, P } = toQP(p.R, p.t); if (trk.vision(r.t, Q, P, p.rms)) seenWall = performance.now();
+  if (ms.length >= 2) { // volle Lage: robust (RANSAC über Marken, Huber) + laufend gemessene Brennweite
+    const cold = fcal.std > .02; // Brennweite noch ungewiss: zuerst aus allen Ecken schätzen (feste Schwellen würden ein falsches F nie korrigieren)
+    if (cold && ms.length >= 3 && ++calN % 2 === 0) { const q = Pose.calibFrame(src, dst, F, Lg); if (q && q.rms < 3 && fcal.update(q.f, q.v)) F = fcal.f * Lg; }
+    let p = Pose.solveRobust(src, dst, grp, F, Lg); if (!p || !(p.t[2] > 0.03)) return;
+    if (!cold && p.n >= 3 && p.rms < 2.5 && ++calN % 8 === 0) { // danach nur noch Inlier, selten – Brennweite bleibt stabil, folgt aber Änderungen des Geräts (Zoom, Stabilisierung)
+      const idx = src.map((_, i) => i).filter(i => p.inl.includes(String(grp[i]))), q = Pose.calibFrame(idx.map(i => src[i]), idx.map(i => dst[i]), F, Lg);
+      if (q && q.rms < 2.5 && fcal.update(q.f, q.v)) { const Fn = fcal.f * Lg; if (Math.abs(Fn / F - 1) > .003) { F = Fn; p = Pose.solveRobust(src, dst, grp, F, Lg) || p; } saveF(); } }
+    else if (cold && fcal.n > 0) { const Fn = fcal.f * Lg; if (Math.abs(Fn / F - 1) > .003) { F = Fn; p = Pose.solveRobust(src, dst, grp, F, Lg) || p; } } saveF();
+    trk.setF(F); Object.assign(window.__dbg, { rms: +p.rms.toFixed(2), F: Math.round(F), fstd: +fcal.std.toFixed(3), used: p.n, spread: +p.spread.toFixed(2), dropped: p.dropped });
+    if (p.rms > 4 + 0.003 * Lg || p.n < 2) return; const { Q, P } = toQP(p.R, p.t), weak = Math.max(p.rms, .8) * (1 + 5 * Math.max(0, .45 - p.spread)) * (p.n < 4 ? 1.8 : 1); // wenige/enge Marken → Messung zählt weniger
+    if (trk.vision(r.t, Q, P, weak)) seenWall = performance.now();
   } else if (ms.length === 1 && ms[0].side > 40) { // eine Marke: nur Verschiebung, Drehung aus Vorhersage/Gyro
     const pr = trk.pose(r.t); if (!pr || pr.opacity === 0) return; const Rm = new THREE.Matrix4().makeRotationFromQuaternion(pr.Q).elements, R = [[Rm[0], Rm[4], Rm[8]], [Rm[1], Rm[5], Rm[9]], [Rm[2], Rm[6], Rm[10]]];
     const p = Pose.solveT(src, dst, F, R); if (!p || p.rms > 3 || !(p.t[2] > 0.03)) return; if (trk.vision(r.t, pr.Q, new THREE.Vector3(...p.t), p.rms, true)) seenWall = performance.now(); } }
@@ -5776,19 +5974,20 @@ function startRoom(P, G, ctx) {
   if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then(startCard, () => startCard(false)); else startCard(false);
 
   // ---------- WebXR-Szene ----------
-  let renderer, scene, cam, holder, yawG, kit, reticle, sun, plate, session, hitSrc, lastHit = null, placed = false, scale = 1 / TABLE, floorY = 0, mode = 'tisch';
+  let renderer, scene, cam, holder, yawG, kit, reticle, sun, sunV, plate, session, hitSrc, lastHit = null, placed = false, scale = 1 / TABLE, floorY = 0, mode = 'tisch';
   const tmpM = new THREE.Matrix4(), V3 = () => new THREE.Vector3();
   function build() {
     renderer = makeRenderer($('rgl'), true); renderer.xr.enabled = true; renderer.shadowMap.autoUpdate = false; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.01, 200); setupEnv(renderer, scene);
     holder = new THREE.Group(); holder.visible = false; scene.add(holder); yawG = new THREE.Group(); holder.add(yawG);
     kit = buildKit(P, G, { site: false }); kit.root.rotation.x = -Math.PI / 2; yawG.add(kit.root); kit.onChange = () => { renderer.shadowMap.needsUpdate = true; }; kit.onChange(); // z-oben → y-oben; Süden (Modell −y) zeigt nach +z
-    sun = new THREE.DirectionalLight(0xfff2e0, 3.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; holder.add(sun, sun.target);
+    sun = new THREE.DirectionalLight(0xfff2e0, 3.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; holder.add(sun, sun.target); sunV = new THREE.Vector3(-.5 * sz0 - 4, sz0 + 10, .6 * sz0 + 5).normalize(); kit.sunApply = (d, col) => { sunV.set(d.x, d.z, -d.y); sun.color.copy(col); placeSun(); };
     plate = new THREE.Mesh(new THREE.PlaneGeometry(sz0 * 3 + 20, sz0 * 3 + 20), new THREE.ShadowMaterial({ opacity: 0.32 })); plate.rotation.x = -Math.PI / 2; plate.position.y = 0.002; plate.receiveShadow = true; holder.add(plate);
     reticle = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.09, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9 })); reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
     mountLayers($('rlbtn'), $('rlayers'), kit, () => { });
     $('rscale').innerHTML = PRESETS.map(v => `<button data-s="${v}">1:${v}</button>`).join('') + '<button data-s="1">1:1</button>'; setScale(1 / TABLE); }
+  const placeSun = () => sun.position.copy(sunV).multiplyScalar(Math.hypot(.5 * sz0 + 4, sz0 + 10, .6 * sz0 + 5));
   function setScale(s) { scale = s; holder.scale.setScalar(s); yawG.position.y = s < 1 ? Math.min(.1, Math.max(.02, .35 * HT * s)) : 0; renderer.shadowMap.needsUpdate = true; const b = (sz0 * .9 + 8) * s; Object.assign(sun.shadow.camera, { left: -b, right: b, top: b, bottom: -b, near: 0.01, far: 60 * s + 1 }); sun.shadow.camera.updateProjectionMatrix();
-    sun.position.set(-.5 * sz0 - 4, sz0 + 10, .6 * sz0 + 5); sun.target.position.set(0, 0, 0); sun.shadow.camera.far = (sz0 * 4 + 40) * s + 1; sun.shadow.camera.updateProjectionMatrix();
+    placeSun(); sun.target.position.set(0, 0, 0); sun.shadow.camera.far = (sz0 * 4 + 40) * s + 1; sun.shadow.camera.updateProjectionMatrix();
     for (const b2 of document.querySelectorAll('#rscale button')) b2.setAttribute('aria-pressed', Math.abs(+b2.dataset.s - 1 / s) < 0.5); }
   async function startXR() {
     if (!renderer) build();
@@ -5858,7 +6057,7 @@ function startWalk(P, G) {
   const T0 = P.terrain - P.zBase, ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(170, SZ * 3), 64), new THREE.MeshStandardMaterial({ color: 0xd3d8de, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = T0 - 0.03; ground.receiveShadow = true; scene.add(ground); kit.addExtra('Boden', ground, 'Boden (Gelände ±0,00)');
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.6), sb = SZ * .8 + 9; sun.position.set(-.5 * sb, sb + HT, .6 * sb); sun.target.position.set(0, HT / 3, 0); sun.castShadow = true; sun.shadow.mapSize.set(SZ > 40 ? 4096 : 2048, SZ > 40 ? 4096 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-  Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: sb * 4 + HT }); scene.add(sun, sun.target);
+  Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: sb * 4 + HT }); scene.add(sun, sun.target); kit.sunApply = (d, col) => { sun.position.set(d.x * (sb + HT), d.z * (sb + HT) + HT / 3, -d.y * (sb + HT)); sun.color.copy(col); };
   if (SZ < 30) for (const s of P.storeys) { const l = new THREE.PointLight(0xfff3e2, 4, Math.max(9, SZ), 2); l.position.set(...W3(CX, CY, s.z + 2.4)); scene.add(l); } // Raumlicht je Geschoss (kleine Gebäude)
   kit.apply(); mountLayers($('wlbtn'), $('wlayers'), kit, () => { if (kit.sel == null) $('winfo').classList.add('hide'); mapCache.clear(); drawMapImage(); });
   // ---------- Navigationsraster: Böden (Höhenschichten) und Wände (Höhenbereiche) ----------
@@ -6020,7 +6219,7 @@ const mobile = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, 
 const H = Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(x => { const i = x.indexOf('='); return i < 0 ? [x, ''] : [x.slice(0, i), decodeURIComponent(x.slice(i + 1))]; }));
 const LEGACY = ['ar', 'blatt', 'raum', 'rundgang'].find(k => k in H); // alte QR-Codes: Demo-Projekt
 const PAGES = location.origin + location.pathname;
-const qrMods = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), m = []; for (let i = 0; i < n; i++) { const r = []; for (let j = 0; j < n; j++) r.push(q.isDark(i, j)); m.push(r); } return m; };
+const qrMods = url => { const q = qrcode(0, (typeof EDU_SHEET !== 'undefined' && EDU_SHEET.QR_ECC) || 'Q'); q.addData(url); q.make(); const n = q.getModuleCount(), m = []; for (let i = 0; i < n; i++) { const r = []; for (let j = 0; j < n; j++) r.push(q.isDark(i, j)); m.push(r); } return m; };
 function show(id) { for (const x of ['desk', 'home', 'ar', 'room', 'walk', 'gal', 'load', 'lock']) $(x).classList.toggle('hide', x !== id); }
 function loading(t, p) { show('load'); $('loadt').textContent = t; $('loadp').style.width = Math.round((p || 0) * 100) + '%'; }
 function fail(msg) { show('load'); $('loadt').textContent = msg; $('loadp').parentElement.classList.add('hide'); $('loadx').classList.remove('hide'); }
