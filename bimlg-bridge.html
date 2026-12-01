@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIM-LG · GitHub-Verbindung</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#141a22;color:#e6edf3;display:grid;place-items:center;height:100vh}
+.b{text-align:center;padding:18px;max-width:340px}.p{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e8590c;margin-right:6px}
+.p.ok{background:#2f9e44}small{display:block;color:#8fa1b8;margin-top:8px;line-height:1.4}
+</style></head><body>
+<div class="b"><b><span class="p" id="p"></span>BIM-LG · GitHub-Verbindung</b>
+<small id="t">Warte auf das Programm …</small>
+<small>Dieses Fenster leitet Anfragen des Programms an GitHub weiter. Offen lassen (minimieren ist ok). Es speichert nichts.</small></div>
+<script>
+/* BIM-LG GitHub-Brücke: führt Anfragen an api.github.com / uploads.github.com für das Programm aus,
+   das im claude.ai-Viewer selbst keine Verbindung zu GitHub aufbauen darf. Nur diese zwei Adressen; keine Speicherung. */
+(() => {
+  'use strict';
+  const ERLAUBT = /^https:\/\/(api|uploads)\.github\.com\//;
+  let n = 0;
+  const status = (t, ok) => { document.getElementById('t').textContent = t; document.getElementById('p').className = 'p' + (ok ? ' ok' : ''); };
+  const an = (ziel, m) => { try { ziel.postMessage(m, '*'); } catch { } };
+  addEventListener('message', async e => {
+    const m = e.data; if (!m || !m.bimlgGh || !e.source) return;
+    if (m.bimlgGh === 'ping') { an(e.source, { bimlgGh: 'pong' }); status('Verbunden', true); return; }
+    if (m.bimlgGh !== 'req') return;
+    if (!ERLAUBT.test(String(m.url))) { an(e.source, { bimlgGh: 'res', id: m.id, fehler: 'Adresse nicht erlaubt' }); return; }
+    try {
+      const r = await fetch(m.url, { method: m.method || 'GET', headers: m.headers || {}, body: m.body == null ? undefined : m.body, cache: 'no-store' });
+      const body = await r.arrayBuffer(), headers = {};
+      r.headers.forEach((v, k) => { headers[k] = v; });
+      e.source.postMessage({ bimlgGh: 'res', id: m.id, status: r.status, statusText: r.statusText, headers, body }, '*', [body]);
+      status('Verbunden · ' + (++n) + ' Anfragen', true);
+    } catch (err) { an(e.source, { bimlgGh: 'res', id: m.id, fehler: String(err && err.message || err) }); status('Fehler: ' + (err && err.message || err)); }
+  });
+  if (window.opener) an(window.opener, { bimlgGh: 'bereit' });
+})();
+</script>
+</body></html>
